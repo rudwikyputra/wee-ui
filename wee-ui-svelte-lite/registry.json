@@ -153,82 +153,6 @@
 			]
 		},
 		{
-			"name": "card",
-			"title": "Card",
-			"description": "Layered surface card with 1px hairline border and optional hover state",
-			"type": "ui",
-			"add": "when-added",
-			"registryDependencies": [
-				"cn"
-			],
-			"dependencies": [],
-			"devDependencies": [],
-			"files": [
-				{
-					"type": "ui",
-					"role": "file",
-					"path": "Card.svelte",
-					"relativePath": "src/lib/components/ui/Card.svelte",
-					"_imports_": [
-						{
-							"import": "#lib/utils/cn.ts",
-							"item": "cn",
-							"file": {
-								"type": "utils",
-								"path": "cn.ts"
-							},
-							"meta": {}
-						}
-					],
-					"registryDependencies": [],
-					"dependencies": [],
-					"devDependencies": []
-				}
-			],
-			"categories": [
-				"ui",
-				"primitives"
-			]
-		},
-		{
-			"name": "badge",
-			"title": "Badge",
-			"description": "Status pill badge with Playful Minimalism accent colors and optional dot",
-			"type": "ui",
-			"add": "when-added",
-			"registryDependencies": [
-				"cn"
-			],
-			"dependencies": [],
-			"devDependencies": [],
-			"files": [
-				{
-					"type": "ui",
-					"role": "file",
-					"path": "Badge.svelte",
-					"relativePath": "src/lib/components/ui/Badge.svelte",
-					"_imports_": [
-						{
-							"import": "#lib/utils/cn.ts",
-							"item": "cn",
-							"file": {
-								"type": "utils",
-								"path": "cn.ts"
-							},
-							"meta": {}
-						}
-					],
-					"registryDependencies": [],
-					"dependencies": [],
-					"devDependencies": []
-				}
-			],
-			"categories": [
-				"ui",
-				"primitives"
-			]
-		},
-		{
 			"name": "input",
 			"title": "Input",
 			"description": "Bindable Svelte 5 input with label, hint, error state, and leading/trailing snippets",
@@ -365,44 +289,6 @@
 			]
 		},
 		{
-			"name": "table",
-			"title": "Table",
-			"description": "Responsive table container with hairline borders and divide-y rows",
-			"type": "ui",
-			"add": "when-added",
-			"registryDependencies": [
-				"cn"
-			],
-			"dependencies": [],
-			"devDependencies": [],
-			"files": [
-				{
-					"type": "ui",
-					"role": "file",
-					"path": "Table.svelte",
-					"relativePath": "src/lib/components/ui/Table.svelte",
-					"_imports_": [
-						{
-							"import": "#lib/utils/cn.ts",
-							"item": "cn",
-							"file": {
-								"type": "utils",
-								"path": "cn.ts"
-							},
-							"meta": {}
-						}
-					],
-					"registryDependencies": [],
-					"dependencies": [],
-					"devDependencies": []
-				}
-			],
-			"categories": [
-				"ui",
-				"data"
-			]
-		},
-		{
 			"name": "tabs",
 			"title": "Tabs",
 			"description": "Segmented pill tabs built on Bits UI Tabs with optional badge counts",
@@ -444,6 +330,202 @@
 			"categories": [
 				"ui",
 				"navigation"
+			]
+		},
+		{
+			"name": "card",
+			"title": "Card",
+			"description": "Layered surface card with 1px hairline border and optional hover state",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Card.svelte",
+					"relativePath": "src/lib/components/ui/Card.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"primitives"
+			]
+		},
+		{
+			"name": "badge",
+			"title": "Badge",
+			"description": "Status pill badge with Playful Minimalism accent colors and optional dot",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Badge.svelte",
+					"relativePath": "src/lib/components/ui/Badge.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"primitives"
+			]
+		},
+		{
+			"name": "table",
+			"title": "Table",
+			"description": "Responsive table container with hairline borders and divide-y rows",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Table.svelte",
+					"relativePath": "src/lib/components/ui/Table.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"data"
+			]
+		},
+		{
+			"name": "code-block",
+			"title": "CodeBlock",
+			"description": "Code panel with file name header, copy button and light/dark token colors",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "CodeBlock.svelte",
+					"relativePath": "src/lib/components/ui/CodeBlock.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"data"
+			]
+		},
+		{
+			"name": "kbd",
+			"title": "Kbd",
+			"description": "Keyboard key hint for shortcuts like Cmd+K",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Kbd.svelte",
+					"relativePath": "src/lib/components/ui/Kbd.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"data"
 			]
 		},
 		{

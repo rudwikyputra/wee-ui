@@ -1,0 +1,73 @@
+---
+title: Introduction
+---
+
+<script lang="ts">
+	import Badge from '#lib/components/ui/Badge.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Card from '#lib/components/ui/Card.svelte';
+	import Kbd from '#lib/components/ui/Kbd.svelte';
+</script>
+
+<svelte:head>
+	<title>Introduction · Wee UI</title>
+</svelte:head>
+
+# Introduction
+
+Wee UI is a set of dashboard components for **SvelteKit**, **Svelte 5 runes** and **Tailwind CSS v4**. Tiny footprint, big personality.
+
+You don't install Wee UI as a package. You copy each component into your own project with [jsrepo](https://jsrepo.dev), so the code is yours to read and change. There is no black box in `node_modules`.
+
+<div class="not-prose my-8 grid gap-3 sm:grid-cols-3">
+	<Card padding="sm">
+		<p class="text-sm font-semibold">Playful Minimalism</p>
+		<p class="mt-1 text-sm text-muted-foreground">Calm layered surfaces, 1px hairline borders and a few pop colors.</p>
+	</Card>
+	<Card padding="sm">
+		<p class="text-sm font-semibold">Tactile</p>
+		<p class="mt-1 text-sm text-muted-foreground">Buttons press down, panels slide and fade. <Kbd size="sm">⌘</Kbd> <Kbd size="sm">K</Kbd> works everywhere.</p>
+	</Card>
+	<Card padding="sm">
+		<p class="text-sm font-semibold">Accessible</p>
+		<p class="mt-1 text-sm text-muted-foreground">Interactive parts are built on Bits UI, with keyboard and screen reader support.</p>
+	</Card>
+</div>
+
+## Playful Minimalism
+
+The style takes the calm structure of tools like Linear and Raycast and adds warmth:
+
+- **Layered surfaces:** warm paper in light mode, deep charcoal in dark mode, separated by 1px borders instead of heavy shadows.
+- **Pop accents:** mint, amber, coral and sky for status, charts and badges, on top of an electric violet primary.
+- **Numbers that line up:** Plus Jakarta Sans for the interface and JetBrains Mono with tabular numbers for figures, IDs and timestamps.
+
+<div class="not-prose my-6 flex flex-wrap items-center gap-2">
+	<Button>Primary</Button>
+	<Button variant="outline">Outline</Button>
+	<Badge variant="mint" dot>Paid</Badge>
+	<Badge variant="amber" dot>Pending</Badge>
+	<Badge variant="coral" dot>Overdue</Badge>
+</div>
+
+## Lite and Pro
+
+| | Lite | Pro |
+| --- | --- | --- |
+| Price | Free, MIT license | Paid, private repository |
+| What's in it | Every basic component, the app shell and the dashboard blocks | Complex components and ready-made pages |
+| Examples | Button, Input, Dialog, Tabs, Table, Code Block | DataTable Pro, Kanban, Event Calendar, auth and settings pages with Zod |
+| Status | Available now | Coming soon |
+
+Lite is meant to be enough to build ordinary app screens. Pro saves the days of work that complex, stateful pieces take.
+
+## How it's built
+
+- **SvelteKit and Svelte 5:** every component uses runes (`$props`, `$state`, `$derived`) and snippets.
+- **Tailwind CSS v4:** design tokens live in one `@theme` block in `src/app.css`.
+- **Bits UI:** headless primitives for dialogs, tabs and menus, so focus and keyboard handling are correct.
+- **Lucide:** icons.
+
+## Next steps
+
+Head to [Installation](/docs/installation) to add Wee UI to a project, or browse the [components](/docs/components).

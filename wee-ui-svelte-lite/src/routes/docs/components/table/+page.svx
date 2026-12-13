@@ -1,0 +1,60 @@
+<script lang="ts">
+	import { A11yReference, ApiReference, ComponentPreview, InstallTabs, ThemeTokens } from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Table.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import withStatus from './examples/WithStatus.svelte?example';
+	import empty from './examples/Empty.svelte?example';
+</script>
+
+
+<ComponentPreview example={demo} align="start" />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+Table draws the frame, header and dividers. You write the rows and cells, so you keep full control of each column.
+
+```svelte
+<script lang="ts">
+	import Table from '$lib/components/ui/Table.svelte';
+</script>
+
+<Table caption="Invoices">
+	{#snippet header()}
+		<tr>
+			<th scope="col" class="px-4 py-3">Invoice</th>
+			<th scope="col" class="px-4 py-3 text-right">Amount</th>
+		</tr>
+	{/snippet}
+	<tr>
+		<td class="px-4 py-3">INV-001</td>
+		<td class="px-4 py-3 text-right">$250.00</td>
+	</tr>
+</Table>
+```
+
+## Examples
+
+### With status and actions
+
+<ComponentPreview example={withStatus} align="start" />
+
+### Empty state
+
+<ComponentPreview example={empty} align="start" />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

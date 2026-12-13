@@ -1,0 +1,49 @@
+<script lang="ts">
+	import { A11yReference, ApiReference, ComponentPreview, InstallTabs, ThemeTokens } from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/CodeBlock.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import withTitle from './examples/WithTitle.svelte?example';
+	import highlighted from './examples/Highlighted.svelte?example';
+</script>
+
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import CodeBlock from '$lib/components/ui/CodeBlock.svelte';
+</script>
+
+<CodeBlock code="npm install wee-ui" lang="bash" />
+```
+
+CodeBlock doesn't highlight on its own. Pass `html` from a highlighter you run at build time, such as Shiki or mdsvex, and keep `code` as the raw text for the copy button.
+
+## Variants
+
+### With a title
+
+<ComponentPreview example={withTitle} />
+
+### Highlighted
+
+<ComponentPreview example={highlighted} align="start" />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

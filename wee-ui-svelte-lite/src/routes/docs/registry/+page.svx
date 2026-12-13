@@ -1,0 +1,75 @@
+---
+title: jsrepo and registry
+---
+
+<svelte:head>
+	<title>jsrepo and registry · Wee UI</title>
+</svelte:head>
+
+# jsrepo and registry
+
+Wee UI ships as a [jsrepo](https://jsrepo.dev) v3 registry. jsrepo copies the source into your project, so the code is yours to change.
+
+## Registry URL
+
+```text
+https://rudwikyputra.github.io/wee-ui/r
+```
+
+The registry is built from `jsrepo.config.ts` and published with the demo site on every push to `main`. You can also point jsrepo at the GitHub repository: `github/rudwikyputra/wee-ui/wee-ui-svelte-lite`.
+
+## Commands
+
+The examples use `bunx`. With npm, pnpm or yarn, use `npx`, `pnpm dlx` or `yarn dlx`.
+
+### Connect the registry
+
+```bash
+bunx jsrepo init https://rudwikyputra.github.io/wee-ui/r
+```
+
+### See what is available
+
+```bash
+bunx jsrepo list https://rudwikyputra.github.io/wee-ui/r
+```
+
+### Add items
+
+```bash
+bunx jsrepo add button dialog tabs
+```
+
+jsrepo also adds what an item needs: other registry items (such as `cn`) and npm packages (such as `bits-ui`).
+
+### Update items
+
+```bash
+# One item
+bunx jsrepo update button
+
+# Everything you added
+bunx jsrepo update --all
+```
+
+jsrepo asks before it overwrites a file. If you changed a component, check what the update would replace first.
+
+## Where files land
+
+These are the default folders from `defaultPaths` in `jsrepo.config.ts`. You can change them when you run `init`.
+
+| Item type | Folder |
+| --- | --- |
+| `ui` | `src/lib/components/ui` |
+| `blocks` | `src/lib/components/blocks` |
+| `layout` | `src/lib/components/layout` |
+| `utils` | `src/lib/utils` |
+| `stores` | `src/lib/stores` |
+| `config` | `src/lib/config` |
+| `styles` | `src` |
+
+## Import paths
+
+Inside this repository, components import each other with `#lib/...` paths, such as `#lib/utils/cn.ts`. jsrepo rewrites those to relative paths when it copies them.
+
+Some imports keep their `.ts` extension, such as `cn.ts`. SvelteKit 3 accepts that. On SvelteKit 2, either set `"allowImportingTsExtensions": true` in `tsconfig.json` or change those imports to `.js`.

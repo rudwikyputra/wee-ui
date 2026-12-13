@@ -23,7 +23,7 @@ Dashboard UI kit & starter boilerplate untuk **SvelteKit 3 (Svelte 5 Runes)** da
    - [Cara A — `jsrepo` Registry CLI (Project Existing)](#cara-a--jsrepo-registry-cli-project-existing)
    - [Cara B — Starter Template (`degit`) untuk Project Baru](#cara-b--starter-template-degit-untuk-project-baru)
    - [Cara C — Manual Copy-Owned Setup](#cara-c--manual-copy-owned-setup)
-4. [Katalog Registry (`21` Items)](#katalog-registry-21-items)
+4. [Katalog Registry (`23` Items)](#katalog-registry-23-items)
 5. [Design System & Tokens Reference](#design-system--tokens-reference)
 6. [Struktur Direktori & Scripts](#struktur-direktori--scripts)
 7. [Build Static & GitHub Pages](#build-static--github-pages)
@@ -50,7 +50,7 @@ Dashboard UI kit & starter boilerplate untuk **SvelteKit 3 (Svelte 5 Runes)** da
 | 8 Core UI Primitives (`ui/`)            | ✅ Lengkap                 | ✅ Lengkap + Extended Variants   |
 | Overview Analytics + LayerChart         | ✅ Lengkap                 | ✅ Lengkap                       |
 | `/components` Showcase                  | ✅ Lengkap                 | ✅ Lengkap                       |
-| `jsrepo` Registry CLI                   | ✅ 21 Items                | ✅ Full Pro Registry             |
+| `jsrepo` Registry CLI                   | ✅ 23 Items                | ✅ Full Pro Registry             |
 | `DataTablePro` (search, sort, bulk bar) | —                          | ✅                               |
 | `/customers`, `/billing`, `/settings`   | Preview di sidebar         | ✅ Lengkap + validasi **Zod**    |
 | Auth Pages (`/login`, `/register`)      | —                          | ✅ Lengkap + validasi **Zod**    |
@@ -139,7 +139,7 @@ Jika ingin menyalin file tanpa CLI:
 
 ---
 
-## Katalog Registry (`21` Items)
+## Katalog Registry (`23` Items)
 
 | Item (`jsrepo add <name>`) | Type     | Add Mode             | Path Tujuan Default                                   | Dependencies Otomatis                                                                            |
 | -------------------------- | -------- | -------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -155,6 +155,8 @@ Jika ingin menyalin file tanpa CLI:
 | `slide-over-drawer`        | `ui`     | `when-added`         | `src/lib/components/ui/SlideOverDrawer.svelte`        | `bits-ui`, `lucide-svelte`, `cn`                                                                 |
 | `table`                    | `ui`     | `when-added`         | `src/lib/components/ui/Table.svelte`                  | `cn`                                                                                             |
 | `tabs`                     | `ui`     | `when-added`         | `src/lib/components/ui/Tabs.svelte`                   | `bits-ui`, `cn`                                                                                  |
+| `code-block`               | `ui`     | `when-added`         | `src/lib/components/ui/CodeBlock.svelte`              | `lucide-svelte`, `cn`                                                                            |
+| `kbd`                      | `ui`     | `when-added`         | `src/lib/components/ui/Kbd.svelte`                    | `cn`                                                                                             |
 | `kpi-sparkline`            | `blocks` | `when-added`         | `src/lib/components/blocks/KpiSparkline.svelte`       | `layerchart`, `d3-shape`, `lucide-svelte`, `card`, `badge`, `cn`                                 |
 | `revenue-chart`            | `blocks` | `when-added`         | `src/lib/components/blocks/RevenueChart.svelte`       | `layerchart`, `d3-shape`, `bits-ui`, `card`, `badge`, `cn`                                       |
 | `activity-timeline`        | `blocks` | `when-added`         | `src/lib/components/blocks/ActivityTimeline.svelte`   | `lucide-svelte`, `card`, `badge`, `cn`                                                           |

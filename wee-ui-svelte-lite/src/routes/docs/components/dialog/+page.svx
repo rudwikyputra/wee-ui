@@ -1,0 +1,63 @@
+<script lang="ts">
+	import { A11yReference, ApiReference, ComponentPreview, InstallTabs, ThemeTokens } from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Dialog.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import sizes from './examples/Sizes.svelte?example';
+	import triggerSnippet from './examples/TriggerSnippet.svelte?example';
+	import confirmDelete from './examples/ConfirmDelete.svelte?example';
+</script>
+
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import Button from '$lib/components/ui/Button.svelte';
+	import Dialog from '$lib/components/ui/Dialog.svelte';
+
+	let open = $state(false);
+</script>
+
+<Button onclick={() => (open = true)}>Edit profile</Button>
+
+<Dialog bind:open title="Edit profile">
+	<p>Dialog body.</p>
+</Dialog>
+```
+
+## Variants
+
+### Size
+
+<ComponentPreview example={sizes} />
+
+### Built-in trigger
+
+The `trigger` snippet renders inside the dialog's own `<button>`, so put plain content in it, like text or an icon, and not a `Button`. For a styled button, bind `open` as in the examples above.
+
+<ComponentPreview example={triggerSnippet} />
+
+## Examples
+
+### Confirm before deleting
+
+<ComponentPreview example={confirmDelete} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

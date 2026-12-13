@@ -1,0 +1,68 @@
+<script lang="ts">
+	import { A11yReference, ApiReference, ComponentPreview, InstallTabs, ThemeTokens } from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Tabs.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import sizes from './examples/Sizes.svelte?example';
+	import badgesAndDisabled from './examples/BadgesAndDisabled.svelte?example';
+	import onChange from './examples/OnChange.svelte?example';
+</script>
+
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+Tabs renders the pill row. Put each panel in `Tabs.Content` from Bits UI with the same `value` as its tab.
+
+```svelte
+<script lang="ts">
+	import { Tabs as BitsTabs } from 'bits-ui';
+	import Tabs, { type TabItem } from '$lib/components/ui/Tabs.svelte';
+
+	const items: TabItem[] = [
+		{ value: 'one', label: 'One' },
+		{ value: 'two', label: 'Two' }
+	];
+	let value = $state('one');
+</script>
+
+<Tabs {items} bind:value>
+	<BitsTabs.Content value="one">First panel</BitsTabs.Content>
+	<BitsTabs.Content value="two">Second panel</BitsTabs.Content>
+</Tabs>
+```
+
+## Variants
+
+### Size
+
+<ComponentPreview example={sizes} />
+
+### Badges and disabled tabs
+
+<ComponentPreview example={badgesAndDisabled} />
+
+## Examples
+
+### Reacting to changes
+
+Tabs works without panels too, as a segmented control.
+
+<ComponentPreview example={onChange} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

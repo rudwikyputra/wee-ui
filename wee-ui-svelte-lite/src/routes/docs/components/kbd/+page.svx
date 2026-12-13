@@ -1,0 +1,49 @@
+<script lang="ts">
+	import { A11yReference, ApiReference, ComponentPreview, InstallTabs, ThemeTokens } from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Kbd.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import sizes from './examples/Sizes.svelte?example';
+	import inText from './examples/InText.svelte?example';
+</script>
+
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import Kbd from '$lib/components/ui/Kbd.svelte';
+</script>
+
+<Kbd>⌘</Kbd><Kbd>K</Kbd>
+```
+
+## Variants
+
+### Size
+
+<ComponentPreview example={sizes} />
+
+## Examples
+
+### In a sentence
+
+<ComponentPreview example={inText} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />
