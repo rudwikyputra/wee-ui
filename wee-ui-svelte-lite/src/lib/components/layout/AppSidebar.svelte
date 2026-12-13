@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import {
 		Blocks,
+		BookOpen,
 		CreditCard,
 		LayoutDashboard,
 		PanelLeftClose,
@@ -29,6 +30,7 @@
 	const icons: Record<NavIconName, typeof LayoutDashboard> = {
 		'layout-dashboard': LayoutDashboard,
 		blocks: Blocks,
+		'book-open': BookOpen,
 		users: Users,
 		'credit-card': CreditCard,
 		settings: Settings

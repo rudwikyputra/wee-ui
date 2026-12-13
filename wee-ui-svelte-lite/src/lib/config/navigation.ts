@@ -1,4 +1,5 @@
-export type NavIconName = 'layout-dashboard' | 'blocks' | 'users' | 'credit-card' | 'settings';
+export type NavIconName =
+	'layout-dashboard' | 'blocks' | 'book-open' | 'users' | 'credit-card' | 'settings';
 
 export interface NavItem {
 	title: string;
@@ -26,6 +27,11 @@ export const navigationSections: NavSection[] = [
 				title: 'Components',
 				href: '/components',
 				icon: 'blocks'
+			},
+			{
+				title: 'Docs',
+				href: '/docs',
+				icon: 'book-open'
 			},
 			{
 				title: 'Customers',

@@ -1,0 +1,81 @@
+<script lang="ts">
+	import { A11yReference, ApiReference, ComponentPreview, InstallTabs, ThemeTokens } from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Button.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import variants from './examples/Variants.svelte?example';
+	import sizes from './examples/Sizes.svelte?example';
+	import withIcon from './examples/WithIcon.svelte?example';
+	import loading from './examples/Loading.svelte?example';
+	import disabled from './examples/Disabled.svelte?example';
+	import asLink from './examples/AsLink.svelte?example';
+	import formActions from './examples/FormActions.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import Button from '$lib/components/ui/Button.svelte';
+</script>
+
+<Button onclick={() => console.log('clicked')}>Click me</Button>
+```
+
+## Variants
+
+### Variant
+
+Use `primary` for the main action on a screen, `outline` or `secondary` for the rest, and `ghost` inside toolbars.
+
+<ComponentPreview example={variants} />
+
+### Size
+
+<ComponentPreview example={sizes} />
+
+### With an icon
+
+Put a Lucide icon before or after the label. The button adds the gap.
+
+<ComponentPreview example={withIcon} />
+
+### Loading
+
+There is no loading prop: disable the button and swap the label while work runs.
+
+<ComponentPreview example={loading} />
+
+### Disabled
+
+<ComponentPreview example={disabled} />
+
+### As a link
+
+Pass `href` and Button renders an `<a>` with the same styles.
+
+<ComponentPreview example={asLink} />
+
+## Examples
+
+### Form actions
+
+<ComponentPreview example={formActions} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

@@ -1,0 +1,103 @@
+---
+title: Installation
+---
+
+<svelte:head>
+	<title>Installation · Wee UI</title>
+</svelte:head>
+
+# Installation
+
+Add Wee UI to a SvelteKit project. You need **SvelteKit**, **Svelte 5** and **Tailwind CSS v4** already set up.
+
+## 1. Create a project
+
+Skip this step if you already have one.
+
+```bash
+bunx sv create my-app
+cd my-app
+bunx sv add tailwindcss
+```
+
+## 2. Connect the registry
+
+Wee UI is a [jsrepo](https://jsrepo.dev) registry. Connect it once per project:
+
+```bash
+bunx jsrepo init https://rudwikyputra.github.io/wee-ui/r
+```
+
+With npm, pnpm or yarn, swap `bunx` for `npx`, `pnpm dlx` or `yarn dlx`.
+
+During `init` you can also pull in the theme tokens (`src/app.css`) and the theme store (`src/lib/stores/theme.svelte.ts`). Say yes unless you already have your own tokens.
+
+## 3. Add components
+
+Add what you need. jsrepo copies the files into `src/lib/` and installs their npm dependencies:
+
+```bash
+bunx jsrepo add button card dialog
+```
+
+Then import them like any other file in your project:
+
+```svelte title="src/routes/+page.svelte"
+<script lang="ts">
+	import Button from '$lib/components/ui/Button.svelte';
+</script>
+
+<Button>Save changes</Button>
+```
+
+## 4. Fonts and dark mode
+
+Wee UI uses Plus Jakarta Sans and JetBrains Mono. Add them to `src/app.html` or your root layout:
+
+```svelte title="src/routes/+layout.svelte"
+<svelte:head>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+	<link
+		href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+		rel="stylesheet"
+	/>
+</svelte:head>
+```
+
+Dark mode switches when the `dark` class is on `<html>`. The `theme` store does that for you; call `theme.init()` once in your root layout.
+
+## Manual
+
+You can also skip jsrepo and copy files by hand. Every component page has a **Manual** tab with the source.
+
+1. Install the shared dependencies:
+
+```bash
+bun add clsx tailwind-merge lucide-svelte bits-ui
+# Only for the chart blocks (KpiSparkline, RevenueChart):
+bun add layerchart d3-shape && bun add -d @types/d3-shape
+```
+
+2. Copy [`src/app.css`](https://github.com/rudwikyputra/wee-ui/blob/main/wee-ui-svelte-lite/src/app.css), [`src/app.html`](https://github.com/rudwikyputra/wee-ui/blob/main/wee-ui-svelte-lite/src/app.html), [`src/lib/utils/cn.ts`](https://github.com/rudwikyputra/wee-ui/blob/main/wee-ui-svelte-lite/src/lib/utils/cn.ts) and [`src/lib/stores/theme.svelte.ts`](https://github.com/rudwikyputra/wee-ui/blob/main/wee-ui-svelte-lite/src/lib/stores/theme.svelte.ts) into your project. The `cn` helper merges Tailwind classes:
+
+```ts title="src/lib/utils/cn.ts"
+import { clsx, type ClassValue } from 'clsx';
+import { twMerge } from 'tailwind-merge';
+
+export function cn(...inputs: ClassValue[]) {
+	return twMerge(clsx(inputs));
+}
+```
+
+3. Copy the components you want from `src/lib/components/{ui,blocks,layout}/`, or from the Manual tab on each page.
+
+4. Components import with `#lib/...` paths. Either add this to `package.json`, or change those imports to `$lib/...`:
+
+```json title="package.json"
+{
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	}
+}
+```
