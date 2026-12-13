@@ -1,0 +1,75 @@
+<script lang="ts">
+	import { A11yReference, ApiReference, ComponentPreview, InstallTabs, ThemeTokens } from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Accordion.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import single from './examples/Single.svelte?example';
+	import multiple from './examples/Multiple.svelte?example';
+	import defaultOpen from './examples/DefaultOpen.svelte?example';
+	import disabledItem from './examples/DisabledItem.svelte?example';
+	import faq from './examples/Faq.svelte?example';
+</script>
+
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import Accordion, { type AccordionItem } from '$lib/components/ui/Accordion.svelte';
+
+	const items: AccordionItem[] = [
+		{ value: 'one', title: 'First', content: 'First body.' },
+		{ value: 'two', title: 'Second', content: 'Second body.' }
+	];
+</script>
+
+<Accordion {items} />
+```
+
+## Variants
+
+### Single
+
+<ComponentPreview example={single} />
+
+### Multiple
+
+Set `type="multiple"` and bind an array to keep several sections open.
+
+<ComponentPreview example={multiple} />
+
+### Open by default
+
+Pass the value of the section that should start open.
+
+<ComponentPreview example={defaultOpen} />
+
+### Disabled item
+
+<ComponentPreview example={disabledItem} />
+
+## Examples
+
+### FAQ with custom content
+
+The `content` snippet gets each item, so a section can hold any markup.
+
+<ComponentPreview example={faq} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

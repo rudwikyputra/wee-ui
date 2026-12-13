@@ -41,5 +41,13 @@ export const uiDisplay: RegistryItem[] = [
 		description: 'Keyboard key hint for shortcuts like Cmd+K',
 		categories: ['ui', 'data'],
 		files: [{ path: 'src/lib/components/ui/Kbd.svelte' }]
+	},
+	{
+		name: 'separator',
+		type: 'ui',
+		title: 'Separator',
+		description: 'Hairline divider, horizontal or vertical, with an optional label in the middle',
+		categories: ['ui', 'primitives'],
+		files: [{ path: 'src/lib/components/ui/Separator.svelte' }]
 	}
 ];

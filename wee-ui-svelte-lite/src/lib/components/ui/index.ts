@@ -15,6 +15,9 @@ export { default as SlideOverDrawer } from './SlideOverDrawer.svelte';
 // Navigation
 export { default as Tabs } from './Tabs.svelte';
 export type { TabItem } from './Tabs.svelte';
+export { default as Accordion } from './Accordion.svelte';
+export type { AccordionItem, AccordionType } from './Accordion.svelte';
+export { default as Collapsible } from './Collapsible.svelte';
 
 // Data display
 export { default as Badge } from './Badge.svelte';
@@ -25,3 +28,5 @@ export { default as CodeBlock } from './CodeBlock.svelte';
 export { default as Kbd } from './Kbd.svelte';
 export type { KbdSize } from './Kbd.svelte';
 export { default as Table } from './Table.svelte';
+export { default as Separator } from './Separator.svelte';
+export type { SeparatorOrientation } from './Separator.svelte';

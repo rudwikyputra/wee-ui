@@ -1,0 +1,61 @@
+<script lang="ts">
+	import { A11yReference, ApiReference, ComponentPreview, InstallTabs, ThemeTokens } from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Separator.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import horizontal from './examples/Horizontal.svelte?example';
+	import vertical from './examples/Vertical.svelte?example';
+	import withLabel from './examples/WithLabel.svelte?example';
+	import signIn from './examples/SignIn.svelte?example';
+</script>
+
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import Separator from '$lib/components/ui/Separator.svelte';
+</script>
+
+<Separator />
+```
+
+## Variants
+
+### Horizontal
+
+<ComponentPreview example={horizontal} />
+
+### Vertical
+
+A vertical line stretches to the height of its flex row, so give the row a height.
+
+<ComponentPreview example={vertical} />
+
+### With a label
+
+<ComponentPreview example={withLabel} />
+
+## Examples
+
+### Sign-in options
+
+<ComponentPreview example={signIn} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />
