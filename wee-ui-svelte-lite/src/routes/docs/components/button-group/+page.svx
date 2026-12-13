@@ -1,0 +1,84 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/ButtonGroup.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import horizontal from './examples/Horizontal.svelte?example';
+	import vertical from './examples/Vertical.svelte?example';
+	import divided from './examples/Divided.svelte?example';
+	import iconsAndText from './examples/IconsAndText.svelte?example';
+	import editorToolbar from './examples/EditorToolbar.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import Button from '$lib/components/ui/Button.svelte';
+	import ButtonGroup from '$lib/components/ui/ButtonGroup.svelte';
+</script>
+
+<ButtonGroup aria-label="Document actions">
+	<Button variant="outline">Cut</Button>
+	<Button variant="outline">Copy</Button>
+	<Button variant="outline">Paste</Button>
+</ButtonGroup>
+```
+
+## Variants
+
+### Horizontal
+
+The default layout places buttons in a single row, collapses inner borders, and rounds only the outer corners.
+
+<ComponentPreview example={horizontal} />
+
+### Vertical
+
+Set `orientation="vertical"` to stack buttons into a column and stretch each item to match the widest button.
+
+<ComponentPreview example={vertical} />
+
+### With divider
+
+Pass `divided` to draw a crisp separator between joined buttons — ideal for `primary` split actions, `secondary` groups, or `ghost` toolbars.
+
+<ComponentPreview example={divided} />
+
+### Mixed icons and text
+
+Combine `size="icon"` buttons with text or icon-and-label buttons inside the same group. Always add an `aria-label` to icon-only buttons.
+
+<ComponentPreview example={iconsAndText} />
+
+## Examples
+
+### Editor toolbar
+
+Pair multiple `ButtonGroup` bars inside a `Card` for formatting controls, alongside a `divided` primary split action at the footer.
+
+<ComponentPreview example={editorToolbar} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

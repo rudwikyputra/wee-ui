@@ -1,0 +1,80 @@
+<script lang="ts">
+	import { A11yReference, ApiReference, ComponentPreview, InstallTabs, ThemeTokens } from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Label.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import defaultVariant from './examples/Default.svelte?example';
+	import required from './examples/Required.svelte?example';
+	import optional from './examples/Optional.svelte?example';
+	import disabled from './examples/Disabled.svelte?example';
+	import withInput from './examples/WithInput.svelte?example';
+	import accountForm from './examples/AccountForm.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import Input from '$lib/components/ui/Input.svelte';
+	import Label from '$lib/components/ui/Label.svelte';
+</script>
+
+<div class="space-y-1.5">
+	<Label for="email" required>Email</Label>
+	<Input id="email" type="email" placeholder="you@example.com" required />
+</div>
+```
+
+## Variants
+
+### Default
+
+<ComponentPreview example={defaultVariant} />
+
+### Required
+
+Adds a coral `*` indicator along with screen-reader `(required)` text. When both `required` and `optional` are set, `required` wins.
+
+<ComponentPreview example={required} />
+
+### Optional
+
+Marks non-mandatory fields with a muted `(optional)` tag.
+
+<ComponentPreview example={optional} />
+
+### Disabled
+
+Pass `disabled` directly, or use Tailwind's `peer-disabled` modifier when the label immediately follows a `.peer` control.
+
+<ComponentPreview example={disabled} />
+
+## Examples
+
+### Custom label row
+
+Pair `Label` with `Input` and `Button` when you want extra metadata or actions alongside the label.
+
+<ComponentPreview example={withInput} />
+
+### Account settings
+
+<ComponentPreview example={accountForm} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

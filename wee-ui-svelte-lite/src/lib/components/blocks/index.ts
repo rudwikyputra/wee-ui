@@ -12,3 +12,6 @@ export type { TransactionStatus, TransactionRow } from './RecentTransactions.sve
 
 export { default as CommandPalette } from './CommandPalette.svelte';
 export type { CommandIcon, CommandItem } from './CommandPalette.svelte';
+
+export { default as LoginSimple } from './LoginSimple.svelte';
+export type { LoginVariant, LoginPayload } from './LoginSimple.svelte';

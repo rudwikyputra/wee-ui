@@ -1,0 +1,80 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Textarea.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import defaultVariant from './examples/Default.svelte?example';
+	import autoResize from './examples/AutoResize.svelte?example';
+	import characterLimit from './examples/CharacterLimit.svelte?example';
+	import errorVariant from './examples/Error.svelte?example';
+	import disabled from './examples/Disabled.svelte?example';
+	import feedbackForm from './examples/FeedbackForm.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import Textarea from '$lib/components/ui/Textarea.svelte';
+
+	let bio = $state('');
+</script>
+
+<Textarea label="Bio" bind:value={bio} />
+```
+
+## Variants
+
+### Default
+
+<ComponentPreview example={defaultVariant} />
+
+### Auto-resize
+
+Turn on `autoResize` to grow the field vertically as the user types and hide the manual resize handle.
+
+<ComponentPreview example={autoResize} />
+
+### Character limit and counter
+
+Set `showCount` to display a live character counter in the footer row, with or without `maxlength`. The counter turns coral once the text nears the limit or when an error is shown.
+
+<ComponentPreview example={characterLimit} />
+
+### With an error
+
+<ComponentPreview example={errorVariant} />
+
+### Disabled
+
+<ComponentPreview example={disabled} />
+
+## Examples
+
+### Feedback form
+
+<ComponentPreview example={feedbackForm} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

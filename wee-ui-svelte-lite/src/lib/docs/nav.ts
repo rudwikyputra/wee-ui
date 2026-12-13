@@ -59,6 +59,11 @@ export const blockLinks: DocsLink[] = [
 		title: 'Dashboard demo',
 		href: '/',
 		description: 'KPI sparklines, revenue chart, activity timeline, transactions and Cmd+K'
+	},
+	{
+		title: 'Simple Login',
+		href: '/login',
+		description: 'Centered and split login page block with client-side validation'
 	}
 ];
 
