@@ -9,6 +9,8 @@ export { default as Input } from './Input.svelte';
 // Overlay
 export { default as Dialog } from './Dialog.svelte';
 export { default as SlideOverDrawer } from './SlideOverDrawer.svelte';
+export { default as Popover } from './Popover.svelte';
+export type { PopoverSide, PopoverAlign, PopoverTriggerProps } from './Popover.svelte';
 
 // Feedback
 

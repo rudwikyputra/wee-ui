@@ -289,6 +289,50 @@
 			]
 		},
 		{
+			"name": "popover",
+			"title": "Popover",
+			"description": "Floating panel anchored to a trigger, powered by Bits UI Popover with a Svelte fly transition",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Popover.svelte",
+					"relativePath": "src/lib/components/ui/Popover.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"overlays"
+			]
+		},
+		{
 			"name": "tabs",
 			"title": "Tabs",
 			"description": "Segmented pill tabs built on Bits UI Tabs with optional badge counts",

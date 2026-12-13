@@ -17,5 +17,14 @@ export const uiOverlay: RegistryItem[] = [
 		description: 'Slide-over side drawer powered by Bits UI Dialog with Svelte fly transitions',
 		categories: ['ui', 'overlays'],
 		files: [{ path: 'src/lib/components/ui/SlideOverDrawer.svelte' }]
+	},
+	{
+		name: 'popover',
+		type: 'ui',
+		title: 'Popover',
+		description:
+			'Floating panel anchored to a trigger, powered by Bits UI Popover with a Svelte fly transition',
+		categories: ['ui', 'overlays'],
+		files: [{ path: 'src/lib/components/ui/Popover.svelte' }]
 	}
 ];
