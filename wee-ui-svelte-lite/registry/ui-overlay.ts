@@ -17,5 +17,22 @@ export const uiOverlay: RegistryItem[] = [
 		description: 'Slide-over side drawer powered by Bits UI Dialog with Svelte fly transitions',
 		categories: ['ui', 'overlays'],
 		files: [{ path: 'src/lib/components/ui/SlideOverDrawer.svelte' }]
+	},
+	{
+		name: 'tooltip',
+		type: 'ui',
+		title: 'Tooltip',
+		description:
+			'Short hover and focus label with optional keyboard shortcut, powered by Bits UI Tooltip',
+		categories: ['ui', 'overlays'],
+		files: [{ path: 'src/lib/components/ui/Tooltip.svelte' }]
+	},
+	{
+		name: 'hover-card',
+		type: 'ui',
+		title: 'HoverCard',
+		description: 'Hover preview card for links and people, powered by Bits UI Link Preview',
+		categories: ['ui', 'overlays'],
+		files: [{ path: 'src/lib/components/ui/HoverCard.svelte' }]
 	}
 ];

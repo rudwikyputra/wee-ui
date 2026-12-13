@@ -9,6 +9,10 @@ export { default as Input } from './Input.svelte';
 // Overlay
 export { default as Dialog } from './Dialog.svelte';
 export { default as SlideOverDrawer } from './SlideOverDrawer.svelte';
+export { default as Tooltip } from './Tooltip.svelte';
+export type { TooltipSide, TooltipAlign, TooltipTriggerProps } from './Tooltip.svelte';
+export { default as HoverCard } from './HoverCard.svelte';
+export type { HoverCardSide, HoverCardAlign, HoverCardTriggerProps } from './HoverCard.svelte';
 
 // Feedback
 
