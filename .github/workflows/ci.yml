@@ -8,7 +8,7 @@ on:
 
 jobs:
   verify-lite:
-    name: Lint, Typecheck & Build (wee-ui-svelte-lite)
+    name: Lint, Registry, Typecheck & Build (wee-ui-svelte-lite)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -28,6 +28,9 @@ jobs:
 
       - name: Check formatting & ESLint
         run: bun run lint
+
+      - name: Build jsrepo registry
+        run: bun run registry:build
 
       - name: Typecheck & Production Build
         run: bun run verify

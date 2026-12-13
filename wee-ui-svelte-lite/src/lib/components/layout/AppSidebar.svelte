@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import {
 		Blocks,
@@ -13,7 +14,7 @@
 	} from 'lucide-svelte';
 	import { fly, fade } from 'svelte/transition';
 	import { navigationSections, type NavIconName } from '#lib/config/navigation.ts';
-	import { Badge } from '#lib/components/ui/index.ts';
+	import Badge from '#lib/components/ui/Badge.svelte';
 	import { cn } from '#lib/utils/cn.ts';
 
 	type Props = {
@@ -33,16 +34,33 @@
 		settings: Settings
 	};
 
+	const basePrefix = resolve('').replace(/\/$/, '');
+
+	function resolveHref(href: string): string {
+		const clean = href.replace(/^\/+/, '');
+		return resolve(clean as '');
+	}
+
+	function normalizePathname(pathname: string): string {
+		let p = pathname;
+		if (basePrefix && p.startsWith(basePrefix)) {
+			p = p.slice(basePrefix.length);
+		}
+		p = p.replace(/\/+$/, '');
+		return p === '' ? '/' : p;
+	}
+
 	function isActive(href: string) {
-		if (href === '/') return page.url.pathname === '/';
-		return page.url.pathname.startsWith(href);
+		const current = normalizePathname(page.url.pathname);
+		if (href === '/') return current === '/';
+		return current.startsWith(href);
 	}
 </script>
 
 {#snippet sidebarContent(isCollapsed: boolean)}
 	<div class="flex h-14 items-center justify-between border-b border-border px-3.5">
 		<a
-			href="/"
+			href={resolveHref('/')}
 			class={cn(
 				'flex items-center gap-2.5 overflow-hidden rounded-lg transition-opacity hover:opacity-90',
 				isCollapsed && 'mx-auto'
@@ -106,7 +124,7 @@
 						</div>
 					{:else}
 						<a
-							href={item.href}
+							href={resolveHref(item.href)}
 							onclick={onCloseMobile}
 							class={cn(
 								'group relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium',

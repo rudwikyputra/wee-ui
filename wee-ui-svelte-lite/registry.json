@@ -1,0 +1,1069 @@
+{
+	"name": "wee-ui-svelte-lite",
+	"description": "Playful Minimalism dashboard UI kit & blocks for Svelte 5 + Tailwind CSS v4",
+	"homepage": "https://rudwikyputra.github.io/wee-ui/",
+	"repository": "https://github.com/rudwikyputra/wee-ui",
+	"version": "0.1.0",
+	"type": "repository",
+	"defaultPaths": {
+		"ui": "src/lib/components/ui",
+		"blocks": "src/lib/components/blocks",
+		"layout": "src/lib/components/layout",
+		"utils": "src/lib/utils",
+		"stores": "src/lib/stores",
+		"config": "src/lib/config",
+		"styles": "src"
+	},
+	"items": [
+		{
+			"name": "cn",
+			"title": "Class Merge Utility",
+			"description": "clsx + tailwind-merge class merging helper",
+			"type": "utils",
+			"add": "when-needed",
+			"registryDependencies": [],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "clsx",
+					"version": "^2.1.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "tailwind-merge",
+					"version": "^3.7.3"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "utils",
+					"role": "file",
+					"path": "cn.ts",
+					"relativePath": "src/lib/utils/cn.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			]
+		},
+		{
+			"name": "theme",
+			"title": "Theme State Store",
+			"description": "Svelte 5 runes light/dark/system theme store with localStorage persistence",
+			"type": "stores",
+			"add": "optionally-on-init",
+			"registryDependencies": [],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "stores",
+					"role": "file",
+					"path": "theme.svelte.ts",
+					"relativePath": "src/lib/stores/theme.svelte.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			]
+		},
+		{
+			"name": "tokens",
+			"title": "Playful Minimalism Theme Tokens",
+			"description": "Tailwind CSS v4 @theme & CSS variables for Light (Warm Paper) and Dark (Deep Charcoal)",
+			"type": "styles",
+			"add": "optionally-on-init",
+			"registryDependencies": [],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "styles",
+					"role": "file",
+					"path": "app.css",
+					"relativePath": "src/app.css",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			]
+		},
+		{
+			"name": "navigation",
+			"title": "Navigation Config",
+			"description": "Sidebar menu sections and page title metadata",
+			"type": "config",
+			"add": "when-needed",
+			"registryDependencies": [],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "config",
+					"role": "file",
+					"path": "navigation.ts",
+					"relativePath": "src/lib/config/navigation.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			]
+		},
+		{
+			"name": "button",
+			"title": "Button",
+			"description": "Tactile button/anchor component with 5 variants and 4 sizes",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Button.svelte",
+					"relativePath": "src/lib/components/ui/Button.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"primitives"
+			]
+		},
+		{
+			"name": "card",
+			"title": "Card",
+			"description": "Layered surface card with 1px hairline border and optional hover state",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Card.svelte",
+					"relativePath": "src/lib/components/ui/Card.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"primitives"
+			]
+		},
+		{
+			"name": "badge",
+			"title": "Badge",
+			"description": "Status pill badge with Playful Minimalism accent colors and optional dot",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Badge.svelte",
+					"relativePath": "src/lib/components/ui/Badge.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"primitives"
+			]
+		},
+		{
+			"name": "input",
+			"title": "Input",
+			"description": "Bindable Svelte 5 input with label, hint, error state, and leading/trailing snippets",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Input.svelte",
+					"relativePath": "src/lib/components/ui/Input.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
+			"name": "dialog",
+			"title": "Dialog",
+			"description": "Accessible modal dialog powered by Bits UI with Svelte fade/scale transitions",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Dialog.svelte",
+					"relativePath": "src/lib/components/ui/Dialog.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"overlays"
+			]
+		},
+		{
+			"name": "slide-over-drawer",
+			"title": "SlideOverDrawer",
+			"description": "Slide-over side drawer powered by Bits UI Dialog with Svelte fly transitions",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "SlideOverDrawer.svelte",
+					"relativePath": "src/lib/components/ui/SlideOverDrawer.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"overlays"
+			]
+		},
+		{
+			"name": "table",
+			"title": "Table",
+			"description": "Responsive table container with hairline borders and divide-y rows",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Table.svelte",
+					"relativePath": "src/lib/components/ui/Table.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"data"
+			]
+		},
+		{
+			"name": "tabs",
+			"title": "Tabs",
+			"description": "Segmented pill tabs built on Bits UI Tabs with optional badge counts",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Tabs.svelte",
+					"relativePath": "src/lib/components/ui/Tabs.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"navigation"
+			]
+		},
+		{
+			"name": "kpi-sparkline",
+			"title": "KpiSparkline",
+			"description": "KPI metric card with tabular-nums readout, delta badge, and LayerChart area sparkline",
+			"type": "blocks",
+			"add": "when-added",
+			"registryDependencies": [
+				"card",
+				"badge",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "layerchart",
+					"version": "^2.16.0"
+				},
+				{
+					"ecosystem": "js",
+					"name": "d3-shape",
+					"version": "^3.2.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "blocks",
+					"role": "file",
+					"path": "KpiSparkline.svelte",
+					"relativePath": "src/lib/components/blocks/KpiSparkline.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Card.svelte",
+							"item": "card",
+							"file": {
+								"type": "ui",
+								"path": "Card.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Badge.svelte",
+							"item": "badge",
+							"file": {
+								"type": "ui",
+								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"blocks",
+				"charts"
+			]
+		},
+		{
+			"name": "revenue-chart",
+			"title": "RevenueChart",
+			"description": "Multi-series Revenue vs Target LayerChart visualization with 7D/30D/12M timeframe tabs",
+			"type": "blocks",
+			"add": "when-added",
+			"registryDependencies": [
+				"card",
+				"badge",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "layerchart",
+					"version": "^2.16.0"
+				},
+				{
+					"ecosystem": "js",
+					"name": "d3-shape",
+					"version": "^3.2.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "blocks",
+					"role": "file",
+					"path": "RevenueChart.svelte",
+					"relativePath": "src/lib/components/blocks/RevenueChart.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Card.svelte",
+							"item": "card",
+							"file": {
+								"type": "ui",
+								"path": "Card.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Badge.svelte",
+							"item": "badge",
+							"file": {
+								"type": "ui",
+								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"blocks",
+				"charts"
+			]
+		},
+		{
+			"name": "activity-timeline",
+			"title": "ActivityTimeline",
+			"description": "Workspace activity feed with category filter pills and colored status dots",
+			"type": "blocks",
+			"add": "when-added",
+			"registryDependencies": [
+				"badge",
+				"card",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "blocks",
+					"role": "file",
+					"path": "ActivityTimeline.svelte",
+					"relativePath": "src/lib/components/blocks/ActivityTimeline.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Badge.svelte",
+							"item": "badge",
+							"file": {
+								"type": "ui",
+								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Card.svelte",
+							"item": "card",
+							"file": {
+								"type": "ui",
+								"path": "Card.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"blocks",
+				"feeds"
+			]
+		},
+		{
+			"name": "recent-transactions",
+			"title": "RecentTransactions",
+			"description": "Interactive invoice ledger table with status filter pills and row selection callback",
+			"type": "blocks",
+			"add": "when-added",
+			"registryDependencies": [
+				"badge",
+				"card",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "blocks",
+					"role": "file",
+					"path": "RecentTransactions.svelte",
+					"relativePath": "src/lib/components/blocks/RecentTransactions.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Badge.svelte",
+							"item": "badge",
+							"file": {
+								"type": "ui",
+								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Card.svelte",
+							"item": "card",
+							"file": {
+								"type": "ui",
+								"path": "Card.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"blocks",
+				"data"
+			]
+		},
+		{
+			"name": "command-palette",
+			"title": "CommandPalette",
+			"description": "Keyboard-driven Cmd+K / Ctrl+K command launcher with instant search and grouping",
+			"type": "blocks",
+			"add": "when-added",
+			"registryDependencies": [
+				"badge",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "blocks",
+					"role": "file",
+					"path": "CommandPalette.svelte",
+					"relativePath": "src/lib/components/blocks/CommandPalette.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Badge.svelte",
+							"item": "badge",
+							"file": {
+								"type": "ui",
+								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"blocks",
+				"navigation"
+			]
+		},
+		{
+			"name": "theme-switcher",
+			"title": "ThemeSwitcher",
+			"description": "Tactile light/dark theme toggle button synced with theme store",
+			"type": "layout",
+			"add": "when-added",
+			"registryDependencies": [
+				"theme",
+				"button"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "layout",
+					"role": "file",
+					"path": "ThemeSwitcher.svelte",
+					"relativePath": "src/lib/components/layout/ThemeSwitcher.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/stores/theme.svelte.ts",
+							"item": "theme",
+							"file": {
+								"type": "stores",
+								"path": "theme.svelte.ts"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Button.svelte",
+							"item": "button",
+							"file": {
+								"type": "ui",
+								"path": "Button.svelte"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"layout"
+			]
+		},
+		{
+			"name": "user-menu",
+			"title": "UserMenu",
+			"description": "Avatar dropdown menu built on Bits UI DropdownMenu with theme & command triggers",
+			"type": "layout",
+			"add": "when-added",
+			"registryDependencies": [
+				"badge",
+				"theme",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "layout",
+					"role": "file",
+					"path": "UserMenu.svelte",
+					"relativePath": "src/lib/components/layout/UserMenu.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Badge.svelte",
+							"item": "badge",
+							"file": {
+								"type": "ui",
+								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/stores/theme.svelte.ts",
+							"item": "theme",
+							"file": {
+								"type": "stores",
+								"path": "theme.svelte.ts"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"layout"
+			]
+		},
+		{
+			"name": "app-sidebar",
+			"title": "AppSidebar",
+			"description": "Collapsible desktop sidebar (240px/64px) and animated mobile drawer",
+			"type": "layout",
+			"add": "when-added",
+			"registryDependencies": [
+				"navigation",
+				"badge",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "layout",
+					"role": "file",
+					"path": "AppSidebar.svelte",
+					"relativePath": "src/lib/components/layout/AppSidebar.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/config/navigation.ts",
+							"item": "navigation",
+							"file": {
+								"type": "config",
+								"path": "navigation.ts"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Badge.svelte",
+							"item": "badge",
+							"file": {
+								"type": "ui",
+								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"layout",
+				"navigation"
+			]
+		},
+		{
+			"name": "top-navbar",
+			"title": "TopNavbar",
+			"description": "Sticky 56px header bar with breadcrumb, Cmd+K trigger, notification menu, and UserMenu",
+			"type": "layout",
+			"add": "when-added",
+			"registryDependencies": [
+				"navigation",
+				"badge",
+				"button",
+				"cn",
+				"theme-switcher",
+				"user-menu"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "layout",
+					"role": "file",
+					"path": "TopNavbar.svelte",
+					"relativePath": "src/lib/components/layout/TopNavbar.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/config/navigation.ts",
+							"item": "navigation",
+							"file": {
+								"type": "config",
+								"path": "navigation.ts"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Badge.svelte",
+							"item": "badge",
+							"file": {
+								"type": "ui",
+								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Button.svelte",
+							"item": "button",
+							"file": {
+								"type": "ui",
+								"path": "Button.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						},
+						{
+							"import": "./ThemeSwitcher.svelte",
+							"item": "theme-switcher",
+							"file": {
+								"type": "layout",
+								"path": "ThemeSwitcher.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "./UserMenu.svelte",
+							"item": "user-menu",
+							"file": {
+								"type": "layout",
+								"path": "UserMenu.svelte"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"layout",
+				"navigation"
+			]
+		}
+	]
+}

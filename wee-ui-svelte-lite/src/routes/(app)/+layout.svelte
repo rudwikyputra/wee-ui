@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { CommandPalette, type CommandItem } from '#lib/components/blocks/index.ts';
 	import AppSidebar from '#lib/components/layout/AppSidebar.svelte';
 	import TopNavbar from '#lib/components/layout/TopNavbar.svelte';
@@ -19,11 +20,11 @@
 			return;
 		}
 		if (item.id === 'nav-overview') {
-			void goto('/');
+			void goto(resolve('/(app)'));
 			return;
 		}
 		if (item.id === 'nav-components') {
-			void goto('/components');
+			void goto(resolve('/(app)/components'));
 			return;
 		}
 		if (item.id === 'action-new-report' && typeof window !== 'undefined') {

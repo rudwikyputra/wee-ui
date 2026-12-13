@@ -1,10 +1,22 @@
+<script lang="ts" module>
+	export type NavbarNotification = {
+		id: string;
+		title: string;
+		description: string;
+		timestamp: string;
+		unread: boolean;
+		tone: 'mint' | 'violet' | 'amber';
+	};
+</script>
+
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { DropdownMenu } from 'bits-ui';
 	import { Bell, CheckCheck, Menu, Search } from 'lucide-svelte';
 	import { pageTitles } from '#lib/config/navigation.ts';
-	import type { MockNotificationItem } from '#lib/data/mock.ts';
-	import { Badge, Button } from '#lib/components/ui/index.ts';
+	import Badge from '#lib/components/ui/Badge.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
 	import { cn } from '#lib/utils/cn.ts';
 	import ThemeSwitcher from './ThemeSwitcher.svelte';
 	import UserMenu, { type UserProfile } from './UserMenu.svelte';
@@ -13,7 +25,7 @@
 		onOpenMobile?: () => void;
 		onOpenCommandPalette?: () => void;
 		user?: UserProfile;
-		notifications?: MockNotificationItem[];
+		notifications?: NavbarNotification[];
 	};
 
 	let {
@@ -32,7 +44,18 @@
 	let feedbackNotice = $state('');
 	let feedbackTimer: ReturnType<typeof setTimeout> | undefined;
 
-	const currentTitle = $derived(pageTitles[page.url.pathname] ?? 'Overview');
+	const basePrefix = resolve('').replace(/\/$/, '');
+
+	function normalizePathname(pathname: string): string {
+		let p = pathname;
+		if (basePrefix && p.startsWith(basePrefix)) {
+			p = p.slice(basePrefix.length);
+		}
+		p = p.replace(/\/+$/, '');
+		return p === '' ? '/' : p;
+	}
+
+	const currentTitle = $derived(pageTitles[normalizePathname(page.url.pathname)] ?? 'Overview');
 
 	const notificationList = $derived(
 		notifications.map((item) => ({
@@ -43,7 +66,7 @@
 
 	const unreadCount = $derived(notificationList.filter((item) => item.isUnread).length);
 
-	const toneDotClasses: Record<MockNotificationItem['tone'], string> = {
+	const toneDotClasses: Record<NavbarNotification['tone'], string> = {
 		mint: 'bg-pop-mint',
 		violet: 'bg-primary',
 		amber: 'bg-pop-amber'

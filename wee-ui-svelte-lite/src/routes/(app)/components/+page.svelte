@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import {
 		AlertCircle,
 		ArrowRight,
@@ -156,7 +157,7 @@
 		</div>
 
 		<div class="flex items-center gap-2">
-			<Button href="/" variant="outline" size="sm">
+			<Button href={resolve('/(app)')} variant="outline" size="sm">
 				Back to Overview
 				<ArrowRight class="h-3.5 w-3.5" />
 			</Button>
