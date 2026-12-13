@@ -4,7 +4,7 @@
 	import source from '#lib/components/ui/Dialog.svelte?highlight';
 	import demo from './examples/Demo.svelte?example';
 	import sizes from './examples/Sizes.svelte?example';
-	import controlled from './examples/Controlled.svelte?example';
+	import triggerSnippet from './examples/TriggerSnippet.svelte?example';
 	import confirmDelete from './examples/ConfirmDelete.svelte?example';
 </script>
 
@@ -25,10 +25,9 @@
 	let open = $state(false);
 </script>
 
+<Button onclick={() => (open = true)}>Edit profile</Button>
+
 <Dialog bind:open title="Edit profile">
-	{#snippet trigger()}
-		<Button>Open</Button>
-	{/snippet}
 	<p>Dialog body.</p>
 </Dialog>
 ```
@@ -39,11 +38,11 @@
 
 <ComponentPreview example={sizes} />
 
-### Controlled
+### Built-in trigger
 
-Leave out `trigger` and bind `open` to open the dialog from anywhere.
+The `trigger` snippet renders inside the dialog's own `<button>`, so put plain content in it, like text or an icon, and not a `Button`. For a styled button, bind `open` as in the examples above.
 
-<ComponentPreview example={controlled} />
+<ComponentPreview example={triggerSnippet} />
 
 ## Examples
 

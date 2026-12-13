@@ -70,4 +70,6 @@ These are the default folders from `defaultPaths` in `jsrepo.config.ts`. You can
 
 ## Import paths
 
-Inside this repository, components import each other with `#lib/...` paths, such as `#lib/utils/cn.ts`. jsrepo rewrites those to relative paths when it copies them, so they work in your project without any setup.
+Inside this repository, components import each other with `#lib/...` paths, such as `#lib/utils/cn.ts`. jsrepo rewrites those to relative paths when it copies them.
+
+Some imports keep their `.ts` extension, such as `cn.ts`. SvelteKit 3 accepts that. On SvelteKit 2, either set `"allowImportingTsExtensions": true` in `tsconfig.json` or change those imports to `.js`.

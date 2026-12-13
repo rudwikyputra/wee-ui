@@ -37,7 +37,7 @@ export const meta: ComponentMeta = {
 			type: 'boolean',
 			default: 'false',
 			description:
-				'Hides the title, description and close button visually. They stay for screen readers.'
+				'Hides the header. The title and description stay for screen readers; the close button is removed, so give the body or footer a way to close.'
 		},
 		{ name: 'class', type: 'string', description: 'Extra classes for the panel.' }
 	],
@@ -46,7 +46,7 @@ export const meta: ComponentMeta = {
 			name: 'trigger',
 			type: 'Snippet',
 			description:
-				'Content of the button that opens the dialog. Leave it out to control open yourself.'
+				'Content of the built-in button that opens the dialog. Use plain content, not a Button. For a styled button, bind open instead.'
 		},
 		{ name: 'children', type: 'Snippet', description: 'Body.' },
 		{ name: 'footer', type: 'Snippet', description: 'Actions, right-aligned under a divider.' }

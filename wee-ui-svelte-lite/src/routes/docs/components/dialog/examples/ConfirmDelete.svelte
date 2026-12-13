@@ -18,15 +18,16 @@
 		<Button variant="ghost" size="sm" onclick={() => (deleted = false)}>Undo</Button>
 	</div>
 {:else}
+	<Button variant="destructive" onclick={() => (open = true)}>
+		<Trash2 class="h-4 w-4" />Delete project
+	</Button>
+
 	<Dialog
 		bind:open
 		size="sm"
 		title="Delete this project?"
 		description="Its pages and files go with it. This can't be undone."
 	>
-		{#snippet trigger()}
-			<Button variant="destructive"><Trash2 class="h-4 w-4" />Delete project</Button>
-		{/snippet}
 		{#snippet footer()}
 			<Button variant="ghost" size="sm" onclick={() => (open = false)}>Keep it</Button>
 			<Button variant="destructive" size="sm" onclick={confirm}>Delete</Button>

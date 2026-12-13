@@ -36,7 +36,10 @@ function languageOf(file: string): string {
 	return ext;
 }
 
-/** Highlights code into HTML. The output escapes braces, so it is safe for `{@html}`. */
+/**
+ * Highlights code into HTML. Only used on files in this repository; the highlighter escapes
+ * <, > and & (and braces), so the output is safe to render with `{@html}`.
+ */
 export async function highlightCode(code: string, lang: string): Promise<string> {
 	const longestFence = Math.max(2, ...(code.match(/`+/g) ?? []).map((run) => run.length));
 	const fence = '`'.repeat(longestFence + 1);
@@ -73,7 +76,9 @@ export function docsCode(): Plugin {
 			const file = rest.slice(separator + 1);
 			this.addWatchFile(file);
 
-			const code = (await readFile(file, 'utf8')).trimEnd();
+			const source = (await readFile(file, 'utf8')).trimEnd();
+			// Examples are shown as code people copy into their own app, where $lib/ is the usual alias.
+			const code = query === 'example' ? source.replace(/(['"])#lib\//g, '$1$$lib/') : source;
 			const html = await highlightCode(code, languageOf(file));
 			const data = `code: ${JSON.stringify(code)}, html: ${JSON.stringify(html)}`;
 

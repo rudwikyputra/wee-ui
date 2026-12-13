@@ -37,7 +37,7 @@
 	};
 
 	const dependencies = $derived(meta.dependencies ?? []);
-	const targetPath = $derived(`src/lib/components/ui/${meta.source.split('/').pop() ?? ''}`);
+	const targetPath = $derived(meta.source);
 </script>
 
 <div class="not-prose my-5">

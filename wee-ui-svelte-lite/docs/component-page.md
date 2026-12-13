@@ -55,6 +55,8 @@ Ikuti urutan yang sama di semua halaman:
 7. `## Accessibility` → `<A11yReference {meta} />`
 8. `## Theming` → `<ThemeTokens {meta} />`
 
+Bagian Variants atau Examples boleh dilewati kalau memang tidak ada isinya; urutan sisanya tetap.
+
 Judul halaman, deskripsi, badge Lite/Pro dan link Source dibuat otomatis oleh `src/routes/docs/components/+layout.svelte` dari `meta.ts`. Jangan tulis `# Judul` sendiri.
 
 ## 5. Cek sebelum PR

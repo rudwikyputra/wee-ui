@@ -72,7 +72,7 @@
 				'absolute right-1.5 z-10 inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md border border-transparent px-2 text-xs font-medium text-muted-foreground transition-all duration-150 select-none hover:border-border hover:bg-surface hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none active:scale-[0.98]',
 				label ? 'top-1' : 'top-2'
 			)}
-			aria-label={copied ? 'Copied' : 'Copy code'}
+			aria-label="Copy code"
 		>
 			{#if copied}
 				<Check class="h-3.5 w-3.5 text-pop-mint" />
@@ -84,7 +84,14 @@
 		</button>
 	{/if}
 
-	<div class="wee-code-body overflow-x-auto">
+	<!-- Focusable so keyboard users can scroll long lines (axe: scrollable-region-focusable). -->
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<div
+		class="wee-code-body overflow-x-auto focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none focus-visible:ring-inset"
+		role="region"
+		aria-label={label ? `${label} code` : 'Code'}
+		tabindex="0"
+	>
 		{#if children}
 			{@render children()}
 		{:else if html}
@@ -99,26 +106,16 @@
 </div>
 
 <style>
+	/* Token colors come from the theme and lean toward the text color, so they keep contrast in light and dark. */
 	.wee-code {
-		--code-keyword: #7c3aed;
-		--code-string: #047857;
-		--code-number: #b45309;
-		--code-function: #0369a1;
-		--code-tag: #be123c;
-		--code-attr: #b45309;
-		--code-comment: #71717a;
-		--code-punctuation: #52525b;
-	}
-
-	:global(.dark) .wee-code {
-		--code-keyword: #c4b5fd;
-		--code-string: #6ee7b7;
-		--code-number: #fcd34d;
-		--code-function: #7dd3fc;
-		--code-tag: #fda4af;
-		--code-attr: #fcd34d;
-		--code-comment: #8b8b95;
-		--code-punctuation: #a1a1aa;
+		--code-keyword: color-mix(in oklab, var(--primary) 75%, var(--foreground));
+		--code-string: color-mix(in oklab, var(--color-pop-mint) 65%, var(--foreground));
+		--code-number: color-mix(in oklab, var(--color-pop-amber) 65%, var(--foreground));
+		--code-function: color-mix(in oklab, var(--color-pop-sky) 65%, var(--foreground));
+		--code-tag: color-mix(in oklab, var(--color-pop-coral) 70%, var(--foreground));
+		--code-attr: color-mix(in oklab, var(--color-pop-amber) 65%, var(--foreground));
+		--code-comment: var(--muted-foreground);
+		--code-punctuation: color-mix(in oklab, var(--muted-foreground) 60%, var(--foreground));
 	}
 
 	.wee-code-body :global(pre) {

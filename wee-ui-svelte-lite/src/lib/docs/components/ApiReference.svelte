@@ -23,12 +23,12 @@
 	<Table {caption}>
 		{#snippet header()}
 			<tr>
-				<th class="px-4 py-2.5 font-medium">Name</th>
-				<th class="px-4 py-2.5 font-medium">Type</th>
+				<th scope="col" class="px-4 py-2.5 font-medium">Name</th>
+				<th scope="col" class="px-4 py-2.5 font-medium">Type</th>
 				{#if showDefault}
-					<th class="px-4 py-2.5 font-medium">Default</th>
+					<th scope="col" class="px-4 py-2.5 font-medium">Default</th>
 				{/if}
-				<th class="px-4 py-2.5 font-medium">Description</th>
+				<th scope="col" class="px-4 py-2.5 font-medium">Description</th>
 			</tr>
 		{/snippet}
 		{#each rows as row (row.name)}

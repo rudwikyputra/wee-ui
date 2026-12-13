@@ -67,6 +67,8 @@ Wee UI uses Plus Jakarta Sans and JetBrains Mono. Add them to `src/app.html` or 
 
 Dark mode switches when the `dark` class is on `<html>`. The `theme` store does that for you; call `theme.init()` once in your root layout.
 
+To stop a flash of the light theme on load, copy the small script in [`src/app.html`](https://github.com/rudwikyputra/wee-ui/blob/main/wee-ui-svelte-lite/src/app.html) into your own `app.html`, before `%sveltekit.head%`. It sets the `dark` class before the page paints.
+
 ## Manual
 
 You can also skip jsrepo and copy files by hand. Every component page has a **Manual** tab with the source.

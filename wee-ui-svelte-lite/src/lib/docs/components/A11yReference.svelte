@@ -14,8 +14,8 @@
 		<Table caption={`${meta.title} keyboard interactions`}>
 			{#snippet header()}
 				<tr>
-					<th class="w-48 px-4 py-2.5 font-medium">Key</th>
-					<th class="px-4 py-2.5 font-medium">What it does</th>
+					<th scope="col" class="w-48 px-4 py-2.5 font-medium">Key</th>
+					<th scope="col" class="px-4 py-2.5 font-medium">What it does</th>
 				</tr>
 			{/snippet}
 			{#each keyboard as row (row.keys.join('+'))}

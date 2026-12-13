@@ -5,11 +5,9 @@
 	let open = $state(false);
 </script>
 
-<Dialog bind:open title="Share this report" description="Anyone with the link can view it.">
-	{#snippet trigger()}
-		<Button variant="outline">Share</Button>
-	{/snippet}
+<Button variant="outline" onclick={() => (open = true)}>Share</Button>
 
+<Dialog bind:open title="Share this report" description="Anyone with the link can view it.">
 	<p class="rounded-lg border border-border bg-surface-subtle/60 p-3 font-mono text-xs">
 		https://example.com/r/q3-summary
 	</p>
