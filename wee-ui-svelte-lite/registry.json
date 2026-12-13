@@ -333,6 +333,94 @@
 			]
 		},
 		{
+			"name": "tooltip",
+			"title": "Tooltip",
+			"description": "Short hover and focus label with optional keyboard shortcut, powered by Bits UI Tooltip",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Tooltip.svelte",
+					"relativePath": "src/lib/components/ui/Tooltip.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"overlays"
+			]
+		},
+		{
+			"name": "hover-card",
+			"title": "HoverCard",
+			"description": "Hover preview card for links and people, powered by Bits UI Link Preview",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "HoverCard.svelte",
+					"relativePath": "src/lib/components/ui/HoverCard.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"overlays"
+			]
+		},
+		{
 			"name": "tabs",
 			"title": "Tabs",
 			"description": "Segmented pill tabs built on Bits UI Tabs with optional badge counts",

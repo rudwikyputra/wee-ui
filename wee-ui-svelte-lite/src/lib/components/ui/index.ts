@@ -11,6 +11,10 @@ export { default as Dialog } from './Dialog.svelte';
 export { default as SlideOverDrawer } from './SlideOverDrawer.svelte';
 export { default as Popover } from './Popover.svelte';
 export type { PopoverSide, PopoverAlign, PopoverTriggerProps } from './Popover.svelte';
+export { default as Tooltip } from './Tooltip.svelte';
+export type { TooltipSide, TooltipAlign, TooltipTriggerProps } from './Tooltip.svelte';
+export { default as HoverCard } from './HoverCard.svelte';
+export type { HoverCardSide, HoverCardAlign, HoverCardTriggerProps } from './HoverCard.svelte';
 
 // Feedback
 

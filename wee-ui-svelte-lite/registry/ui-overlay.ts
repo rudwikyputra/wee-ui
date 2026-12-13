@@ -26,5 +26,22 @@ export const uiOverlay: RegistryItem[] = [
 			'Floating panel anchored to a trigger, powered by Bits UI Popover with a Svelte fly transition',
 		categories: ['ui', 'overlays'],
 		files: [{ path: 'src/lib/components/ui/Popover.svelte' }]
+	},
+	{
+		name: 'tooltip',
+		type: 'ui',
+		title: 'Tooltip',
+		description:
+			'Short hover and focus label with optional keyboard shortcut, powered by Bits UI Tooltip',
+		categories: ['ui', 'overlays'],
+		files: [{ path: 'src/lib/components/ui/Tooltip.svelte' }]
+	},
+	{
+		name: 'hover-card',
+		type: 'ui',
+		title: 'HoverCard',
+		description: 'Hover preview card for links and people, powered by Bits UI Link Preview',
+		categories: ['ui', 'overlays'],
+		files: [{ path: 'src/lib/components/ui/HoverCard.svelte' }]
 	}
 ];

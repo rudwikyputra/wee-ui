@@ -1,0 +1,62 @@
+<script lang="ts">
+	import { A11yReference, ApiReference, ComponentPreview, InstallTabs, ThemeTokens } from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/HoverCard.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import linkPreview from './examples/LinkPreview.svelte?example';
+	import positions from './examples/Positions.svelte?example';
+	import teamList from './examples/TeamList.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import HoverCard from '$lib/components/ui/HoverCard.svelte';
+</script>
+
+<HoverCard>
+	{#snippet trigger({ props })}
+		<a href="/people/nadia" {...props}>@nadia</a>
+	{/snippet}
+	<p>Nadia Rahma, product designer.</p>
+</HoverCard>
+```
+
+## Variants
+
+### Profile
+
+<ComponentPreview example={demo} />
+
+### Link preview
+
+<ComponentPreview example={linkPreview} />
+
+### Position
+
+<ComponentPreview example={positions} />
+
+## Examples
+
+### Team list
+
+<ComponentPreview example={teamList} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />
