@@ -1,0 +1,187 @@
+<script lang="ts">
+	import { page } from '$app/state';
+	import {
+		Blocks,
+		CreditCard,
+		LayoutDashboard,
+		PanelLeftClose,
+		PanelLeftOpen,
+		Settings,
+		Sparkles,
+		Users,
+		X
+	} from 'lucide-svelte';
+	import { fly, fade } from 'svelte/transition';
+	import { navigationSections, type NavIconName } from '#lib/config/navigation.ts';
+	import { Badge } from '#lib/components/ui/index.ts';
+	import { cn } from '#lib/utils/cn.ts';
+
+	type Props = {
+		collapsed?: boolean;
+		mobileOpen?: boolean;
+		onToggleCollapse?: () => void;
+		onCloseMobile?: () => void;
+	};
+
+	let { collapsed = false, mobileOpen = false, onToggleCollapse, onCloseMobile }: Props = $props();
+
+	const icons: Record<NavIconName, typeof LayoutDashboard> = {
+		'layout-dashboard': LayoutDashboard,
+		blocks: Blocks,
+		users: Users,
+		'credit-card': CreditCard,
+		settings: Settings
+	};
+
+	function isActive(href: string) {
+		if (href === '/') return page.url.pathname === '/';
+		return page.url.pathname.startsWith(href);
+	}
+</script>
+
+{#snippet sidebarContent(isCollapsed: boolean)}
+	<div class="flex h-14 items-center justify-between border-b border-border px-3.5">
+		<a
+			href="/"
+			class={cn(
+				'flex items-center gap-2.5 overflow-hidden rounded-lg transition-opacity hover:opacity-90',
+				isCollapsed && 'mx-auto'
+			)}
+		>
+			<span
+				class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground"
+			>
+				<Sparkles class="h-4 w-4" />
+			</span>
+			{#if !isCollapsed}
+				<div class="flex flex-col leading-none">
+					<span class="text-sm font-bold tracking-tight text-foreground">Wee UI</span>
+					<span class="mt-0.5 text-[11px] font-medium text-muted-foreground">Svelte Lite</span>
+				</div>
+			{/if}
+		</a>
+
+		{#if !isCollapsed && onCloseMobile}
+			<button
+				type="button"
+				onclick={onCloseMobile}
+				class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-surface-subtle hover:text-foreground lg:hidden"
+				aria-label="Close navigation menu"
+			>
+				<X class="h-4 w-4" />
+			</button>
+		{/if}
+	</div>
+
+	<nav class="flex-1 space-y-6 overflow-y-auto px-2.5 py-4" aria-label="Sidebar navigation">
+		{#each navigationSections as section (section.label)}
+			<div class="space-y-1">
+				{#if !isCollapsed}
+					<p
+						class="px-2.5 pb-1 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase"
+					>
+						{section.label}
+					</p>
+				{/if}
+
+				{#each section.items as item (item.href)}
+					{@const Icon = icons[item.icon]}
+					{@const active = isActive(item.href)}
+
+					{#if item.disabled}
+						<div
+							class={cn(
+								'flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-muted-foreground/60 select-none',
+								isCollapsed && 'justify-center px-0'
+							)}
+							title={isCollapsed ? `${item.title} (${item.badge ?? 'Pro'})` : undefined}
+						>
+							<Icon class="h-4 w-4 shrink-0" />
+							{#if !isCollapsed}
+								<span class="flex-1 truncate">{item.title}</span>
+								{#if item.badge}
+									<Badge variant="violet" class="px-2 py-0 text-[10px]">{item.badge}</Badge>
+								{/if}
+							{/if}
+						</div>
+					{:else}
+						<a
+							href={item.href}
+							onclick={onCloseMobile}
+							class={cn(
+								'group relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium',
+								'transition-all duration-150 active:scale-[0.98]',
+								isCollapsed && 'justify-center px-0',
+								active
+									? 'bg-primary/10 text-primary'
+									: 'text-muted-foreground hover:bg-surface-subtle hover:text-foreground'
+							)}
+							title={isCollapsed ? item.title : undefined}
+							aria-current={active ? 'page' : undefined}
+						>
+							{#if active}
+								<span
+									class="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-primary"
+									aria-hidden="true"
+								></span>
+							{/if}
+							<Icon class="h-4 w-4 shrink-0" />
+							{#if !isCollapsed}
+								<span class="flex-1 truncate">{item.title}</span>
+							{/if}
+						</a>
+					{/if}
+				{/each}
+			</div>
+		{/each}
+	</nav>
+
+	<div class="border-t border-border p-2.5">
+		<button
+			type="button"
+			onclick={onToggleCollapse}
+			class={cn(
+				'hidden w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-muted-foreground',
+				'transition-all duration-150 hover:bg-surface-subtle hover:text-foreground active:scale-[0.98] lg:flex',
+				isCollapsed && 'justify-center px-0'
+			)}
+			aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+		>
+			{#if isCollapsed}
+				<PanelLeftOpen class="h-4 w-4 shrink-0" />
+			{:else}
+				<PanelLeftClose class="h-4 w-4 shrink-0" />
+				<span>Collapse</span>
+			{/if}
+		</button>
+	</div>
+{/snippet}
+
+<!-- Desktop Sidebar -->
+<aside
+	class={cn(
+		'hidden shrink-0 flex-col border-r border-border bg-surface transition-[width] duration-200 lg:flex',
+		collapsed ? 'w-16' : 'w-60'
+	)}
+>
+	{@render sidebarContent(collapsed)}
+</aside>
+
+<!-- Mobile Drawer -->
+{#if mobileOpen}
+	<div class="fixed inset-0 z-40 lg:hidden">
+		<button
+			type="button"
+			aria-label="Close sidebar overlay"
+			class="fixed inset-0 bg-black/40 backdrop-blur-[1px]"
+			transition:fade={{ duration: 150 }}
+			onclick={onCloseMobile}
+		></button>
+		<aside
+			class="fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-border bg-surface shadow-xl"
+			transition:fly={{ x: -260, duration: 200 }}
+		>
+			{@render sidebarContent(false)}
+		</aside>
+	</div>
+{/if}
