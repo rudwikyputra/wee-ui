@@ -6,7 +6,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { ScrollArea, type ScrollAreaRootProps } from 'bits-ui';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = Omit<
 		ScrollAreaRootProps,

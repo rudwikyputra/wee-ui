@@ -59,9 +59,32 @@ Dashboard UI kit & starter boilerplate untuk **SvelteKit 3 (Svelte 5 Runes)** da
 
 ## Cara Memakai di Project Lain
 
-### Cara A — `jsrepo` Registry CLI (Project Existing)
+### Cara 1 — Paket npm (`bun add wee-ui`, seperti `bits-ui`)
 
-Cara paling praktis untuk menambahkan komponen Wee UI satu per satu ke project SvelteKit yang sudah ada. `jsrepo` otomatis menyalin file ke folder `src/lib/` kamu, me-rewrite import antar-komponen, dan menginstal npm dependencies yang dibutuhkan.
+Install paket `wee-ui` tanpa menyalin file komponen ke `src/lib/`:
+
+```bash
+bun add wee-ui
+```
+
+Tambahkan token tema Full Teal Flow & Tailwind `@source` di `src/app.css`:
+
+```css
+@import 'tailwindcss';
+@import 'wee-ui/styles.css';
+```
+
+Lalu langsung import komponen yang dibutuhkan:
+
+```svelte
+<script lang="ts">
+	import { Button, Card, Dialog } from 'wee-ui';
+</script>
+```
+
+### Cara 2 — `jsrepo` Registry CLI (Copy-Owned ke `src/lib/`)
+
+Jika ingin menyalin source komponen ke `src/lib/` agar bebas dimodifikasi. `jsrepo` otomatis menyalin file ke `src/lib/`, me-rewrite import antar-komponen, dan menginstal npm dependencies yang dibutuhkan (bisa beberapa komponen sekaligus atau `--all --yes` untuk semua).
 
 #### 1. Init registry di project target
 

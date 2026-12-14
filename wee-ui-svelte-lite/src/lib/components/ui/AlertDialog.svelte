@@ -9,7 +9,7 @@
 	import { AlertDialog } from 'bits-ui';
 	import { fade, scale } from 'svelte/transition';
 	import { LoaderCircle } from 'lucide-svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		open?: boolean;

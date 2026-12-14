@@ -12,7 +12,7 @@
 	import Card from '#lib/components/ui/Card.svelte';
 	import Badge, { type BadgeVariant } from '#lib/components/ui/Badge.svelte';
 	import Chart from '#lib/components/ui/Chart.svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		label: string;

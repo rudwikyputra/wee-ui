@@ -9,7 +9,7 @@
 	import type { Snippet } from 'svelte';
 	import { Tooltip } from 'bits-ui';
 	import { fade } from 'svelte/transition';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		/** Tooltip text. Use the content snippet for richer content. */

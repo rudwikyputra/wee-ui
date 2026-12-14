@@ -15,7 +15,7 @@
 	import Checkbox from '#lib/components/ui/Checkbox.svelte';
 	import Field from '#lib/components/ui/Field.svelte';
 	import Input from '#lib/components/ui/Input.svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		variant?: LoginVariant;

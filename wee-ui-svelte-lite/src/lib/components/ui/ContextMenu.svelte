@@ -77,7 +77,7 @@
 	import { scale } from 'svelte/transition';
 	import { Check, ChevronRight } from 'lucide-svelte';
 	import Kbd from '#lib/components/ui/Kbd.svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		open?: boolean;

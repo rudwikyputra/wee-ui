@@ -19,7 +19,7 @@
 	import { ChevronRight, Receipt } from 'lucide-svelte';
 	import Badge from '#lib/components/ui/Badge.svelte';
 	import Card from '#lib/components/ui/Card.svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type FilterStatus = 'all' | TransactionStatus;
 

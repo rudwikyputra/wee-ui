@@ -13,7 +13,7 @@
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { Check } from 'lucide-svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = Omit<HTMLAttributes<HTMLElement>, 'class'> & {
 		steps: StepperStep[];

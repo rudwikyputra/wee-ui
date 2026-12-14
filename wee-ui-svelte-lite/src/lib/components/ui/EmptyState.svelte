@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { Inbox } from 'lucide-svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'title'> & {
 		title: string;

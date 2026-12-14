@@ -3,7 +3,7 @@
 	import { DatePicker } from 'bits-ui';
 	import { Calendar as CalendarIcon, ChevronLeft, ChevronRight } from 'lucide-svelte';
 	import { fly } from 'svelte/transition';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		value?: DateValue | undefined;

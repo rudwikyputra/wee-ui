@@ -32,5 +32,8 @@ jobs:
       - name: Build jsrepo registry
         run: bun run registry:build
 
+      - name: Build & lint npm package
+        run: bun run package
+
       - name: Typecheck & Production Build
         run: bun run verify

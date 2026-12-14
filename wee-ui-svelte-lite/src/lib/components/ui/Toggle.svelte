@@ -23,7 +23,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 	import { Toggle } from 'bits-ui';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = Omit<HTMLButtonAttributes, 'class' | 'children' | 'id' | 'disabled'> & {
 		pressed?: boolean;

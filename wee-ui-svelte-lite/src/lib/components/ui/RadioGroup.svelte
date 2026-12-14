@@ -15,7 +15,7 @@
 	import type { Snippet } from 'svelte';
 	import { RadioGroup } from 'bits-ui';
 	import Badge from '#lib/components/ui/Badge.svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		items: RadioGroupItem[];

@@ -11,8 +11,8 @@
 	import { ChevronsUpDown, Command, LogOut, Moon, Settings, Sun, User } from 'lucide-svelte';
 	import Badge from '#lib/components/ui/Badge.svelte';
 	import DropdownMenu, { type DropdownMenuEntry } from '#lib/components/ui/DropdownMenu.svelte';
-	import { theme } from '#lib/stores/theme.svelte.ts';
-	import { cn } from '#lib/utils/cn.ts';
+	import { theme } from '#lib/stores/theme.svelte.js';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		user: UserProfile;

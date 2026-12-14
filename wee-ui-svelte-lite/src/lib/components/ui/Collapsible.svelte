@@ -3,7 +3,7 @@
 	import { Collapsible } from 'bits-ui';
 	import { slide } from 'svelte/transition';
 	import { ChevronDown } from 'lucide-svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		/** Whether the content is shown. Bindable. */
