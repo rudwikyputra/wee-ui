@@ -191,6 +191,516 @@
 			]
 		},
 		{
+			"name": "label",
+			"title": "Label",
+			"description": "Accessible form label built on Bits UI Label with required, optional, and disabled states",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Label.svelte",
+					"relativePath": "src/lib/components/ui/Label.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
+			"name": "field",
+			"title": "Field",
+			"description": "Accessible form field wrapper composing Label with hint, error alert, and vertical/horizontal layouts",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"label",
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Field.svelte",
+					"relativePath": "src/lib/components/ui/Field.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Label.svelte",
+							"item": "label",
+							"file": {
+								"type": "ui",
+								"path": "Label.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
+			"name": "textarea",
+			"title": "Textarea",
+			"description": "Bindable Svelte 5 textarea with label, hint, error state, auto-resize, and character counter",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Textarea.svelte",
+					"relativePath": "src/lib/components/ui/Textarea.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
+			"name": "checkbox",
+			"title": "Checkbox",
+			"description": "Binary and indeterminate checkbox with label, description, and CheckboxGroup built on Bits UI",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Checkbox.svelte",
+					"relativePath": "src/lib/components/ui/Checkbox.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "CheckboxGroup.svelte",
+					"relativePath": "src/lib/components/ui/CheckboxGroup.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						},
+						{
+							"import": "./Checkbox.svelte",
+							"item": "checkbox",
+							"file": {
+								"type": "ui",
+								"path": "Checkbox.svelte"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
+			"name": "radio-group",
+			"title": "RadioGroup",
+			"description": "Accessible radio group built on Bits UI with default, horizontal, and card variants",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"badge",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "RadioGroup.svelte",
+					"relativePath": "src/lib/components/ui/RadioGroup.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Badge.svelte",
+							"item": "badge",
+							"file": {
+								"type": "ui",
+								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
+			"name": "switch",
+			"title": "Switch",
+			"description": "Accessible toggle switch built on Bits UI Switch with label, description, and size variants",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Switch.svelte",
+					"relativePath": "src/lib/components/ui/Switch.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
+			"name": "select",
+			"title": "Select",
+			"description": "Single-select dropdown built on Bits UI Select with option groups, icons, descriptions, and error/hint states",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Select.svelte",
+					"relativePath": "src/lib/components/ui/Select.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
+			"name": "slider",
+			"title": "Slider",
+			"description": "Bindable Svelte 5 slider with single/range modes, step ticks, vertical axis, and formatted readout",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Slider.svelte",
+					"relativePath": "src/lib/components/ui/Slider.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
+			"name": "toggle",
+			"title": "Toggle",
+			"description": "Two-state toggle button and single/multiple toggle group built on Bits UI Toggle and ToggleGroup",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Toggle.svelte",
+					"relativePath": "src/lib/components/ui/Toggle.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "ToggleGroup.svelte",
+					"relativePath": "src/lib/components/ui/ToggleGroup.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						},
+						{
+							"import": "./Toggle.svelte",
+							"item": "toggle",
+							"file": {
+								"type": "ui",
+								"path": "Toggle.svelte"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
+			"name": "button-group",
+			"title": "ButtonGroup",
+			"description": "Container that joins adjacent buttons horizontally or vertically with seamless borders and optional dividers",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "ButtonGroup.svelte",
+					"relativePath": "src/lib/components/ui/ButtonGroup.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
 			"name": "dialog",
 			"title": "Dialog",
 			"description": "Accessible modal dialog powered by Bits UI with Svelte fade/scale transitions",
@@ -286,6 +796,586 @@
 			"categories": [
 				"ui",
 				"overlays"
+			]
+		},
+		{
+			"name": "popover",
+			"title": "Popover",
+			"description": "Floating panel anchored to a trigger, powered by Bits UI Popover with a Svelte fly transition",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Popover.svelte",
+					"relativePath": "src/lib/components/ui/Popover.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"overlays"
+			]
+		},
+		{
+			"name": "tooltip",
+			"title": "Tooltip",
+			"description": "Short hover and focus label with optional keyboard shortcut, powered by Bits UI Tooltip",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Tooltip.svelte",
+					"relativePath": "src/lib/components/ui/Tooltip.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"overlays"
+			]
+		},
+		{
+			"name": "hover-card",
+			"title": "HoverCard",
+			"description": "Hover preview card for links and people, powered by Bits UI Link Preview",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "HoverCard.svelte",
+					"relativePath": "src/lib/components/ui/HoverCard.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"overlays"
+			]
+		},
+		{
+			"name": "alert-dialog",
+			"title": "AlertDialog",
+			"description": "Confirmation alert dialog built on Bits UI AlertDialog with destructive and async loading states",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "AlertDialog.svelte",
+					"relativePath": "src/lib/components/ui/AlertDialog.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"overlays"
+			]
+		},
+		{
+			"name": "dropdown-menu",
+			"title": "DropdownMenu",
+			"description": "Action menu built on Bits UI DropdownMenu with groups, shortcuts, checkbox/radio items, and submenus",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"badge",
+				"kbd",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "DropdownMenu.svelte",
+					"relativePath": "src/lib/components/ui/DropdownMenu.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Badge.svelte",
+							"item": "badge",
+							"file": {
+								"type": "ui",
+								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Kbd.svelte",
+							"item": "kbd",
+							"file": {
+								"type": "ui",
+								"path": "Kbd.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"overlays"
+			]
+		},
+		{
+			"name": "context-menu",
+			"title": "ContextMenu",
+			"description": "Right-click menu built on Bits UI ContextMenu with shortcuts, groups, checkbox/radio items, and submenus",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"kbd",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "ContextMenu.svelte",
+					"relativePath": "src/lib/components/ui/ContextMenu.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Kbd.svelte",
+							"item": "kbd",
+							"file": {
+								"type": "ui",
+								"path": "Kbd.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"overlays"
+			]
+		},
+		{
+			"name": "toast",
+			"title": "Toast",
+			"description": "Stacked toast notifications powered by a Svelte 5 runes store with variants, actions, promises, and positions",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Toast.svelte",
+					"relativePath": "src/lib/components/ui/Toast.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						},
+						{
+							"import": "./toast.svelte.ts",
+							"item": "toast",
+							"file": {
+								"type": "ui",
+								"path": "toast.svelte.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "toast.svelte.ts",
+					"relativePath": "src/lib/components/ui/toast.svelte.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"feedback"
+			]
+		},
+		{
+			"name": "alert",
+			"title": "Alert",
+			"description": "Inline feedback banner with semantic pop color variants, optional title, dismiss button, and action slot",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Alert.svelte",
+					"relativePath": "src/lib/components/ui/Alert.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"feedback"
+			]
+		},
+		{
+			"name": "progress",
+			"title": "Progress",
+			"description": "Linear progress bar built on Bits UI Progress with determinate, indeterminate, percentage readout, and pop colors",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Progress.svelte",
+					"relativePath": "src/lib/components/ui/Progress.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"feedback"
+			]
+		},
+		{
+			"name": "spinner",
+			"title": "Spinner",
+			"description": "Inline SVG loading spinner with reduced-motion pulse fallback and status label",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Spinner.svelte",
+					"relativePath": "src/lib/components/ui/Spinner.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"feedback"
+			]
+		},
+		{
+			"name": "skeleton",
+			"title": "Skeleton",
+			"description": "Pulsing layout placeholder with text, circle, and rect variants",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Skeleton.svelte",
+					"relativePath": "src/lib/components/ui/Skeleton.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"feedback"
+			]
+		},
+		{
+			"name": "empty-state",
+			"title": "EmptyState",
+			"description": "Centered empty state placeholder with circular icon badge, dashed surface, compact mode, and action snippet",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "EmptyState.svelte",
+					"relativePath": "src/lib/components/ui/EmptyState.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"feedback"
 			]
 		},
 		{
@@ -1386,6 +2476,100 @@
 			]
 		},
 		{
+			"name": "login",
+			"title": "LoginSimple",
+			"description": "Centered and split authentication form block with client-side validation, password visibility toggle, and loading/error states",
+			"type": "blocks",
+			"add": "when-added",
+			"registryDependencies": [
+				"button",
+				"card",
+				"checkbox",
+				"field",
+				"input",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "blocks",
+					"role": "file",
+					"path": "LoginSimple.svelte",
+					"relativePath": "src/lib/components/blocks/LoginSimple.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Button.svelte",
+							"item": "button",
+							"file": {
+								"type": "ui",
+								"path": "Button.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Card.svelte",
+							"item": "card",
+							"file": {
+								"type": "ui",
+								"path": "Card.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Checkbox.svelte",
+							"item": "checkbox",
+							"file": {
+								"type": "ui",
+								"path": "Checkbox.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Field.svelte",
+							"item": "field",
+							"file": {
+								"type": "ui",
+								"path": "Field.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Input.svelte",
+							"item": "input",
+							"file": {
+								"type": "ui",
+								"path": "Input.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"blocks",
+				"auth"
+			]
+		},
+		{
 			"name": "theme-switcher",
 			"title": "ThemeSwitcher",
 			"description": "Tactile light/dark theme toggle button synced with theme store",
@@ -1446,15 +2630,11 @@
 			"add": "when-added",
 			"registryDependencies": [
 				"badge",
+				"dropdown-menu",
 				"theme",
 				"cn"
 			],
 			"dependencies": [
-				{
-					"ecosystem": "js",
-					"name": "bits-ui",
-					"version": "^2.24.1"
-				},
 				{
 					"ecosystem": "js",
 					"name": "lucide-svelte",
@@ -1475,6 +2655,15 @@
 							"file": {
 								"type": "ui",
 								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/DropdownMenu.svelte",
+							"item": "dropdown-menu",
+							"file": {
+								"type": "ui",
+								"path": "DropdownMenu.svelte"
 							},
 							"meta": {}
 						},

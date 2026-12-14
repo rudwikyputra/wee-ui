@@ -1,0 +1,106 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import CodeBlock from '#lib/components/ui/CodeBlock.svelte';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Toast.svelte?highlight';
+	import storeSource from '#lib/components/ui/toast.svelte.ts?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import variants from './examples/Variants.svelte?example';
+	import withAction from './examples/WithAction.svelte?example';
+	import promiseToast from './examples/PromiseToast.svelte?example';
+	import positions from './examples/Positions.svelte?example';
+	import publishWorkflow from './examples/PublishWorkflow.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+`jsrepo add toast` copies both `Toast.svelte` and `toast.svelte.ts`. If installing manually, also save the reactive store next to `Toast.svelte`:
+
+<div class="not-prose my-4">
+	<CodeBlock
+		code={storeSource.code}
+		html={storeSource.html}
+		title="src/lib/components/ui/toast.svelte.ts"
+	/>
+</div>
+
+## Usage
+
+Mount `<Toast />` once in your root layout (`src/routes/+layout.svelte`), then call `toast` from anywhere. If multiple `<Toast />` hosts are mounted at once, the store automatically deduplicates them so only the active host renders.
+
+```svelte
+<script lang="ts">
+	import Button from '$lib/components/ui/Button.svelte';
+	import Toast from '$lib/components/ui/Toast.svelte';
+	import { toast } from '$lib/components/ui/toast.svelte.ts';
+</script>
+
+<Button onclick={() => toast.success('Changes saved')}>Save</Button>
+
+<Toast />
+```
+
+## Variants
+
+### Status variants
+
+Trigger `toast()`, `toast.success()`, `toast.error()`, `toast.warning()`, `toast.info()`, or `toast.loading()`. Loading toasts stay open (`duration: 0`) until updated with the same `id` or dismissed.
+
+<ComponentPreview example={variants} />
+
+### With action
+
+Attach an inline action button such as **Undo** via `options.action`. Clicking the action runs its handler and dismisses the toast.
+
+<ComponentPreview example={withAction} />
+
+### Promise
+
+Use `toast.promise()` to display a loading toast immediately and transition it to `success` or `error` with auto-dismiss when the promise settles.
+
+<ComponentPreview example={promiseToast} />
+
+### Positions
+
+Override the default corner on individual toasts with `options.position`. Each active position renders its own stack independently.
+
+<ComponentPreview example={positions} />
+
+## Examples
+
+### Publish workflow
+
+<ComponentPreview example={publishWorkflow} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+### Store API
+
+| Function | Signature | Notes |
+| --- | --- | --- |
+| `toast(title, opts?)` | `(string, ToastOptions?) => string` | Creates or updates a default toast and returns its `id`. |
+| `toast.success / error / warning / info` | `(string, ToastOptions?) => string` | Variant helpers defaulting to `4000` ms auto-dismiss. |
+| `toast.loading(title, opts?)` | `(string, ToastOptions?) => string` | Persistent loading toast (`duration: 0` by default). |
+| `toast.promise(promiseOrFn, messages)` | `<T>(Promise<T> \| (() => Promise<T>), ToastPromiseMessages<T>) => Promise<T>` | Transitions loading -> `success` / `error`. |
+| `toast.dismiss(id?)` | `(id?: string) => void` | Dismisses one toast by `id`, or all toasts when omitted. |
+| `toast.pause(id)` / `toast.resume(id)` | `(id: string) => void` | Pauses or resumes the remaining auto-dismiss timer. |
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

@@ -1,0 +1,88 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Slider.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import single from './examples/Single.svelte?example';
+	import range from './examples/Range.svelte?example';
+	import stepsAndTicks from './examples/StepsAndTicks.svelte?example';
+	import vertical from './examples/Vertical.svelte?example';
+	import disabled from './examples/Disabled.svelte?example';
+	import priceFilter from './examples/PriceFilter.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import Slider from '$lib/components/ui/Slider.svelte';
+
+	let volume = $state(65);
+</script>
+
+<Slider label="Master volume" bind:value={volume} showValue formatValue={(v) => `${v}%`} />
+```
+
+## Variants
+
+### Single value
+
+Bind a number with `bind:value` for single-thumb controls. Add `showValue` and `formatValue` to display a live monospace readout, or pass `aria-label` when omitting a visible `label`.
+
+<ComponentPreview example={single} />
+
+### Range
+
+Set `type="multiple"` and pass an array of numbers to render a dual-thumb range slider.
+
+<ComponentPreview example={range} />
+
+### Steps and ticks
+
+Combine `step` with `showTicks` to snap values to discrete increments and mark each stop along the track.
+
+<ComponentPreview example={stepsAndTicks} />
+
+### Vertical
+
+Set `orientation="vertical"` to render a `h-44` vertical track with upward-increasing keyboard and pointer control.
+
+<ComponentPreview example={vertical} />
+
+### Disabled
+
+Pass `disabled` to dim the slider and block pointer and keyboard input.
+
+<ComponentPreview example={disabled} />
+
+## Examples
+
+### Price filter
+
+Combine `Card`, `Slider`, `Badge`, and `Button` to build an interactive catalog filter with live item counts.
+
+<ComponentPreview example={priceFilter} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />
