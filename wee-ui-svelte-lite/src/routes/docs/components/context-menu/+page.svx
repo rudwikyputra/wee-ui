@@ -1,0 +1,90 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/ContextMenu.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import withShortcuts from './examples/WithShortcuts.svelte?example';
+	import submenu from './examples/Submenu.svelte?example';
+	import destructive from './examples/Destructive.svelte?example';
+	import fileCardMenu from './examples/FileCardMenu.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+Pass a structured `items` array and wrap the right-clickable area in `children`. For custom layouts, omit `items` and provide the `menu` snippet instead.
+
+```svelte
+<script lang="ts">
+	import { Copy, Pencil, Trash2 } from 'lucide-svelte';
+	import ContextMenu, { type ContextMenuEntry } from '$lib/components/ui/ContextMenu.svelte';
+
+	const items: ContextMenuEntry[] = [
+		{ label: 'Rename', icon: Pencil, shortcut: 'F2', onSelect: () => {} },
+		{ label: 'Duplicate', icon: Copy, shortcut: ['⌘', 'D'], onSelect: () => {} },
+		{ type: 'separator' },
+		{ label: 'Delete', icon: Trash2, destructive: true, onSelect: () => {} }
+	];
+</script>
+
+<ContextMenu {items}>
+	<div class="rounded-xl border border-dashed border-border p-8 text-center text-sm">
+		Right-click this area
+	</div>
+</ContextMenu>
+```
+
+## Variants
+
+### Default
+
+<ComponentPreview example={demo} />
+
+### With shortcuts
+
+Group related commands under a heading and render key hints with `Kbd` using `shortcut`.
+
+<ComponentPreview example={withShortcuts} />
+
+### Submenu
+
+Nest secondary actions or radio groups inside `type: 'sub'` entries.
+
+<ComponentPreview example={submenu} />
+
+### Destructive item
+
+Set `destructive: true` to highlight irreversible actions in coral.
+
+<ComponentPreview example={destructive} />
+
+## Examples
+
+### File card menu
+
+Wrap a `Card` inside `ContextMenu` to expose contextual file actions, toggles, and folder routing.
+
+<ComponentPreview example={fileCardMenu} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

@@ -1,0 +1,91 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/EmptyState.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import withAction from './examples/WithAction.svelte?example';
+	import insideCard from './examples/InsideCard.svelte?example';
+	import compact from './examples/Compact.svelte?example';
+	import searchEmpty from './examples/SearchEmpty.svelte?example';
+	import projectTableEmpty from './examples/ProjectTableEmpty.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+Pass a `title` and optional `description`, then use the `icon`, `action`, and `children` snippets when the empty view needs custom iconography or next steps.
+
+```svelte
+<script lang="ts">
+	import Button from '$lib/components/ui/Button.svelte';
+	import EmptyState from '$lib/components/ui/EmptyState.svelte';
+</script>
+
+<EmptyState
+	title="No deployments yet"
+	description="Push a commit or trigger a manual build to see deployment logs here."
+>
+	{#snippet action()}
+		<Button size="sm">Trigger deploy</Button>
+	{/snippet}
+</EmptyState>
+```
+
+## Variants
+
+### Default
+
+<ComponentPreview example={demo} />
+
+### With primary action
+
+Pass an `action` snippet for primary and secondary `Button` calls to action, and override the default `Inbox` badge with the `icon` snippet.
+
+<ComponentPreview example={withAction} />
+
+### Inside Card
+
+Set `bordered={false}` when placing `EmptyState` inside a `Card` or bordered table shell so borders do not double up.
+
+<ComponentPreview example={insideCard} />
+
+### Compact
+
+Use `compact` to tighten vertical padding, badge size, and type scale inside narrow sidebars or table containers.
+
+<ComponentPreview example={compact} />
+
+### Empty search results
+
+Combine `Input` filtering with `role="status"` and a clear-filter action so users can recover immediately from unmatched queries.
+
+<ComponentPreview example={searchEmpty} />
+
+## Examples
+
+### Project table empty state
+
+<ComponentPreview example={projectTableEmpty} align="start" />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />
