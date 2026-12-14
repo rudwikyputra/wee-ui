@@ -3,6 +3,27 @@ import type { RegistryItem } from 'jsrepo/config';
 // Layout: app shell pieces
 export const layout: RegistryItem[] = [
 	{
+		name: 'wee-brand',
+		type: 'layout',
+		title: 'WeeBrand',
+		description:
+			'Wave Spark icon and Floating Superscript horizontal wordmark with automatic light/dark switching',
+		categories: ['layout', 'brand'],
+		files: [
+			{ path: 'src/lib/components/layout/WeeBrand.svelte' },
+			{ path: 'src/lib/assets/brand/wee-icon-dark.svg' },
+			{ path: 'src/lib/assets/brand/wee-icon-light.svg' },
+			{ path: 'src/lib/assets/brand/wee-ui-dark.svg' },
+			{ path: 'src/lib/assets/brand/wee-ui-light.svg' },
+			{ path: 'src/lib/assets/brand/wee-ui-lite-dark.svg' },
+			{ path: 'src/lib/assets/brand/wee-ui-lite-light.svg' },
+			{ path: 'src/lib/assets/brand/wee-ui-pro-dark.svg' },
+			{ path: 'src/lib/assets/brand/wee-ui-pro-light.svg' },
+			{ path: 'src/lib/assets/brand/wee-ui-saas-dark.svg' },
+			{ path: 'src/lib/assets/brand/wee-ui-saas-light.svg' }
+		]
+	},
+	{
 		name: 'theme-switcher',
 		type: 'layout',
 		title: 'ThemeSwitcher',

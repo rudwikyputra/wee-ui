@@ -2693,6 +2693,7 @@
 			"type": "blocks",
 			"add": "when-added",
 			"registryDependencies": [
+				"wee-brand",
 				"button",
 				"card",
 				"checkbox",
@@ -2715,6 +2716,15 @@
 					"path": "LoginSimple.svelte",
 					"relativePath": "src/lib/components/blocks/LoginSimple.svelte",
 					"_imports_": [
+						{
+							"import": "#lib/components/layout/WeeBrand.svelte",
+							"item": "wee-brand",
+							"file": {
+								"type": "layout",
+								"path": "WeeBrand.svelte"
+							},
+							"meta": {}
+						},
 						{
 							"import": "#lib/components/ui/Button.svelte",
 							"item": "button",
@@ -2778,6 +2788,234 @@
 			"categories": [
 				"blocks",
 				"auth"
+			]
+		},
+		{
+			"name": "wee-brand",
+			"title": "WeeBrand",
+			"description": "Wave Spark icon and Floating Superscript horizontal wordmark with automatic light/dark switching",
+			"type": "layout",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "layout",
+					"role": "file",
+					"path": "WeeBrand.svelte",
+					"relativePath": "src/lib/components/layout/WeeBrand.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/assets/brand/wee-icon-dark.svg",
+							"item": "wee-brand",
+							"file": {
+								"type": "layout",
+								"path": "wee-icon-dark.svg"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/assets/brand/wee-icon-light.svg",
+							"item": "wee-brand",
+							"file": {
+								"type": "layout",
+								"path": "wee-icon-light.svg"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/assets/brand/wee-ui-dark.svg",
+							"item": "wee-brand",
+							"file": {
+								"type": "layout",
+								"path": "wee-ui-dark.svg"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/assets/brand/wee-ui-light.svg",
+							"item": "wee-brand",
+							"file": {
+								"type": "layout",
+								"path": "wee-ui-light.svg"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/assets/brand/wee-ui-lite-dark.svg",
+							"item": "wee-brand",
+							"file": {
+								"type": "layout",
+								"path": "wee-ui-lite-dark.svg"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/assets/brand/wee-ui-lite-light.svg",
+							"item": "wee-brand",
+							"file": {
+								"type": "layout",
+								"path": "wee-ui-lite-light.svg"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/assets/brand/wee-ui-pro-dark.svg",
+							"item": "wee-brand",
+							"file": {
+								"type": "layout",
+								"path": "wee-ui-pro-dark.svg"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/assets/brand/wee-ui-pro-light.svg",
+							"item": "wee-brand",
+							"file": {
+								"type": "layout",
+								"path": "wee-ui-pro-light.svg"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/assets/brand/wee-ui-saas-dark.svg",
+							"item": "wee-brand",
+							"file": {
+								"type": "layout",
+								"path": "wee-ui-saas-dark.svg"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/assets/brand/wee-ui-saas-light.svg",
+							"item": "wee-brand",
+							"file": {
+								"type": "layout",
+								"path": "wee-ui-saas-light.svg"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "layout",
+					"role": "file",
+					"path": "wee-icon-dark.svg",
+					"relativePath": "src/lib/assets/brand/wee-icon-dark.svg",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "layout",
+					"role": "file",
+					"path": "wee-icon-light.svg",
+					"relativePath": "src/lib/assets/brand/wee-icon-light.svg",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "layout",
+					"role": "file",
+					"path": "wee-ui-dark.svg",
+					"relativePath": "src/lib/assets/brand/wee-ui-dark.svg",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "layout",
+					"role": "file",
+					"path": "wee-ui-light.svg",
+					"relativePath": "src/lib/assets/brand/wee-ui-light.svg",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "layout",
+					"role": "file",
+					"path": "wee-ui-lite-dark.svg",
+					"relativePath": "src/lib/assets/brand/wee-ui-lite-dark.svg",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "layout",
+					"role": "file",
+					"path": "wee-ui-lite-light.svg",
+					"relativePath": "src/lib/assets/brand/wee-ui-lite-light.svg",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "layout",
+					"role": "file",
+					"path": "wee-ui-pro-dark.svg",
+					"relativePath": "src/lib/assets/brand/wee-ui-pro-dark.svg",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "layout",
+					"role": "file",
+					"path": "wee-ui-pro-light.svg",
+					"relativePath": "src/lib/assets/brand/wee-ui-pro-light.svg",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "layout",
+					"role": "file",
+					"path": "wee-ui-saas-dark.svg",
+					"relativePath": "src/lib/assets/brand/wee-ui-saas-dark.svg",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "layout",
+					"role": "file",
+					"path": "wee-ui-saas-light.svg",
+					"relativePath": "src/lib/assets/brand/wee-ui-saas-light.svg",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"layout",
+				"brand"
 			]
 		},
 		{
@@ -2915,6 +3153,7 @@
 			"registryDependencies": [
 				"navigation",
 				"badge",
+				"wee-brand",
 				"cn"
 			],
 			"dependencies": [
@@ -2947,6 +3186,15 @@
 							"file": {
 								"type": "ui",
 								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/layout/WeeBrand.svelte",
+							"item": "wee-brand",
+							"file": {
+								"type": "layout",
+								"path": "WeeBrand.svelte"
 							},
 							"meta": {}
 						},

@@ -1,31 +1,46 @@
+<script lang="ts" module>
+	export type SidebarComponentGroup = {
+		label: string;
+		items: { title: string; href: string }[];
+	};
+</script>
+
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import {
 		Blocks,
 		BookOpen,
+		ChevronRight,
 		CreditCard,
 		LayoutDashboard,
 		PanelLeftClose,
 		PanelLeftOpen,
 		Settings,
-		Sparkles,
 		Users,
 		X
 	} from 'lucide-svelte';
-	import { fly, fade } from 'svelte/transition';
+	import { fade, fly, slide } from 'svelte/transition';
 	import { navigationSections, type NavIconName } from '#lib/config/navigation.ts';
 	import Badge from '#lib/components/ui/Badge.svelte';
+	import WeeBrand from '#lib/components/layout/WeeBrand.svelte';
 	import { cn } from '#lib/utils/cn.ts';
 
 	type Props = {
 		collapsed?: boolean;
 		mobileOpen?: boolean;
+		componentGroups?: SidebarComponentGroup[];
 		onToggleCollapse?: () => void;
 		onCloseMobile?: () => void;
 	};
 
-	let { collapsed = false, mobileOpen = false, onToggleCollapse, onCloseMobile }: Props = $props();
+	let {
+		collapsed = false,
+		mobileOpen = false,
+		componentGroups = [],
+		onToggleCollapse,
+		onCloseMobile
+	}: Props = $props();
 
 	const icons: Record<NavIconName, typeof LayoutDashboard> = {
 		'layout-dashboard': LayoutDashboard,
@@ -52,11 +67,29 @@
 		return p === '' ? '/' : p;
 	}
 
+	const currentPath = $derived(normalizePathname(page.url.pathname));
+
 	function isActive(href: string) {
-		const current = normalizePathname(page.url.pathname);
-		if (href === '/') return current === '/';
-		return current.startsWith(href);
+		if (href === '/') return currentPath === '/';
+		return currentPath.startsWith(href);
 	}
+
+	let componentsExpanded = $state(true);
+	let openGroups = $state<Record<string, boolean>>({});
+
+	function isGroupOpen(label: string): boolean {
+		return openGroups[label] ?? false;
+	}
+
+	function toggleGroup(label: string) {
+		openGroups = { ...openGroups, [label]: !isGroupOpen(label) };
+	}
+
+	$effect(() => {
+		if (currentPath.startsWith('/components') || currentPath.startsWith('/docs/components')) {
+			componentsExpanded = true;
+		}
+	});
 </script>
 
 {#snippet sidebarContent(isCollapsed: boolean)}
@@ -64,21 +97,12 @@
 		<a
 			href={resolveHref('/')}
 			class={cn(
-				'flex items-center gap-2.5 overflow-hidden rounded-lg transition-opacity hover:opacity-90',
+				'flex items-center overflow-hidden rounded-lg transition-opacity hover:opacity-90',
 				isCollapsed && 'mx-auto'
 			)}
+			aria-label="Wee UI Lite home"
 		>
-			<span
-				class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground"
-			>
-				<Sparkles class="h-4 w-4" />
-			</span>
-			{#if !isCollapsed}
-				<div class="flex flex-col leading-none">
-					<span class="text-sm font-bold tracking-tight text-foreground">Wee UI</span>
-					<span class="mt-0.5 text-[11px] font-medium text-muted-foreground">Svelte Lite</span>
-				</div>
-			{/if}
+			<WeeBrand edition="lite" iconOnly={isCollapsed} />
 		</a>
 
 		{#if !isCollapsed && onCloseMobile}
@@ -107,6 +131,7 @@
 				{#each section.items as item (item.href)}
 					{@const Icon = icons[item.icon]}
 					{@const active = isActive(item.href)}
+					{@const isComponentsItem = item.href === '/components'}
 
 					{#if item.disabled}
 						<div
@@ -120,8 +145,111 @@
 							{#if !isCollapsed}
 								<span class="flex-1 truncate">{item.title}</span>
 								{#if item.badge}
-									<Badge variant="violet" class="px-2 py-0 text-[10px]">{item.badge}</Badge>
+									<Badge variant="amber" class="px-2 py-0 text-[10px]">{item.badge}</Badge>
 								{/if}
+							{/if}
+						</div>
+					{:else if isComponentsItem && !isCollapsed && componentGroups.length > 0}
+						<div class="space-y-0.5">
+							<div
+								class={cn(
+									'group relative flex items-center rounded-lg transition-all duration-150',
+									active
+										? 'bg-primary/10 text-primary'
+										: 'text-muted-foreground hover:bg-surface-subtle hover:text-foreground'
+								)}
+							>
+								{#if active}
+									<span
+										class="absolute top-1/2 left-0 h-5 w-1 -translate-y-1/2 rounded-r-full bg-primary"
+										aria-hidden="true"
+									></span>
+								{/if}
+								<a
+									href={resolveHref(item.href)}
+									onclick={onCloseMobile}
+									class="flex flex-1 items-center gap-2.5 py-2 pr-1 pl-2.5 text-sm font-medium active:scale-[0.98]"
+									aria-current={active ? 'page' : undefined}
+								>
+									<Icon class="h-4 w-4 shrink-0" />
+									<span class="flex-1 truncate">{item.title}</span>
+								</a>
+								<button
+									type="button"
+									onclick={() => (componentsExpanded = !componentsExpanded)}
+									aria-expanded={componentsExpanded}
+									aria-label={componentsExpanded
+										? 'Collapse components submenu'
+										: 'Expand components submenu'}
+									class="mr-1 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-surface-subtle hover:text-foreground"
+								>
+									<ChevronRight
+										class={cn(
+											'h-3.5 w-3.5 transition-transform duration-150',
+											componentsExpanded && 'rotate-90'
+										)}
+										aria-hidden="true"
+									/>
+								</button>
+							</div>
+
+							{#if componentsExpanded}
+								<div
+									transition:slide={{ duration: 150 }}
+									class="ml-3 space-y-0.5 border-l border-border pl-2.5"
+								>
+									{#each componentGroups as group (group.label)}
+										{@const expanded = isGroupOpen(group.label)}
+										<div class="space-y-0.5">
+											<button
+												type="button"
+												onclick={() => toggleGroup(group.label)}
+												aria-expanded={expanded}
+												class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-surface-subtle hover:text-foreground"
+											>
+												<span class="truncate">{group.label}</span>
+												<span class="flex shrink-0 items-center gap-1">
+													<span class="font-mono text-[10px] text-muted-foreground/80 tabular-nums">
+														{group.items.length}
+													</span>
+													<ChevronRight
+														class={cn(
+															'h-3 w-3 transition-transform duration-150',
+															expanded && 'rotate-90'
+														)}
+														aria-hidden="true"
+													/>
+												</span>
+											</button>
+
+											{#if expanded}
+												<ul
+													transition:slide={{ duration: 140 }}
+													class="ml-2 space-y-0.5 border-l border-border/80 pl-2"
+												>
+													{#each group.items as component (component.href)}
+														{@const itemActive = currentPath === component.href}
+														<li>
+															<a
+																href={resolveHref(component.href)}
+																onclick={onCloseMobile}
+																aria-current={itemActive ? 'page' : undefined}
+																class={cn(
+																	'flex items-center justify-between rounded-md px-2 py-1 text-xs transition-all duration-150 active:scale-[0.98]',
+																	itemActive
+																		? 'bg-primary/10 font-medium text-primary'
+																		: 'text-muted-foreground hover:bg-surface-subtle hover:text-foreground'
+																)}
+															>
+																<span class="truncate">{component.title}</span>
+															</a>
+														</li>
+													{/each}
+												</ul>
+											{/if}
+										</div>
+									{/each}
+								</div>
 							{/if}
 						</div>
 					{:else}
@@ -141,7 +269,7 @@
 						>
 							{#if active}
 								<span
-									class="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-primary"
+									class="absolute top-1/2 left-0 h-5 w-1 -translate-y-1/2 rounded-r-full bg-primary"
 									aria-hidden="true"
 								></span>
 							{/if}

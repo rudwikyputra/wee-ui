@@ -18,8 +18,17 @@
 	--color-border: var(--border);
 
 	--color-primary: var(--primary);
+	--color-primary-hover: var(--primary-hover);
+	--color-primary-tint: var(--primary-tint);
+	--color-primary-ink: var(--primary-ink);
 	--color-primary-foreground: var(--primary-foreground);
 	--color-muted-foreground: var(--muted-foreground);
+
+	/* Brand Spark & Edition Accents */
+	--color-brand-spark: var(--brand-spark);
+	--color-edition-lite: var(--edition-lite);
+	--color-edition-pro: var(--edition-pro);
+	--color-edition-saas: var(--edition-saas);
 
 	/* Playful Accents (Badge, Chart, Status) */
 	--color-pop-mint: #10b981;
@@ -29,29 +38,47 @@
 }
 
 :root {
-	/* Light Mode - Warm Paper & Playful Electric Violet */
+	/* Light Mode - Warm Paper & Full Teal Flow (#069494) */
 	--background: #fafaf9;
 	--surface: #ffffff;
 	--surface-subtle: #f4f4f2;
-	--foreground: #18181b;
-	--muted-foreground: #71717a;
+	--foreground: #073b3a;
+	--muted-foreground: #5b7473;
 	--border: #e4e4e7;
 
-	--primary: #6d28d9;
+	--primary: #069494;
+	--primary-hover: #057878;
+	--primary-tint: #12b8b8;
+	--primary-ink: #084c4c;
 	--primary-foreground: #ffffff;
+
+	/* Brand Spark & Edition Accents */
+	--brand-spark: #f59e0b;
+	--edition-lite: #069494;
+	--edition-pro: #f59e0b;
+	--edition-saas: #0ea5e9;
 }
 
 .dark {
-	/* Dark Mode - Deep Charcoal & Luminous Violet */
+	/* Dark Mode - Deep Charcoal & Luminous Teal (#20CFCB) */
 	--background: #0e0e11;
 	--surface: #16161a;
 	--surface-subtle: #1f1f24;
-	--foreground: #f4f4f5;
-	--muted-foreground: #94949e;
+	--foreground: #e6faf8;
+	--muted-foreground: #8da6a5;
 	--border: #27272e;
 
-	--primary: #8b5cf6;
-	--primary-foreground: #ffffff;
+	--primary: #20cfcb;
+	--primary-hover: #14b8b4;
+	--primary-tint: #67e8f9;
+	--primary-ink: #ccfbf1;
+	--primary-foreground: #062828;
+
+	/* Brand Spark & Edition Accents */
+	--brand-spark: #fbbf24;
+	--edition-lite: #2dd4bf;
+	--edition-pro: #fbbf24;
+	--edition-saas: #38bdf8;
 }
 
 @layer base {

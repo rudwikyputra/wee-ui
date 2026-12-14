@@ -178,10 +178,10 @@ Jika ingin menyalin file tanpa CLI:
 | `bg-background`         | `--background`       | `#FAFAF9`                 | `#0E0E11`                   |
 | `bg-surface`            | `--surface`          | `#FFFFFF`                 | `#16161A`                   |
 | `bg-surface-subtle`     | `--surface-subtle`   | `#F4F4F2`                 | `#1F1F24`                   |
-| `text-foreground`       | `--foreground`       | `#18181B`                 | `#F4F4F5`                   |
-| `text-muted-foreground` | `--muted-foreground` | `#71717A`                 | `#94949E`                   |
+| `text-foreground`       | `--foreground`       | `#073B3A`                 | `#E6FAF8`                   |
+| `text-muted-foreground` | `--muted-foreground` | `#5B7473`                 | `#8DA6A5`                   |
 | `border-border`         | `--border`           | `#E4E4E7`                 | `#27272E`                   |
-| `bg-primary`            | `--primary`          | `#6D28D9`                 | `#8B5CF6`                   |
+| `bg-primary`            | `--primary`          | `#069494`                 | `#20CFCB`                   |
 | `pop-mint`              | `--color-pop-mint`   | `#10B981`                 | `#10B981`                   |
 | `pop-amber`             | `--color-pop-amber`  | `#F59E0B`                 | `#F59E0B`                   |
 | `pop-coral`             | `--color-pop-coral`  | `#F43F5E`                 | `#F43F5E`                   |

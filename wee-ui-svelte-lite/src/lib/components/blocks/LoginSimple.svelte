@@ -8,7 +8,8 @@
 </script>
 
 <script lang="ts">
-	import { CircleAlert, Eye, EyeOff, LoaderCircle, Lock, Mail, Sparkles } from 'lucide-svelte';
+	import { CircleAlert, Eye, EyeOff, LoaderCircle, Lock, Mail } from 'lucide-svelte';
+	import WeeBrand from '#lib/components/layout/WeeBrand.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
 	import Card from '#lib/components/ui/Card.svelte';
 	import Checkbox from '#lib/components/ui/Checkbox.svelte';
@@ -94,20 +95,8 @@
 {#snippet formPanel()}
 	<div class="flex flex-col justify-center">
 		{#if variant === 'centered'}
-			<div class="mb-5 flex items-center gap-2.5">
-				<span
-					class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground"
-				>
-					<Sparkles class="h-4 w-4" aria-hidden="true" />
-				</span>
-				<div class="flex items-center gap-2">
-					<span class="text-sm font-bold tracking-tight text-foreground">Wee UI</span>
-					<span
-						class="rounded-full border border-primary/25 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-primary uppercase"
-					>
-						Lite
-					</span>
-				</div>
+			<div class="mb-5">
+				<WeeBrand edition="lite" />
 			</div>
 		{/if}
 
@@ -239,18 +228,8 @@
 				></div>
 
 				<div class="relative">
-					<div class="flex items-center gap-2.5">
-						<span
-							class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground"
-						>
-							<Sparkles class="h-4 w-4" aria-hidden="true" />
-						</span>
-						<span class="text-sm font-bold tracking-tight text-foreground">Wee UI</span>
-						<span
-							class="rounded-full border border-primary/25 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-primary uppercase"
-						>
-							Lite
-						</span>
+					<div>
+						<WeeBrand edition="lite" />
 					</div>
 
 					<h3 class="mt-8 text-xl font-bold tracking-tight text-foreground sm:text-2xl">

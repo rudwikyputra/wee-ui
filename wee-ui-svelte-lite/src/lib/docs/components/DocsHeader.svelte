@@ -4,7 +4,7 @@
 	import Button from '#lib/components/ui/Button.svelte';
 	import Kbd from '#lib/components/ui/Kbd.svelte';
 	import ThemeSwitcher from '#lib/components/layout/ThemeSwitcher.svelte';
-	import favicon from '#lib/assets/favicon.svg';
+	import WeeBrand from '#lib/components/layout/WeeBrand.svelte';
 	import { repoUrl, withBase } from '../paths.ts';
 
 	type Props = {
@@ -28,11 +28,13 @@
 		<Menu class="h-4 w-4" />
 	</Button>
 
-	<a href={withBase('/docs')} class="flex items-center gap-2 font-semibold tracking-tight">
-		<img src={favicon} alt="" class="h-6 w-6" />
-		<span>Wee UI</span>
+	<a
+		href={withBase('/docs')}
+		class="flex items-center gap-2 font-semibold tracking-tight transition-opacity hover:opacity-90"
+	>
+		<WeeBrand edition="lite" />
 		<span
-			class="rounded-full border border-border px-2 py-0.5 text-[10px] font-medium text-muted-foreground"
+			class="rounded-full border border-border bg-surface-subtle px-2 py-0.5 text-[10px] font-medium text-muted-foreground"
 		>
 			Docs
 		</span>
