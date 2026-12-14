@@ -1649,6 +1649,246 @@
 			]
 		},
 		{
+			"name": "accordion",
+			"title": "Accordion",
+			"description": "Stacked sections that open and close, single or multiple, built on Bits UI Accordion",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Accordion.svelte",
+					"relativePath": "src/lib/components/ui/Accordion.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"navigation"
+			]
+		},
+		{
+			"name": "collapsible",
+			"title": "Collapsible",
+			"description": "One area that opens and closes with a slide, built on Bits UI Collapsible",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Collapsible.svelte",
+					"relativePath": "src/lib/components/ui/Collapsible.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"navigation"
+			]
+		},
+		{
+			"name": "breadcrumb",
+			"title": "Breadcrumb",
+			"description": "Navigation trail with icons, custom separators, maxItems ellipsis collapsing, and Bits UI DropdownMenu support",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Breadcrumb.svelte",
+					"relativePath": "src/lib/components/ui/Breadcrumb.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"navigation"
+			]
+		},
+		{
+			"name": "pagination",
+			"title": "Pagination",
+			"description": "Page controls with ellipsis, compact mode, and item range summary, built on Bits UI Pagination",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Pagination.svelte",
+					"relativePath": "src/lib/components/ui/Pagination.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"navigation"
+			]
+		},
+		{
+			"name": "stepper",
+			"title": "Stepper",
+			"description": "Step-by-step progress indicator for multi-stage flows, horizontal or vertical",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Stepper.svelte",
+					"relativePath": "src/lib/components/ui/Stepper.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"navigation"
+			]
+		},
+		{
 			"name": "card",
 			"title": "Card",
 			"description": "Layered surface card with 1px hairline border and optional hover state",
@@ -1845,14 +2085,235 @@
 			]
 		},
 		{
-			"name": "kpi-sparkline",
-			"title": "KpiSparkline",
-			"description": "KPI metric card with tabular-nums readout, delta badge, and LayerChart area sparkline",
-			"type": "blocks",
+			"name": "separator",
+			"title": "Separator",
+			"description": "Hairline divider, horizontal or vertical, with an optional label in the middle",
+			"type": "ui",
 			"add": "when-added",
 			"registryDependencies": [
-				"card",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Separator.svelte",
+					"relativePath": "src/lib/components/ui/Separator.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"primitives"
+			]
+		},
+		{
+			"name": "avatar",
+			"title": "Avatar",
+			"description": "Circular user portrait with initials fallback, status dot, and overlapping AvatarGroup stack built on Bits UI Avatar",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Avatar.svelte",
+					"relativePath": "src/lib/components/ui/Avatar.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "AvatarGroup.svelte",
+					"relativePath": "src/lib/components/ui/AvatarGroup.svelte",
+					"_imports_": [
+						{
+							"import": "./Avatar.svelte",
+							"item": "avatar",
+							"file": {
+								"type": "ui",
+								"path": "Avatar.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "./Avatar.svelte",
+							"item": "avatar",
+							"file": {
+								"type": "ui",
+								"path": "Avatar.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"display"
+			]
+		},
+		{
+			"name": "scroll-area",
+			"title": "ScrollArea",
+			"description": "Custom scrollable container with sleek theme-aware vertical and horizontal scrollbars",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "ScrollArea.svelte",
+					"relativePath": "src/lib/components/ui/ScrollArea.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"display"
+			]
+		},
+		{
+			"name": "timeline",
+			"title": "Timeline",
+			"description": "Vertical event feed with status indicators, icon circles, badges, and tabular-nums timestamps",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
 				"badge",
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Timeline.svelte",
+					"relativePath": "src/lib/components/ui/Timeline.svelte",
+					"_imports_": [
+						{
+							"import": "./Badge.svelte",
+							"item": "badge",
+							"file": {
+								"type": "ui",
+								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"display"
+			]
+		},
+		{
+			"name": "chart",
+			"title": "Chart",
+			"description": "Responsive line, bar, area, and sparkline charts powered by LayerChart v2 with Wee UI tokens and themed tooltips",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
 				"cn"
 			],
 			"dependencies": [
@@ -1865,7 +2326,49 @@
 					"ecosystem": "js",
 					"name": "d3-shape",
 					"version": "^3.2.1"
-				},
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Chart.svelte",
+					"relativePath": "src/lib/components/ui/Chart.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"charts"
+			]
+		},
+		{
+			"name": "kpi-sparkline",
+			"title": "KpiSparkline",
+			"description": "KPI metric card with tabular-nums readout, delta badge, and LayerChart area sparkline",
+			"type": "blocks",
+			"add": "when-added",
+			"registryDependencies": [
+				"card",
+				"badge",
+				"chart",
+				"cn"
+			],
+			"dependencies": [
 				{
 					"ecosystem": "js",
 					"name": "lucide-svelte",
@@ -1899,6 +2402,15 @@
 							"meta": {}
 						},
 						{
+							"import": "#lib/components/ui/Chart.svelte",
+							"item": "chart",
+							"file": {
+								"type": "ui",
+								"path": "Chart.svelte"
+							},
+							"meta": {}
+						},
+						{
 							"import": "#lib/utils/cn.ts",
 							"item": "cn",
 							"file": {
@@ -1927,19 +2439,10 @@
 			"registryDependencies": [
 				"card",
 				"badge",
+				"chart",
 				"cn"
 			],
 			"dependencies": [
-				{
-					"ecosystem": "js",
-					"name": "layerchart",
-					"version": "^2.16.0"
-				},
-				{
-					"ecosystem": "js",
-					"name": "d3-shape",
-					"version": "^3.2.1"
-				},
 				{
 					"ecosystem": "js",
 					"name": "bits-ui",
@@ -1973,6 +2476,15 @@
 							"meta": {}
 						},
 						{
+							"import": "#lib/components/ui/Chart.svelte",
+							"item": "chart",
+							"file": {
+								"type": "ui",
+								"path": "Chart.svelte"
+							},
+							"meta": {}
+						},
+						{
 							"import": "#lib/utils/cn.ts",
 							"item": "cn",
 							"file": {
@@ -2001,6 +2513,7 @@
 			"registryDependencies": [
 				"badge",
 				"card",
+				"timeline",
 				"cn"
 			],
 			"dependencies": [
@@ -2033,6 +2546,15 @@
 							"file": {
 								"type": "ui",
 								"path": "Card.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Timeline.svelte",
+							"item": "timeline",
+							"file": {
+								"type": "ui",
+								"path": "Timeline.svelte"
 							},
 							"meta": {}
 						},
