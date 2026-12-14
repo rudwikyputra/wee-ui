@@ -701,6 +701,163 @@
 			]
 		},
 		{
+			"name": "combobox",
+			"title": "Combobox",
+			"description": "Searchable single or multi-select combobox built on Bits UI Combobox with option groups, removable chips, and async loading states",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"spinner",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Combobox.svelte",
+					"relativePath": "src/lib/components/ui/Combobox.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Spinner.svelte",
+							"item": "spinner",
+							"file": {
+								"type": "ui",
+								"path": "Spinner.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
+			"name": "date-picker",
+			"title": "DatePicker",
+			"description": "Segmented date input and calendar popover built on Bits UI DatePicker and @internationalized/date",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "@internationalized/date",
+					"version": "^3.12.4"
+				},
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "DatePicker.svelte",
+					"relativePath": "src/lib/components/ui/DatePicker.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
+			"name": "input-otp",
+			"title": "InputOTP",
+			"description": "Segmented OTP and PIN input built on Bits UI PinInput with grouping, masking, paste support, and error/hint states",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "InputOTP.svelte",
+					"relativePath": "src/lib/components/ui/InputOTP.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
 			"name": "dialog",
 			"title": "Dialog",
 			"description": "Accessible modal dialog powered by Bits UI with Svelte fade/scale transitions",
@@ -1078,6 +1235,75 @@
 					"path": "ContextMenu.svelte",
 					"relativePath": "src/lib/components/ui/ContextMenu.svelte",
 					"_imports_": [
+						{
+							"import": "#lib/components/ui/Kbd.svelte",
+							"item": "kbd",
+							"file": {
+								"type": "ui",
+								"path": "Kbd.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"overlays"
+			]
+		},
+		{
+			"name": "command",
+			"title": "Command",
+			"description": "Searchable command menu and keyboard launcher supporting inline and modal dialog modes, built on Bits UI Command",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"badge",
+				"kbd",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Command.svelte",
+					"relativePath": "src/lib/components/ui/Command.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Badge.svelte",
+							"item": "badge",
+							"file": {
+								"type": "ui",
+								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
 						{
 							"import": "#lib/components/ui/Kbd.svelte",
 							"item": "kbd",
@@ -1901,15 +2127,9 @@
 			"type": "blocks",
 			"add": "when-added",
 			"registryDependencies": [
-				"badge",
-				"cn"
+				"command"
 			],
 			"dependencies": [
-				{
-					"ecosystem": "js",
-					"name": "bits-ui",
-					"version": "^2.24.1"
-				},
 				{
 					"ecosystem": "js",
 					"name": "lucide-svelte",
@@ -1925,20 +2145,11 @@
 					"relativePath": "src/lib/components/blocks/CommandPalette.svelte",
 					"_imports_": [
 						{
-							"import": "#lib/components/ui/Badge.svelte",
-							"item": "badge",
+							"import": "#lib/components/ui/Command.svelte",
+							"item": "command",
 							"file": {
 								"type": "ui",
-								"path": "Badge.svelte"
-							},
-							"meta": {}
-						},
-						{
-							"import": "#lib/utils/cn.ts",
-							"item": "cn",
-							"file": {
-								"type": "utils",
-								"path": "cn.ts"
+								"path": "Command.svelte"
 							},
 							"meta": {}
 						}

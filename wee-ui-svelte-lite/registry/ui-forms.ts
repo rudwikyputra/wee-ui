@@ -114,5 +114,32 @@ export const uiForms: RegistryItem[] = [
 			'Container that joins adjacent buttons horizontally or vertically with seamless borders and optional dividers',
 		categories: ['ui', 'forms'],
 		files: [{ path: 'src/lib/components/ui/ButtonGroup.svelte' }]
+	},
+	{
+		name: 'combobox',
+		type: 'ui',
+		title: 'Combobox',
+		description:
+			'Searchable single or multi-select combobox built on Bits UI Combobox with option groups, removable chips, and async loading states',
+		categories: ['ui', 'forms'],
+		files: [{ path: 'src/lib/components/ui/Combobox.svelte' }]
+	},
+	{
+		name: 'date-picker',
+		type: 'ui',
+		title: 'DatePicker',
+		description:
+			'Segmented date input and calendar popover built on Bits UI DatePicker and @internationalized/date',
+		categories: ['ui', 'forms'],
+		files: [{ path: 'src/lib/components/ui/DatePicker.svelte' }]
+	},
+	{
+		name: 'input-otp',
+		type: 'ui',
+		title: 'InputOTP',
+		description:
+			'Segmented OTP and PIN input built on Bits UI PinInput with grouping, masking, paste support, and error/hint states',
+		categories: ['ui', 'forms'],
+		files: [{ path: 'src/lib/components/ui/InputOTP.svelte' }]
 	}
 ];

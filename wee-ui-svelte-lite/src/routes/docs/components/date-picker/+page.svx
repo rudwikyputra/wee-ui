@@ -1,0 +1,75 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/DatePicker.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import minMax from './examples/MinMax.svelte?example';
+	import disabledDates from './examples/DisabledDates.svelte?example';
+	import insideField from './examples/InsideField.svelte?example';
+	import scheduleReleaseForm from './examples/ScheduleReleaseForm.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+`DatePicker` binds to `@internationalized/date` `DateValue` instances such as `CalendarDate`, keeping keyboard segment input and calendar selection in sync.
+
+```svelte
+<script lang="ts">
+	import { CalendarDate, type DateValue } from '@internationalized/date';
+	import DatePicker from '$lib/components/ui/DatePicker.svelte';
+
+	let targetDate = $state<DateValue | undefined>(new CalendarDate(2026, 12, 20));
+</script>
+
+<DatePicker label="Release date" bind:value={targetDate} />
+```
+
+## Variants
+
+### Min and max range
+
+Pass `minValue` and `maxValue` to bound selectable dates and disable month navigation outside the allowed window.
+
+<ComponentPreview example={minMax} />
+
+### Disabled and unavailable dates
+
+Use `isDateDisabled` for recurring blocked days like weekends via `isWeekend`, and `isDateUnavailable` for booked or blackout dates shown with a coral strikethrough.
+
+<ComponentPreview example={disabledDates} />
+
+### Inside Field
+
+Wrap `DatePicker` inside `Field` and forward `id`, `aria-describedby`, `aria-invalid`, and `disabled` from the `children` snippet props.
+
+<ComponentPreview example={insideField} />
+
+## Examples
+
+### Schedule release form
+
+<ComponentPreview example={scheduleReleaseForm} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

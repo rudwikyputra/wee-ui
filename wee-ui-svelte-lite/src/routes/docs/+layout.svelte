@@ -1,16 +1,14 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import CommandPalette, { type CommandItem } from '#lib/components/blocks/CommandPalette.svelte';
 	import SlideOverDrawer from '#lib/components/ui/SlideOverDrawer.svelte';
 	import DocsHeader from '#lib/docs/components/DocsHeader.svelte';
+	import DocsSearch from '#lib/docs/components/DocsSearch.svelte';
 	import DocsSidebar from '#lib/docs/components/DocsSidebar.svelte';
 	import DocsToc from '#lib/docs/components/DocsToc.svelte';
 	import PrevNext from '#lib/docs/components/PrevNext.svelte';
-	import { docsSections, neighbours } from '#lib/docs/nav.ts';
-	import { withBase, withoutBase } from '#lib/docs/paths.ts';
-	import { theme } from '#lib/stores/theme.svelte.ts';
+	import { neighbours } from '#lib/docs/nav.ts';
+	import { withoutBase } from '#lib/docs/paths.ts';
 
 	let { children }: { children: Snippet } = $props();
 
@@ -19,30 +17,6 @@
 
 	const path = $derived(withoutBase(page.url.pathname));
 	const around = $derived(neighbours(path));
-
-	const searchItems: CommandItem[] = [
-		...docsSections.flatMap((section) =>
-			section.groups.flatMap((group) =>
-				group.items
-					.filter((item) => !item.disabled)
-					.map((item) => ({
-						id: item.href,
-						label: item.title,
-						description: item.description,
-						group: section.label
-					}))
-			)
-		),
-		{ id: 'toggle-theme', label: 'Toggle light or dark', group: 'Actions', icon: 'sun' }
-	];
-
-	function handleSearchSelect(item: CommandItem) {
-		if (item.id === 'toggle-theme') {
-			theme.toggle();
-			return;
-		}
-		void goto(withBase(item.id));
-	}
 </script>
 
 <div class="min-h-screen bg-background text-foreground">
@@ -73,7 +47,7 @@
 	<DocsSidebar onNavigate={() => (menuOpen = false)} />
 </SlideOverDrawer>
 
-<CommandPalette bind:open={searchOpen} items={searchItems} onSelect={handleSearchSelect} />
+<DocsSearch bind:open={searchOpen} />
 
 <style>
 	.docs-prose :global(:where(h1):not(:where(.not-prose *))) {
