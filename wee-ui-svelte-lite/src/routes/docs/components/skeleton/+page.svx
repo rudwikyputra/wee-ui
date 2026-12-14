@@ -1,0 +1,82 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Skeleton.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import text from './examples/Text.svelte?example';
+	import avatarSkeleton from './examples/AvatarSkeleton.svelte?example';
+	import cardSkeleton from './examples/CardSkeleton.svelte?example';
+	import tableSkeleton from './examples/TableSkeleton.svelte?example';
+	import loadingToggle from './examples/LoadingToggle.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import Skeleton from '$lib/components/ui/Skeleton.svelte';
+</script>
+
+<div class="flex items-center gap-3">
+	<Skeleton variant="circle" width="40px" height="40px" />
+	<Skeleton variant="text" lines={2} class="max-w-xs" />
+</div>
+```
+
+## Variants
+
+### Text
+
+Use `variant="text"` for headings and body copy. Pass `lines` to stack multiple lines with a shorter trailing line.
+
+<ComponentPreview example={text} />
+
+### Avatar
+
+Pair `variant="circle"` with text placeholders for profile headers and member lists.
+
+<ComponentPreview example={avatarSkeleton} />
+
+### Card
+
+Compose `Skeleton` blocks inside `Card` to match the silhouette of incoming media, copy, and actions.
+
+<ComponentPreview example={cardSkeleton} />
+
+### Table
+
+Render placeholder cells inside `Table` rows so headers and column widths stay steady while data fetches.
+
+<ComponentPreview example={tableSkeleton} align="start" />
+
+## Examples
+
+### Loading toggle
+
+Swap between skeleton placeholders and loaded content inside a `Card`, updating `aria-busy` as the state changes.
+
+<ComponentPreview example={loadingToggle} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />
