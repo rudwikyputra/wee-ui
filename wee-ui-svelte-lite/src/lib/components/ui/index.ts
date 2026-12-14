@@ -18,6 +18,11 @@ export type { TabItem } from './Tabs.svelte';
 export { default as Accordion } from './Accordion.svelte';
 export type { AccordionItem, AccordionType } from './Accordion.svelte';
 export { default as Collapsible } from './Collapsible.svelte';
+export { default as Breadcrumb } from './Breadcrumb.svelte';
+export type { BreadcrumbItem, BreadcrumbMenuItem, BreadcrumbIcon } from './Breadcrumb.svelte';
+export { default as Pagination } from './Pagination.svelte';
+export { default as Stepper } from './Stepper.svelte';
+export type { StepperOrientation, StepperStatus, StepperStep } from './Stepper.svelte';
 
 // Data display
 export { default as Badge } from './Badge.svelte';
@@ -30,3 +35,13 @@ export type { KbdSize } from './Kbd.svelte';
 export { default as Table } from './Table.svelte';
 export { default as Separator } from './Separator.svelte';
 export type { SeparatorOrientation } from './Separator.svelte';
+export { default as Avatar } from './Avatar.svelte';
+export type { AvatarSize, AvatarStatus } from './Avatar.svelte';
+export { default as AvatarGroup } from './AvatarGroup.svelte';
+export type { AvatarItem } from './AvatarGroup.svelte';
+export { default as ScrollArea } from './ScrollArea.svelte';
+export type { ScrollAreaOrientation, ScrollAreaType } from './ScrollArea.svelte';
+export { default as Timeline } from './Timeline.svelte';
+export type { TimelineItem, TimelineStatus, TimelineIcon } from './Timeline.svelte';
+export { default as Chart } from './Chart.svelte';
+export type { ChartType, ChartColor, ChartSeries } from './Chart.svelte';

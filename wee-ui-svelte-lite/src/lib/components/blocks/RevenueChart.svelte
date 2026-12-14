@@ -10,11 +10,10 @@
 </script>
 
 <script lang="ts">
-	import { AreaChart, Area, Spline, LinearGradient, Tooltip } from 'layerchart';
-	import { curveMonotoneX } from 'd3-shape';
 	import { Tabs } from 'bits-ui';
 	import Card from '#lib/components/ui/Card.svelte';
 	import Badge from '#lib/components/ui/Badge.svelte';
+	import Chart, { type ChartSeries } from '#lib/components/ui/Chart.svelte';
 	import { cn } from '#lib/utils/cn.ts';
 
 	type Props = {
@@ -38,6 +37,11 @@
 		{ key: '7d', label: '7D' },
 		{ key: '30d', label: '30D' },
 		{ key: '12m', label: '12M' }
+	];
+
+	const chartSeries: ChartSeries[] = [
+		{ key: 'revenue', label: 'Revenue', value: 'revenue', color: 'violet' },
+		{ key: 'target', label: 'Target', value: 'target', color: 'sky', dashed: true }
 	];
 
 	const chartData = $derived(seriesByRange[activeRange] ?? []);
@@ -129,124 +133,49 @@
 
 	<div class="mt-5 h-[280px] w-full">
 		{#if chartData.length > 0}
-			<AreaChart
+			<Chart
+				type="area"
 				data={chartData}
 				x="label"
-				series={[
-					{ key: 'revenue', label: 'Revenue', value: 'revenue', color: 'var(--primary)' },
-					{ key: 'target', label: 'Target', value: 'target', color: 'var(--color-pop-sky)' }
-				]}
-				seriesLayout="overlap"
-				tooltipContext={{ mode: 'band' }}
-				padding={{ top: 12, right: 12, bottom: 26, left: 48 }}
-				grid={{
-					x: false,
-					y: { stroke: 'var(--border)', dashArray: [3, 3] }
-				}}
-				rule={{ y: 0, x: false, stroke: 'var(--border)' }}
-				props={{
-					xAxis: {
-						tickMarks: false,
-						rule: false,
-						tickSpacing: 64,
-						tickOcclusion: { priority: 'start-end', padding: 8 },
-						tickLabelProps: {
-							fill: 'var(--muted-foreground)',
-							stroke: 'none',
-							fontSize: 11,
-							class: 'font-mono tabular-nums'
-						}
-					},
-					yAxis: {
-						tickMarks: false,
-						rule: false,
-						ticks: 5,
-						format: formatYAxis,
-						tickLabelProps: {
-							fill: 'var(--muted-foreground)',
-							stroke: 'none',
-							fontSize: 11,
-							class: 'font-mono tabular-nums'
-						}
-					}
-				}}
-				highlight={{
-					lines: { stroke: 'var(--border)', strokeWidth: 1.5 },
-					points: { stroke: 'var(--surface)', strokeWidth: 2, r: 4 }
-				}}
+				series={chartSeries}
+				height="280px"
+				showLegend={false}
+				formatY={formatYAxis}
 			>
-				{#snippet marks()}
-					<LinearGradient
-						vertical
-						stops={[
-							[0, 'color-mix(in srgb, var(--primary) 26%, transparent)'],
-							[1, 'color-mix(in srgb, var(--primary) 0%, transparent)']
-						]}
-					>
-						{#snippet children({ gradient })}
-							<Area
-								seriesKey="revenue"
-								curve={curveMonotoneX}
-								fill={gradient}
-								line={{ stroke: 'var(--primary)', strokeWidth: 2.5 }}
-							/>
-						{/snippet}
-					</LinearGradient>
-					<Spline
-						seriesKey="target"
-						y="target"
-						curve={curveMonotoneX}
-						stroke="var(--color-pop-sky)"
-						strokeWidth={2}
-						stroke-dasharray="5 4"
-					/>
-				{/snippet}
-				{#snippet tooltip({ context })}
-					<Tooltip.Root
-						{context}
-						variant="none"
-						classes={{
-							container:
-								'min-w-[190px] rounded-xl border border-border bg-surface p-3 text-foreground shadow-xl'
-						}}
-					>
-						{#snippet children({ data: rawPoint })}
-							{@const point = rawPoint as RevenueDataPoint}
-							<div class="space-y-2 text-xs">
-								<div class="border-b border-border pb-1.5 font-semibold text-foreground">
-									{point.label}
-								</div>
-								<div class="space-y-1">
-									<div class="flex items-center justify-between gap-4">
-										<span class="inline-flex items-center gap-1.5 text-muted-foreground">
-											<span class="h-2 w-2 rounded-full bg-primary" aria-hidden="true"></span>
-											Revenue
-										</span>
-										<span class="font-mono font-semibold text-foreground tabular-nums">
-											{formatCurrency(point.revenue)}
-										</span>
-									</div>
-									<div class="flex items-center justify-between gap-4">
-										<span class="inline-flex items-center gap-1.5 text-muted-foreground">
-											<span class="h-2 w-2 rounded-full bg-pop-sky" aria-hidden="true"></span>
-											Target
-										</span>
-										<span class="font-mono font-semibold text-foreground tabular-nums">
-											{formatCurrency(point.target)}
-										</span>
-									</div>
-									<div class="flex items-center justify-between gap-4 pt-0.5">
-										<span class="text-muted-foreground">Orders</span>
-										<span class="font-mono font-medium text-muted-foreground tabular-nums">
-											{point.orders.toLocaleString()}
-										</span>
-									</div>
-								</div>
+				{#snippet tooltip({ data: point })}
+					<div class="space-y-2 text-xs">
+						<div class="border-b border-border pb-1.5 font-semibold text-foreground">
+							{point.label}
+						</div>
+						<div class="space-y-1">
+							<div class="flex items-center justify-between gap-4">
+								<span class="inline-flex items-center gap-1.5 text-muted-foreground">
+									<span class="h-2 w-2 rounded-full bg-primary" aria-hidden="true"></span>
+									Revenue
+								</span>
+								<span class="font-mono font-semibold text-foreground tabular-nums">
+									{formatCurrency(point.revenue)}
+								</span>
 							</div>
-						{/snippet}
-					</Tooltip.Root>
+							<div class="flex items-center justify-between gap-4">
+								<span class="inline-flex items-center gap-1.5 text-muted-foreground">
+									<span class="h-2 w-2 rounded-full bg-pop-sky" aria-hidden="true"></span>
+									Target
+								</span>
+								<span class="font-mono font-semibold text-foreground tabular-nums">
+									{formatCurrency(point.target)}
+								</span>
+							</div>
+							<div class="flex items-center justify-between gap-4 pt-0.5">
+								<span class="text-muted-foreground">Orders</span>
+								<span class="font-mono font-medium text-muted-foreground tabular-nums">
+									{point.orders.toLocaleString()}
+								</span>
+							</div>
+						</div>
+					</div>
 				{/snippet}
-			</AreaChart>
+			</Chart>
 		{/if}
 	</div>
 </Card>

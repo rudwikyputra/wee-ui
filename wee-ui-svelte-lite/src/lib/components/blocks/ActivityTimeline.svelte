@@ -18,6 +18,7 @@
 	import { Clock } from 'lucide-svelte';
 	import Badge from '#lib/components/ui/Badge.svelte';
 	import Card from '#lib/components/ui/Card.svelte';
+	import Timeline, { type TimelineItem } from '#lib/components/ui/Timeline.svelte';
 	import { cn } from '#lib/utils/cn.ts';
 
 	type Props = {
@@ -34,20 +35,24 @@
 		activeFilter === 'all' ? items : items.filter((item) => item.category === activeFilter)
 	);
 
+	const timelineItems = $derived<TimelineItem[]>(
+		filteredItems.map((entry) => ({
+			id: entry.id,
+			title: entry.title,
+			description: entry.description,
+			timestamp: entry.timestamp,
+			status: entry.status,
+			badge: entry.meta,
+			meta: entry
+		}))
+	);
+
 	const filterOptions: { value: 'all' | ActivityCategory; label: string }[] = [
 		{ value: 'all', label: 'All' },
 		{ value: 'billing', label: 'Billing' },
 		{ value: 'team', label: 'Team' },
 		{ value: 'system', label: 'System' }
 	];
-
-	const statusDotClasses: Record<ActivityStatus, string> = {
-		violet: 'bg-primary',
-		mint: 'bg-pop-mint',
-		amber: 'bg-pop-amber',
-		coral: 'bg-pop-coral',
-		sky: 'bg-pop-sky'
-	};
 </script>
 
 <Card class={cn('flex flex-col', className)}>
@@ -85,59 +90,25 @@
 		</div>
 	</div>
 
-	{#if filteredItems.length > 0}
-		<ol class="relative">
-			{#each filteredItems as item, index (item.id)}
-				{@const isLast = index === filteredItems.length - 1}
-				<li class={cn('relative pl-6', !isLast && 'pb-6')}>
-					{#if !isLast}
-						<span class="absolute top-3 -bottom-3 left-[5.5px] w-px bg-border" aria-hidden="true"
-						></span>
-					{/if}
+	{#if timelineItems.length > 0}
+		<Timeline items={timelineItems}>
+			{#snippet footer(entry)}
+				{@const activity = entry.meta as ActivityItem}
+				<div class="mt-2 flex items-center gap-2">
 					<span
-						class={cn(
-							'absolute top-1.5 left-0 z-10 h-3 w-3 rounded-full ring-4 ring-surface',
-							statusDotClasses[item.status]
-						)}
+						class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border bg-surface-subtle font-mono text-[10px] font-semibold text-foreground"
 						aria-hidden="true"
-					></span>
-
-					<div class="min-w-0">
-						<div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
-							<div class="flex flex-wrap items-center gap-2">
-								<p class="text-sm font-medium text-foreground">{item.title}</p>
-								{#if item.meta}
-									<Badge variant={item.status} class="px-2 py-0 font-mono text-[11px] tabular-nums">
-										{item.meta}
-									</Badge>
-								{/if}
-							</div>
-							<time class="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
-								{item.timestamp}
-							</time>
-						</div>
-
-						<p class="mt-1 text-xs leading-relaxed text-muted-foreground">
-							{item.description}
-						</p>
-
-						<div class="mt-2 flex items-center gap-2">
-							<span
-								class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border bg-surface-subtle font-mono text-[10px] font-semibold text-foreground"
-								aria-hidden="true"
-							>
-								{item.actorInitials}
-							</span>
-							<span class="text-xs text-muted-foreground">{item.actor}</span>
-							<span class="text-border" aria-hidden="true">&middot;</span>
-							<span class="text-[11px] font-medium text-muted-foreground/80 capitalize">
-								{item.category}
-							</span>
-						</div>
-					</div>
-				</li>
-			{/each}
-		</ol>
+					>
+						{activity.actorInitials}
+					</span>
+					<span class="text-xs text-muted-foreground">{activity.actor}</span>
+					<span class="text-border" aria-hidden="true">&middot;</span>
+					<span class="text-[11px] font-medium text-muted-foreground/80 capitalize">
+						{activity.category}
+					</span>
+				</div>
+			{/snippet}
+		</Timeline>
 	{:else}
 		<div
 			class="flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-surface-subtle/40 px-4 py-10 text-center"

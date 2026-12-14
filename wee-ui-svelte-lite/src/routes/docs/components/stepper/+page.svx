@@ -1,0 +1,89 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Stepper.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import horizontal from './examples/Horizontal.svelte?example';
+	import vertical from './examples/Vertical.svelte?example';
+	import states from './examples/States.svelte?example';
+	import withDescriptions from './examples/WithDescriptions.svelte?example';
+	import onboardingWizard from './examples/OnboardingWizard.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+Pass an array of `steps` and bind `currentStep` to track progress across stages.
+
+```svelte
+<script lang="ts">
+	import Stepper, { type StepperStep } from '$lib/components/ui/Stepper.svelte';
+
+	const steps: StepperStep[] = [
+		{ id: 'account', title: 'Account' },
+		{ id: 'workspace', title: 'Workspace' },
+		{ id: 'billing', title: 'Billing' }
+	];
+
+	let currentStep = $state(1);
+</script>
+
+<Stepper {steps} bind:currentStep />
+```
+
+## Variants
+
+### Horizontal
+
+The default layout arranges steps across a row and stacks vertically on small screens.
+
+<ComponentPreview example={horizontal} />
+
+### Vertical
+
+Set `orientation="vertical"` for sidebars, drawers, or steps with longer copy.
+
+<ComponentPreview example={vertical} />
+
+### Step states
+
+Steps render as `completed` before `currentStep`, `active` at `currentStep`, and `upcoming` after. Passing `steps.length` marks every step completed.
+
+<ComponentPreview example={states} />
+
+### With descriptions
+
+Add `description` for secondary context and `optional` to mark skippable stages.
+
+<ComponentPreview example={withDescriptions} />
+
+## Examples
+
+### Onboarding wizard
+
+Combine `Card`, `Stepper`, and `Button` to drive a multi-step flow. Advancing past the final step marks every stage complete.
+
+<ComponentPreview example={onboardingWizard} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

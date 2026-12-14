@@ -49,5 +49,44 @@ export const uiDisplay: RegistryItem[] = [
 		description: 'Hairline divider, horizontal or vertical, with an optional label in the middle',
 		categories: ['ui', 'primitives'],
 		files: [{ path: 'src/lib/components/ui/Separator.svelte' }]
+	},
+	{
+		name: 'avatar',
+		type: 'ui',
+		title: 'Avatar',
+		description:
+			'Circular user portrait with initials fallback, status dot, and overlapping AvatarGroup stack built on Bits UI Avatar',
+		categories: ['ui', 'display'],
+		files: [
+			{ path: 'src/lib/components/ui/Avatar.svelte' },
+			{ path: 'src/lib/components/ui/AvatarGroup.svelte' }
+		]
+	},
+	{
+		name: 'scroll-area',
+		type: 'ui',
+		title: 'ScrollArea',
+		description:
+			'Custom scrollable container with sleek theme-aware vertical and horizontal scrollbars',
+		categories: ['ui', 'display'],
+		files: [{ path: 'src/lib/components/ui/ScrollArea.svelte' }]
+	},
+	{
+		name: 'timeline',
+		type: 'ui',
+		title: 'Timeline',
+		description:
+			'Vertical event feed with status indicators, icon circles, badges, and tabular-nums timestamps',
+		categories: ['ui', 'display'],
+		files: [{ path: 'src/lib/components/ui/Timeline.svelte' }]
+	},
+	{
+		name: 'chart',
+		type: 'ui',
+		title: 'Chart',
+		description:
+			'Responsive line, bar, area, and sparkline charts powered by LayerChart v2 with Wee UI tokens and themed tooltips',
+		categories: ['ui', 'charts'],
+		files: [{ path: 'src/lib/components/ui/Chart.svelte' }]
 	}
 ];
