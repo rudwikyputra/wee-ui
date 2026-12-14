@@ -1,0 +1,101 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Checkbox.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import indeterminate from './examples/Indeterminate.svelte?example';
+	import withDescription from './examples/WithDescription.svelte?example';
+	import group from './examples/Group.svelte?example';
+	import disabled from './examples/Disabled.svelte?example';
+	import notificationsSettings from './examples/NotificationsSettings.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+Adding the `checkbox` registry item installs both `Checkbox.svelte` and `CheckboxGroup.svelte`.
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import Checkbox from '$lib/components/ui/Checkbox.svelte';
+	import CheckboxGroup, { type CheckboxOption } from '$lib/components/ui/CheckboxGroup.svelte';
+
+	let accepted = $state(false);
+	let selected = $state(['email']);
+
+	const options: CheckboxOption[] = [
+		{ value: 'email', label: 'Email' },
+		{ value: 'push', label: 'Push' }
+	];
+</script>
+
+<Checkbox bind:checked={accepted} label="Accept terms" />
+<CheckboxGroup label="Notifications" items={options} bind:value={selected} />
+```
+
+## Variants
+
+### Indeterminate
+
+Use `indeterminate` for a parent control that reflects partial selection across child items. Clicking an indeterminate checkbox clears the mixed state and checks it.
+
+<ComponentPreview example={indeterminate} />
+
+### With label and description
+
+Pass `description` for supporting copy below the label. Clicking either the label or the description toggles the checkbox.
+
+<ComponentPreview example={withDescription} />
+
+### Group
+
+`CheckboxGroup` binds an array of selected values and supports `vertical` and `horizontal` layouts.
+
+<ComponentPreview example={group} />
+
+### Disabled
+
+<ComponentPreview example={disabled} />
+
+## Examples
+
+### Notification settings
+
+<ComponentPreview example={notificationsSettings} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+### CheckboxGroup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string[]` | `[]` | Selected item values. Bindable: use `bind:value`. |
+| `items` | `CheckboxOption[]` | `—` | Options as `{ value, label, description?, disabled? }`. |
+| `label` | `string` | `—` | Group heading linked via `aria-labelledby`. |
+| `orientation` | `'vertical'` or `'horizontal'` | `'vertical'` | Layout direction for the group items. |
+| `disabled` | `boolean` | `false` | Disables every checkbox in the group. |
+| `name` | `string` | `—` | Form field name shared by all checkboxes in the group. |
+| `onValueChange` | `(value: string[]) => void` | `—` | Called when the selected values change. |
+| `children` | `Snippet` | `—` | Custom `Checkbox` children when `items` is omitted. |
+| `class` | `string` | `—` | Extra classes for the group root, merged with `cn()`. |
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

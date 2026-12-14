@@ -1,0 +1,73 @@
+<script lang="ts">
+	import { A11yReference, ApiReference, ComponentPreview, InstallTabs, ThemeTokens } from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Switch.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import defaultExample from './examples/Default.svelte?example';
+	import withLabel from './examples/WithLabel.svelte?example';
+	import sizes from './examples/Sizes.svelte?example';
+	import disabled from './examples/Disabled.svelte?example';
+	import preferencesCard from './examples/PreferencesCard.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import Switch from '$lib/components/ui/Switch.svelte';
+
+	let enabled = $state(false);
+</script>
+
+<Switch label="Email notifications" bind:checked={enabled} />
+```
+
+## Variants
+
+### Default
+
+Without `label`, pass `aria-label` (or link an external `<label for>`) so screen readers announce the control.
+
+<ComponentPreview example={defaultExample} />
+
+### With label
+
+Pass `label` and an optional `description` to render an accessible label next to the switch.
+
+<ComponentPreview example={withLabel} />
+
+### Sizes
+
+Use `size="sm"` for compact toolbars or table cells, and `size="md"` (default) for forms and settings.
+
+<ComponentPreview example={sizes} />
+
+### Disabled
+
+<ComponentPreview example={disabled} />
+
+## Examples
+
+### Preferences card
+
+Combine `Card`, `Switch`, and `Button` for workspace settings forms. Passing `name` renders a hidden checkbox input for native form submission.
+
+<ComponentPreview example={preferencesCard} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

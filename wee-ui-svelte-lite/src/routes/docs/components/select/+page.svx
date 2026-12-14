@@ -1,0 +1,79 @@
+<script lang="ts">
+	import { A11yReference, ApiReference, ComponentPreview, InstallTabs, ThemeTokens } from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Select.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import withGroups from './examples/WithGroups.svelte?example';
+	import withIcons from './examples/WithIcons.svelte?example';
+	import errorState from './examples/Error.svelte?example';
+	import disabledState from './examples/Disabled.svelte?example';
+	import roleInviteForm from './examples/RoleInviteForm.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import Select, { type SelectItem } from '$lib/components/ui/Select.svelte';
+
+	const items: SelectItem[] = [
+		{ value: 'sveltekit', label: 'SvelteKit' },
+		{ value: 'astro', label: 'Astro' },
+		{ value: 'nuxt', label: 'Nuxt' }
+	];
+
+	let framework = $state('');
+</script>
+
+<Select label="Framework" {items} bind:value={framework} />
+```
+
+## Variants
+
+### With groups
+
+Pass `groups` to organize long option lists under uppercase section headings.
+
+<ComponentPreview example={withGroups} />
+
+### With icons
+
+Add an `icon` and optional `description` to any `SelectItem`. When an item with an icon is selected, the icon also appears in the trigger.
+
+<ComponentPreview example={withIcons} />
+
+### Error
+
+Pass `error` to highlight the trigger border in coral and replace the hint text.
+
+<ComponentPreview example={errorState} />
+
+### Disabled
+
+Disable the whole control with `disabled`, or mark individual options with `disabled: true`.
+
+<ComponentPreview example={disabledState} />
+
+## Examples
+
+### Role invite form
+
+<ComponentPreview example={roleInviteForm} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />
