@@ -70,5 +70,14 @@ export const uiOverlay: RegistryItem[] = [
 			'Right-click menu built on Bits UI ContextMenu with shortcuts, groups, checkbox/radio items, and submenus',
 		categories: ['ui', 'overlays'],
 		files: [{ path: 'src/lib/components/ui/ContextMenu.svelte' }]
+	},
+	{
+		name: 'command',
+		type: 'ui',
+		title: 'Command',
+		description:
+			'Searchable command menu and keyboard launcher supporting inline and modal dialog modes, built on Bits UI Command',
+		categories: ['ui', 'overlays'],
+		files: [{ path: 'src/lib/components/ui/Command.svelte' }]
 	}
 ];

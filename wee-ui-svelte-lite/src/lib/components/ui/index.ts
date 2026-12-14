@@ -27,6 +27,10 @@ export { default as ToggleGroup } from './ToggleGroup.svelte';
 export type { ToggleGroupItem, ToggleGroupType } from './ToggleGroup.svelte';
 export { default as ButtonGroup } from './ButtonGroup.svelte';
 export type { ButtonGroupOrientation } from './ButtonGroup.svelte';
+export { default as Combobox } from './Combobox.svelte';
+export type { ComboboxType, ComboboxItem, ComboboxGroup, ComboboxIcon } from './Combobox.svelte';
+export { default as DatePicker } from './DatePicker.svelte';
+export { default as InputOTP } from './InputOTP.svelte';
 
 // Overlay
 export { default as Dialog } from './Dialog.svelte';
@@ -60,6 +64,8 @@ export type {
 	ContextMenuSeparator,
 	ContextMenuEntry
 } from './ContextMenu.svelte';
+export { default as Command } from './Command.svelte';
+export type { CommandEntry, CommandIconComponent } from './Command.svelte';
 
 // Feedback
 export { default as Toast } from './Toast.svelte';

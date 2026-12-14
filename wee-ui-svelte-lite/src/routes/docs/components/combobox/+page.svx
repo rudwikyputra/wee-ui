@@ -1,0 +1,94 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Combobox.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import single from './examples/Single.svelte?example';
+	import multiple from './examples/Multiple.svelte?example';
+	import withGroups from './examples/WithGroups.svelte?example';
+	import asyncLoading from './examples/AsyncLoading.svelte?example';
+	import emptyState from './examples/Empty.svelte?example';
+	import assigneePicker from './examples/AssigneePicker.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import Combobox, { type ComboboxItem } from '$lib/components/ui/Combobox.svelte';
+
+	const items: ComboboxItem[] = [
+		{ value: 'sveltekit', label: 'SvelteKit' },
+		{ value: 'astro', label: 'Astro' },
+		{ value: 'nuxt', label: 'Nuxt' }
+	];
+
+	let framework = $state('');
+</script>
+
+<Combobox label="Framework" placeholder="Search frameworks..." {items} bind:value={framework} />
+```
+
+## Variants
+
+### Single
+
+By default, `type="single"` binds a `string` value and displays the selected label inside the input when closed while showing all options again whenever you reopen the menu.
+
+<ComponentPreview example={single} />
+
+### Multiple
+
+Set `type="multiple"` to bind a `string[]` value and render removable chips inline beside the search input. Click any chip's remove button or press `Backspace` when the query is empty to remove selections.
+
+<ComponentPreview example={multiple} />
+
+### With groups
+
+Pass `groups` to organize options under uppercase headings. Matching groups stay visible while empty groups hide automatically as you filter.
+
+<ComponentPreview example={withGroups} />
+
+### Async loading
+
+Set `filterable={false}` when results come from a remote API. Pair `onSearchChange` with `loading` to display the inline `Spinner` indicator while requests are in flight.
+
+<ComponentPreview example={asyncLoading} />
+
+### Empty state
+
+Customize `emptyText` to tailor the message displayed when no items match the search query or when the list starts empty.
+
+<ComponentPreview example={emptyState} />
+
+## Examples
+
+### Assignee picker
+
+Combine `Card`, `Field`, `Combobox`, and `Button` to build an issue assignment form with multi-select reviewers, milestone selection, and validation feedback.
+
+<ComponentPreview example={assigneePicker} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

@@ -1,0 +1,90 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Command.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import inline from './examples/Inline.svelte?example';
+	import inDialog from './examples/InDialog.svelte?example';
+	import groupsAndShortcuts from './examples/GroupsAndShortcuts.svelte?example';
+	import emptyState from './examples/Empty.svelte?example';
+	import quickActionsBar from './examples/QuickActionsBar.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+Pass an array of `CommandEntry` items to render a searchable, keyboard-navigable command surface inline. Add `dialog` and `shortcut` to mount it inside a modal triggered with `⌘K` or `Ctrl+K`.
+
+```svelte
+<script lang="ts">
+	import { Home, Plus, Settings } from 'lucide-svelte';
+	import Command, { type CommandEntry } from '$lib/components/ui/Command.svelte';
+
+	let open = $state(false);
+
+	const items: CommandEntry[] = [
+		{ id: 'home', label: 'Overview', group: 'Navigation', icon: Home },
+		{ id: 'new', label: 'New report', group: 'Actions', shortcut: 'N', icon: Plus },
+		{ id: 'settings', label: 'Settings', group: 'System', shortcut: ['⌘', ','], icon: Settings }
+	];
+</script>
+
+<Command dialog shortcut bind:open {items} onSelect={(item) => console.log(item.id)} />
+```
+
+## Variants
+
+### Inline
+
+`Command` renders inline by default so you can embed it directly inside cards, popovers or sidebars. Set `showFooter={false}` for a compact list without the keyboard hint bar.
+
+<ComponentPreview example={inline} />
+
+### Inside Dialog (⌘K)
+
+Enable `dialog` to wrap the palette in a modal overlay with fade and scale transitions. Add `shortcut` in your app shell to bind `⌘K` / `Ctrl+K` globally (omitted in this preview so it does not conflict with the docs search palette).
+
+<ComponentPreview example={inDialog} />
+
+### With groups and shortcuts
+
+Entries are grouped automatically by `group` while preserving insertion order. Search matches across `label`, `description`, `group` and extra `keywords`, and shortcuts render with `Kbd`.
+
+<ComponentPreview example={groupsAndShortcuts} />
+
+### Empty state
+
+Provide `emptyText` for a concise fallback message or pass a custom `empty` snippet with recovery actions when no commands match.
+
+<ComponentPreview example={emptyState} />
+
+## Examples
+
+### Quick actions bar
+
+Combine `Card`, `Button`, `Kbd` and `Command` to pair common workspace actions with a full searchable command dialog.
+
+<ComponentPreview example={quickActionsBar} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />
