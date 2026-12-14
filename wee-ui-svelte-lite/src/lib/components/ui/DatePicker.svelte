@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { DateValue } from '@internationalized/date';
+	import { type DateValue, getLocalTimeZone, today } from '@internationalized/date';
 	import { DatePicker } from 'bits-ui';
-	import { Calendar as CalendarIcon, ChevronLeft, ChevronRight } from 'lucide-svelte';
+	import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, X } from 'lucide-svelte';
 	import { fly } from 'svelte/transition';
 	import { cn } from '#lib/utils/cn.js';
 
@@ -20,6 +20,7 @@
 		error?: string;
 		disabled?: boolean;
 		readonly?: boolean;
+		clearable?: boolean;
 		id?: string;
 		name?: string;
 		'aria-label'?: string;
@@ -44,6 +45,7 @@
 		error,
 		disabled = false,
 		readonly = false,
+		clearable = false,
 		id,
 		name,
 		'aria-label': ariaLabel,
@@ -58,6 +60,31 @@
 	const messageId = $derived(error ? `${pickerId}-error` : hint ? `${pickerId}-hint` : undefined);
 	const describedBy = $derived([ariaDescribedby, messageId].filter(Boolean).join(' ') || undefined);
 	const isInvalid = $derived(Boolean(error) || Boolean(ariaInvalid));
+
+	const isTodayDisabled = $derived.by(() => {
+		if (disabled || readonly) return true;
+		const t = today(getLocalTimeZone());
+		if (minValue && t.compare(minValue) < 0) return true;
+		if (maxValue && t.compare(maxValue) > 0) return true;
+		if (isDateDisabled?.(t)) return true;
+		if (isDateUnavailable?.(t)) return true;
+		return false;
+	});
+
+	function selectToday() {
+		if (isTodayDisabled) return;
+		const t = today(getLocalTimeZone());
+		value = t;
+		placeholder = t;
+		onValueChange?.(t);
+		open = false;
+	}
+
+	function clearValue() {
+		if (disabled || readonly) return;
+		value = undefined;
+		onValueChange?.(undefined);
+	}
 </script>
 
 <div class={cn('space-y-1.5', className)}>
@@ -135,19 +162,36 @@
 						{/each}
 					</div>
 
-					<DatePicker.Trigger
-						{disabled}
-						aria-label="Open calendar"
-						class={cn(
-							'-mr-1.5 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-all duration-150',
-							'hover:bg-surface-subtle hover:text-foreground active:scale-[0.95]',
-							'data-[state=open]:bg-surface-subtle data-[state=open]:text-foreground',
-							'focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none',
-							'disabled:pointer-events-none disabled:active:scale-100'
-						)}
-					>
-						<CalendarIcon class="h-4 w-4" />
-					</DatePicker.Trigger>
+					<div class="-mr-1.5 flex shrink-0 items-center gap-0.5">
+						{#if clearable && value !== undefined && !disabled && !readonly}
+							<button
+								type="button"
+								aria-label="Clear date"
+								onclick={clearValue}
+								class={cn(
+									'inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-all duration-150',
+									'hover:bg-surface-subtle hover:text-foreground active:scale-[0.95]',
+									'focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none'
+								)}
+							>
+								<X class="h-3.5 w-3.5" />
+							</button>
+						{/if}
+
+						<DatePicker.Trigger
+							{disabled}
+							aria-label="Open calendar"
+							class={cn(
+								'inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-all duration-150',
+								'hover:bg-surface-subtle hover:text-foreground active:scale-[0.95]',
+								'data-[state=open]:bg-surface-subtle data-[state=open]:text-foreground',
+								'focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none',
+								'disabled:pointer-events-none disabled:active:scale-100'
+							)}
+						>
+							<CalendarIcon class="h-4 w-4" />
+						</DatePicker.Trigger>
+					</div>
 				</div>
 			{/snippet}
 		</DatePicker.Input>
@@ -167,16 +211,23 @@
 										<DatePicker.Header class="flex items-center justify-between gap-2">
 											<DatePicker.PrevButton
 												aria-label="Previous month"
-												class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-foreground transition-all duration-150 hover:bg-surface-subtle focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none active:scale-[0.95] disabled:pointer-events-none disabled:opacity-35 disabled:active:scale-100"
+												class="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-foreground transition-all duration-150 hover:bg-surface-subtle focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none active:scale-[0.95] disabled:pointer-events-none disabled:opacity-35 disabled:active:scale-100"
 											>
 												<ChevronLeft class="h-4 w-4" />
 											</DatePicker.PrevButton>
-											<DatePicker.Heading
-												class="flex-1 text-center text-sm font-semibold tracking-tight text-foreground"
-											/>
+											<div class="flex items-center gap-1.5">
+												<DatePicker.MonthSelect
+													monthFormat="short"
+													class="h-7 cursor-pointer rounded-md border border-border bg-surface px-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-surface-subtle focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none"
+												/>
+												<DatePicker.YearSelect
+													yearFormat="numeric"
+													class="h-7 cursor-pointer rounded-md border border-border bg-surface px-1.5 font-mono text-xs font-semibold tabular-nums text-foreground transition-colors hover:bg-surface-subtle focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none"
+												/>
+											</div>
 											<DatePicker.NextButton
 												aria-label="Next month"
-												class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-foreground transition-all duration-150 hover:bg-surface-subtle focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none active:scale-[0.95] disabled:pointer-events-none disabled:opacity-35 disabled:active:scale-100"
+												class="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-foreground transition-all duration-150 hover:bg-surface-subtle focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none active:scale-[0.95] disabled:pointer-events-none disabled:opacity-35 disabled:active:scale-100"
 											>
 												<ChevronRight class="h-4 w-4" />
 											</DatePicker.NextButton>
@@ -224,6 +275,26 @@
 												</DatePicker.GridBody>
 											</DatePicker.Grid>
 										{/each}
+
+										<div class="flex items-center justify-between border-t border-border pt-2.5">
+											<button
+												type="button"
+												disabled={isTodayDisabled}
+												onclick={selectToday}
+												class="inline-flex h-7 cursor-pointer items-center rounded-md px-2 text-xs font-medium text-primary transition-all duration-150 hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40"
+											>
+												Today
+											</button>
+											{#if clearable && value !== undefined && !disabled && !readonly}
+												<button
+													type="button"
+													onclick={clearValue}
+													class="inline-flex h-7 cursor-pointer items-center rounded-md px-2 text-xs font-medium text-muted-foreground transition-all duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none active:scale-[0.98]"
+												>
+													Clear
+												</button>
+											{/if}
+										</div>
 									{/snippet}
 								</DatePicker.Calendar>
 							</div>

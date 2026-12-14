@@ -858,6 +858,236 @@
 			]
 		},
 		{
+			"name": "date-range-picker",
+			"title": "DateRangePicker",
+			"description": "Dual-month date range picker with quick presets built on Bits UI DateRangePicker and @internationalized/date",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "@internationalized/date",
+					"version": "^3.12.4"
+				},
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "DateRangePicker.svelte",
+					"relativePath": "src/lib/components/ui/DateRangePicker.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.js",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
+			"name": "file-upload",
+			"title": "FileUpload",
+			"description": "Drag-and-drop file upload dropzone with file list, size formatting, maxSize validation, and progress display",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "FileUpload.svelte",
+					"relativePath": "src/lib/components/ui/FileUpload.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.js",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
+			"name": "tag-input",
+			"title": "TagInput",
+			"description": "Lightweight multi-tag input with Enter/comma addition, Backspace removal, duplicate prevention, and maxTags",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "TagInput.svelte",
+					"relativePath": "src/lib/components/ui/TagInput.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.js",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
+			"name": "copy-input",
+			"title": "CopyInput",
+			"description": "Read-only input or code field with one-click copy-to-clipboard button and visual feedback",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "CopyInput.svelte",
+					"relativePath": "src/lib/components/ui/CopyInput.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.js",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
+			"name": "password-input",
+			"title": "PasswordInput",
+			"description": "Password input with visibility toggle and optional 4-segment password strength meter",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "PasswordInput.svelte",
+					"relativePath": "src/lib/components/ui/PasswordInput.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.js",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"forms"
+			]
+		},
+		{
 			"name": "dialog",
 			"title": "Dialog",
 			"description": "Accessible modal dialog powered by Bits UI with Svelte fade/scale transitions",
@@ -1583,6 +1813,50 @@
 					"role": "file",
 					"path": "EmptyState.svelte",
 					"relativePath": "src/lib/components/ui/EmptyState.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.js",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"feedback"
+			]
+		},
+		{
+			"name": "banner",
+			"title": "Banner",
+			"description": "Top or inline announcement bar with info, promo, warning, and success variants plus dismissible support",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Banner.svelte",
+					"relativePath": "src/lib/components/ui/Banner.svelte",
 					"_imports_": [
 						{
 							"import": "#lib/utils/cn.js",
@@ -2357,6 +2631,88 @@
 			]
 		},
 		{
+			"name": "stat-card",
+			"title": "StatCard",
+			"description": "Lightweight KPI metric card with tabular-nums value, trend delta badge, and optional icon",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "StatCard.svelte",
+					"relativePath": "src/lib/components/ui/StatCard.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.js",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"display"
+			]
+		},
+		{
+			"name": "status-dot",
+			"title": "StatusDot",
+			"description": "Live/online/degraded status indicator dot with semantic variants, sizes, and optional pulse animation",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "StatusDot.svelte",
+					"relativePath": "src/lib/components/ui/StatusDot.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.js",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"display"
+			]
+		},
+		{
 			"name": "kpi-sparkline",
 			"title": "KpiSparkline",
 			"description": "KPI metric card with tabular-nums readout, delta badge, and LayerChart area sparkline",
@@ -2788,6 +3144,342 @@
 			"categories": [
 				"blocks",
 				"auth"
+			]
+		},
+		{
+			"name": "register-simple",
+			"title": "RegisterSimple",
+			"description": "Centered and split sign-up form block with password confirmation, terms checkbox, and social sign-up support",
+			"type": "blocks",
+			"add": "when-added",
+			"registryDependencies": [
+				"wee-brand",
+				"button",
+				"card",
+				"checkbox",
+				"field",
+				"input",
+				"separator",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "blocks",
+					"role": "file",
+					"path": "RegisterSimple.svelte",
+					"relativePath": "src/lib/components/blocks/RegisterSimple.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/layout/WeeBrand.svelte",
+							"item": "wee-brand",
+							"file": {
+								"type": "layout",
+								"path": "WeeBrand.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Button.svelte",
+							"item": "button",
+							"file": {
+								"type": "ui",
+								"path": "Button.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Card.svelte",
+							"item": "card",
+							"file": {
+								"type": "ui",
+								"path": "Card.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Checkbox.svelte",
+							"item": "checkbox",
+							"file": {
+								"type": "ui",
+								"path": "Checkbox.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Field.svelte",
+							"item": "field",
+							"file": {
+								"type": "ui",
+								"path": "Field.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Input.svelte",
+							"item": "input",
+							"file": {
+								"type": "ui",
+								"path": "Input.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Separator.svelte",
+							"item": "separator",
+							"file": {
+								"type": "ui",
+								"path": "Separator.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.js",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"blocks",
+				"auth"
+			]
+		},
+		{
+			"name": "forgot-password",
+			"title": "ForgotPassword",
+			"description": "Password reset request card with email validation, loading/error states, and sent confirmation view",
+			"type": "blocks",
+			"add": "when-added",
+			"registryDependencies": [
+				"wee-brand",
+				"button",
+				"card",
+				"field",
+				"input",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "blocks",
+					"role": "file",
+					"path": "ForgotPassword.svelte",
+					"relativePath": "src/lib/components/blocks/ForgotPassword.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/layout/WeeBrand.svelte",
+							"item": "wee-brand",
+							"file": {
+								"type": "layout",
+								"path": "WeeBrand.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Button.svelte",
+							"item": "button",
+							"file": {
+								"type": "ui",
+								"path": "Button.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Card.svelte",
+							"item": "card",
+							"file": {
+								"type": "ui",
+								"path": "Card.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Field.svelte",
+							"item": "field",
+							"file": {
+								"type": "ui",
+								"path": "Field.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Input.svelte",
+							"item": "input",
+							"file": {
+								"type": "ui",
+								"path": "Input.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.js",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"blocks",
+				"auth"
+			]
+		},
+		{
+			"name": "notification-popover",
+			"title": "NotificationPopover",
+			"description": "Header notification bell trigger and popover feed with unread badge, timestamps, and mark-all-read action",
+			"type": "blocks",
+			"add": "when-added",
+			"registryDependencies": [
+				"badge",
+				"popover",
+				"scroll-area",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "blocks",
+					"role": "file",
+					"path": "NotificationPopover.svelte",
+					"relativePath": "src/lib/components/blocks/NotificationPopover.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Badge.svelte",
+							"item": "badge",
+							"file": {
+								"type": "ui",
+								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Popover.svelte",
+							"item": "popover",
+							"file": {
+								"type": "ui",
+								"path": "Popover.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/ScrollArea.svelte",
+							"item": "scroll-area",
+							"file": {
+								"type": "ui",
+								"path": "ScrollArea.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.js",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"blocks",
+				"navigation"
+			]
+		},
+		{
+			"name": "error-state",
+			"title": "ErrorState",
+			"description": "Playful Minimalism 404/403/500 error state block with status badge, description, and action buttons",
+			"type": "blocks",
+			"add": "when-added",
+			"registryDependencies": [
+				"button",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "blocks",
+					"role": "file",
+					"path": "ErrorState.svelte",
+					"relativePath": "src/lib/components/blocks/ErrorState.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Button.svelte",
+							"item": "button",
+							"file": {
+								"type": "ui",
+								"path": "Button.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.js",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"blocks",
+				"feedback"
 			]
 		},
 		{

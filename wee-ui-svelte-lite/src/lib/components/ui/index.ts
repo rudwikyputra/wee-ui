@@ -30,7 +30,12 @@ export type { ButtonGroupOrientation } from './ButtonGroup.svelte';
 export { default as Combobox } from './Combobox.svelte';
 export type { ComboboxType, ComboboxItem, ComboboxGroup, ComboboxIcon } from './Combobox.svelte';
 export { default as DatePicker } from './DatePicker.svelte';
+export { default as DateRangePicker } from './DateRangePicker.svelte';
 export { default as InputOTP } from './InputOTP.svelte';
+export { default as FileUpload } from './FileUpload.svelte';
+export { default as TagInput } from './TagInput.svelte';
+export { default as CopyInput } from './CopyInput.svelte';
+export { default as PasswordInput } from './PasswordInput.svelte';
 
 // Overlay
 export { default as Dialog } from './Dialog.svelte';
@@ -122,3 +127,7 @@ export { default as Timeline } from './Timeline.svelte';
 export type { TimelineItem, TimelineStatus, TimelineIcon } from './Timeline.svelte';
 export { default as Chart } from './Chart.svelte';
 export type { ChartType, ChartColor, ChartSeries } from './Chart.svelte';
+export { default as StatCard } from './StatCard.svelte';
+export type { StatTrend } from './StatCard.svelte';
+export { default as StatusDot } from './StatusDot.svelte';
+export type { StatusDotVariant, StatusDotSize } from './StatusDot.svelte';

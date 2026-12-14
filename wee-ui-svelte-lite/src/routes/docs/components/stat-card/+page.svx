@@ -1,0 +1,67 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/StatCard.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import trends from './examples/Trends.svelte?example';
+	import grid from './examples/Grid.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import StatCard from '$lib/components/ui/StatCard.svelte';
+	import { DollarSign } from 'lucide-svelte';
+</script>
+
+<StatCard
+	title="Monthly Recurring Revenue"
+	value="$48,290"
+	delta="+12.5%"
+	trend="up"
+	description="Compared to $42,920 last month"
+>
+	{#snippet icon()}
+		<DollarSign class="h-4 w-4" />
+	{/snippet}
+</StatCard>
+```
+
+## Variants
+
+### Trend
+
+Set `trend` to `'up'`, `'down'`, or `'neutral'` to style the delta pill and icon.
+
+<ComponentPreview example={trends} />
+
+## Examples
+
+### KPI grid
+
+<ComponentPreview example={grid} align="start" />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

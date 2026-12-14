@@ -56,5 +56,14 @@ export const uiFeedback: RegistryItem[] = [
 			'Centered empty state placeholder with circular icon badge, dashed surface, compact mode, and action snippet',
 		categories: ['ui', 'feedback'],
 		files: [{ path: 'src/lib/components/ui/EmptyState.svelte' }]
+	},
+	{
+		name: 'banner',
+		type: 'ui',
+		title: 'Banner',
+		description:
+			'Top or inline announcement bar with info, promo, warning, and success variants plus dismissible support',
+		categories: ['ui', 'feedback'],
+		files: [{ path: 'src/lib/components/ui/Banner.svelte' }]
 	}
 ];

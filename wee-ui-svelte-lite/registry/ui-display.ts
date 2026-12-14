@@ -88,5 +88,23 @@ export const uiDisplay: RegistryItem[] = [
 			'Responsive line, bar, area, and sparkline charts powered by LayerChart v2 with Wee UI tokens and themed tooltips',
 		categories: ['ui', 'charts'],
 		files: [{ path: 'src/lib/components/ui/Chart.svelte' }]
+	},
+	{
+		name: 'stat-card',
+		type: 'ui',
+		title: 'StatCard',
+		description:
+			'Lightweight KPI metric card with tabular-nums value, trend delta badge, and optional icon',
+		categories: ['ui', 'display'],
+		files: [{ path: 'src/lib/components/ui/StatCard.svelte' }]
+	},
+	{
+		name: 'status-dot',
+		type: 'ui',
+		title: 'StatusDot',
+		description:
+			'Live/online/degraded status indicator dot with semantic variants, sizes, and optional pulse animation',
+		categories: ['ui', 'display'],
+		files: [{ path: 'src/lib/components/ui/StatusDot.svelte' }]
 	}
 ];

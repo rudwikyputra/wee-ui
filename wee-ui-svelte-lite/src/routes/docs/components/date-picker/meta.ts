@@ -94,6 +94,13 @@ export const meta: ComponentMeta = {
 			description: 'Allows navigating segments and inspecting the calendar without changing value.'
 		},
 		{
+			name: 'clearable',
+			type: 'boolean',
+			default: 'false',
+			description:
+				'Shows a clear button inside the input and calendar footer when a date is selected.'
+		},
+		{
 			name: 'id',
 			type: 'string',
 			description: 'Input group id. A unique one is generated automatically when omitted.'

@@ -1,0 +1,54 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/FileUpload.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import multiple from './examples/Multiple.svelte?example';
+	import withProgress from './examples/WithProgress.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import FileUpload from '$lib/components/ui/FileUpload.svelte';
+
+	let files = $state<File[]>([]);
+</script>
+
+<FileUpload label="Documents" multiple accept=".pdf,.png" bind:files />
+```
+
+## Variants
+
+### Multiple files
+
+<ComponentPreview example={multiple} />
+
+### With progress
+
+<ComponentPreview example={withProgress} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

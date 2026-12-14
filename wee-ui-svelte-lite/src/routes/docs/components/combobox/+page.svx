@@ -11,6 +11,10 @@
 	import demo from './examples/Demo.svelte?example';
 	import single from './examples/Single.svelte?example';
 	import multiple from './examples/Multiple.svelte?example';
+	import creatable from './examples/Creatable.svelte?example';
+	import clearable from './examples/Clearable.svelte?example';
+	import maxTagCount from './examples/MaxTagCount.svelte?example';
+	import withAvatars from './examples/WithAvatars.svelte?example';
 	import withGroups from './examples/WithGroups.svelte?example';
 	import asyncLoading from './examples/AsyncLoading.svelte?example';
 	import emptyState from './examples/Empty.svelte?example';
@@ -54,6 +58,30 @@ By default, `type="single"` binds a `string` value and displays the selected lab
 Set `type="multiple"` to bind a `string[]` value and render removable chips inline beside the search input. Click any chip's remove button or press `Backspace` when the query is empty to remove selections.
 
 <ComponentPreview example={multiple} />
+
+### Creatable
+
+Enable `creatable` to let users add custom options when their search query does not match an existing item. Pair it with `onCreate` to customize the generated `ComboboxItem` or sync it with your list.
+
+<ComponentPreview example={creatable} />
+
+### Clearable
+
+Set `clearable` to render a clear button whenever one or more values are selected, resetting single or multiple selections in one click.
+
+<ComponentPreview example={clearable} />
+
+### Max tag count
+
+Set `maxTagCount` in `type="multiple"` mode to cap how many chips appear inline and summarize the remaining selections with a `+N more` badge.
+
+<ComponentPreview example={maxTagCount} />
+
+### With avatars
+
+Add `avatar` to any `ComboboxItem` to render a circular image alongside the option label in both the dropdown list and the selected display.
+
+<ComponentPreview example={withAvatars} />
 
 ### With groups
 

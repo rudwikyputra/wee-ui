@@ -1,0 +1,49 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/DateRangePicker.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+`DateRangePicker` binds to Bits UI `DateRange` (`{ start, end }`) using `@internationalized/date` `DateValue` instances, with responsive multi-month views and built-in quick presets.
+
+```svelte
+<script lang="ts">
+	import { CalendarDate } from '@internationalized/date';
+	import type { DateRange } from 'bits-ui';
+	import DateRangePicker from '$lib/components/ui/DateRangePicker.svelte';
+
+	let range = $state<DateRange | undefined>({
+		start: new CalendarDate(2026, 12, 1),
+		end: new CalendarDate(2026, 12, 14)
+	});
+</script>
+
+<DateRangePicker label="Reporting window" clearable bind:value={range} />
+```
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

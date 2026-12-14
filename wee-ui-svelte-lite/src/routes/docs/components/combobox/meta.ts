@@ -4,7 +4,7 @@ export const meta: ComponentMeta = {
 	title: 'Combobox',
 	slug: 'combobox',
 	description:
-		'A searchable single or multi-select combobox with option groups, removable chips, and async loading states, built on Bits UI Combobox.',
+		'A searchable single or multi-select combobox with option groups, removable chips, creatable tags, clearable selection, avatars, and async loading states, built on Bits UI Combobox.',
 	category: 'forms',
 	tier: 'lite',
 	registryItem: 'combobox',
@@ -42,7 +42,8 @@ export const meta: ComponentMeta = {
 		{
 			name: 'items',
 			type: 'ComboboxItem[]',
-			description: 'Flat list of options: { value, label, description?, icon?, disabled? }.'
+			description:
+				'Flat list of options: { value, label, description?, icon?, avatar?, disabled? }.'
 		},
 		{
 			name: 'groups',
@@ -79,6 +80,25 @@ export const meta: ComponentMeta = {
 			default: 'true',
 			description:
 				'Filters items and groups client-side by label. Set to false when filtering asynchronously.'
+		},
+		{
+			name: 'creatable',
+			type: 'boolean',
+			default: 'false',
+			description:
+				'Allows creating a new option when the typed searchValue does not match any existing item.'
+		},
+		{
+			name: 'clearable',
+			type: 'boolean',
+			default: 'false',
+			description: 'Shows a clear X button to reset the selected value or chips.'
+		},
+		{
+			name: 'maxTagCount',
+			type: 'number',
+			description:
+				'Maximum number of chips rendered inline in multiple mode before showing a +N more badge.'
 		},
 		{
 			name: 'label',
@@ -142,6 +162,12 @@ export const meta: ComponentMeta = {
 			name: 'onValueChange',
 			type: '(value: string | string[]) => void',
 			description: 'Called whenever the selected value or chip list changes.'
+		},
+		{
+			name: 'onCreate',
+			type: '(query: string) => ComboboxItem | string | void',
+			description:
+				'Called when the user selects the Create option. Return a ComboboxItem or value string to customize the created item.'
 		}
 	],
 	dataAttributes: [

@@ -11,6 +11,7 @@
 		label: string;
 		description?: string;
 		icon?: ComboboxIcon;
+		avatar?: string;
 		disabled?: boolean;
 	};
 
@@ -24,7 +25,7 @@
 	import { untrack } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
 	import { Combobox as BitsCombobox } from 'bits-ui';
-	import { Check, ChevronDown, X } from 'lucide-svelte';
+	import { Check, ChevronDown, Plus, X } from 'lucide-svelte';
 	import { fly } from 'svelte/transition';
 	import Spinner from '#lib/components/ui/Spinner.svelte';
 	import { cn } from '#lib/utils/cn.js';
@@ -43,6 +44,10 @@
 		emptyText?: string;
 		loading?: boolean;
 		filterable?: boolean;
+		creatable?: boolean;
+		onCreate?: (query: string) => ComboboxItem | string | void;
+		clearable?: boolean;
+		maxTagCount?: number;
 		label?: string;
 		hint?: string;
 		error?: string;
@@ -69,6 +74,10 @@
 		emptyText = 'No results found.',
 		loading = false,
 		filterable = true,
+		creatable = false,
+		onCreate,
+		clearable = false,
+		maxTagCount,
 		label,
 		hint,
 		error,
@@ -83,23 +92,36 @@
 		class: className = ''
 	}: Props = $props();
 
+	const CREATE_OPTION_VALUE = '__wee_combobox_create__';
+
 	const uid = $props.id();
 	const comboboxId = $derived(id ?? uid);
 
 	let anchorEl = $state<HTMLDivElement | null>(null);
 	let isFiltering = $state(false);
+	let createdItems = $state<ComboboxItem[]>([]);
 	const cachedItemsByValue = new SvelteMap<string, ComboboxItem>();
 
-	const allItems = $derived<ComboboxItem[]>([
+	const baseItems = $derived<ComboboxItem[]>([
 		...(items ?? []),
 		...(groups?.flatMap((group) => group.items) ?? [])
 	]);
+
+	const ungroupedCreatedItems = $derived(
+		createdItems.filter((created) => !baseItems.some((item) => item.value === created.value))
+	);
+
+	const allItems = $derived<ComboboxItem[]>([...baseItems, ...ungroupedCreatedItems]);
 
 	function getSingleValue(): string {
 		return typeof value === 'string' ? value : '';
 	}
 
 	function setSingleValue(next: string) {
+		if (next === CREATE_OPTION_VALUE) {
+			createAndSelect(trimmedSearchQuery);
+			return;
+		}
 		value = next as ValueFor<T>;
 	}
 
@@ -108,6 +130,10 @@
 	}
 
 	function setMultipleValue(next: string[]) {
+		if (next.includes(CREATE_OPTION_VALUE)) {
+			createAndSelect(trimmedSearchQuery);
+			return;
+		}
 		value = next as ValueFor<T>;
 	}
 
@@ -150,6 +176,20 @@
 		return allItems.find((item) => item.value === itemValue) ?? cachedItemsByValue.get(itemValue);
 	}
 
+	const trimmedSearchQuery = $derived(searchValue.trim());
+
+	const exactMatchExists = $derived.by(() => {
+		if (!trimmedSearchQuery) return false;
+		const normalized = trimmedSearchQuery.toLowerCase();
+		return allItems.some(
+			(item) => item.label.toLowerCase() === normalized || item.value.toLowerCase() === normalized
+		);
+	});
+
+	const showCreateOption = $derived(
+		creatable && !loading && trimmedSearchQuery.length > 0 && !exactMatchExists
+	);
+
 	const rootItems = $derived.by(() => {
 		const combined: ComboboxItem[] = [...allItems];
 		const activeValues =
@@ -162,6 +202,13 @@
 					combined.push(cached);
 				}
 			}
+		}
+
+		if (showCreateOption) {
+			combined.push({
+				value: CREATE_OPTION_VALUE,
+				label: trimmedSearchQuery
+			});
 		}
 
 		return combined.map(({ value: itemValue, label: itemLabel, disabled: itemDisabled }) => ({
@@ -184,6 +231,26 @@
 		);
 	});
 
+	const visibleSelectedItems = $derived.by(() => {
+		if (type !== 'multiple') return [];
+		if (maxTagCount === undefined || maxTagCount < 0 || selectedItems.length <= maxTagCount) {
+			return selectedItems;
+		}
+		return selectedItems.slice(0, maxTagCount);
+	});
+
+	const hiddenSelectedCount = $derived.by(() => {
+		if (type !== 'multiple') return 0;
+		if (maxTagCount === undefined || maxTagCount < 0 || selectedItems.length <= maxTagCount) {
+			return 0;
+		}
+		return selectedItems.length - maxTagCount;
+	});
+
+	const hasSelection = $derived(
+		type === 'multiple' ? getMultipleValue().length > 0 : getSingleValue() !== ''
+	);
+
 	const inputDisplayValue = $derived.by(() => {
 		if (type === 'multiple') {
 			return searchValue;
@@ -201,7 +268,7 @@
 	});
 
 	const visibleItems = $derived.by(() => {
-		const list = items ?? [];
+		const list = [...(items ?? []), ...ungroupedCreatedItems];
 		if (!activeFilterQuery) return list;
 		return list.filter((item) => item.label.toLowerCase().includes(activeFilterQuery));
 	});
@@ -232,7 +299,45 @@
 	);
 	const describedBy = $derived([ariaDescribedby, messageId].filter(Boolean).join(' ') || undefined);
 
+	function createAndSelect(query: string) {
+		const trimmed = query.trim();
+		if (!trimmed || disabled) return;
+
+		const result = onCreate?.(trimmed);
+		let newItem: ComboboxItem;
+
+		if (result && typeof result === 'object') {
+			newItem = result;
+		} else if (typeof result === 'string' && result.trim() !== '') {
+			newItem = { value: result, label: trimmed };
+		} else {
+			newItem = { value: trimmed, label: trimmed };
+		}
+
+		if (!allItems.some((item) => item.value === newItem.value)) {
+			createdItems = [...createdItems, newItem];
+		}
+		cachedItemsByValue.set(newItem.value, newItem);
+
+		if (type === 'multiple') {
+			const current = getMultipleValue();
+			const next = current.includes(newItem.value) ? current : [...current, newItem.value];
+			value = next as ValueFor<T>;
+			searchValue = '';
+			onSearchChange?.('');
+			onValueChange?.(next as ValueFor<T>);
+		} else {
+			value = newItem.value as ValueFor<T>;
+			isFiltering = false;
+			searchValue = '';
+			onSearchChange?.('');
+			open = false;
+			onValueChange?.(newItem.value as ValueFor<T>);
+		}
+	}
+
 	function handleSingleValueChange(next: string) {
+		if (next === CREATE_OPTION_VALUE) return;
 		isFiltering = false;
 		if (searchValue !== '') {
 			searchValue = '';
@@ -242,11 +347,28 @@
 	}
 
 	function handleMultipleValueChange(next: string[]) {
+		if (next.includes(CREATE_OPTION_VALUE)) return;
 		if (searchValue !== '') {
 			searchValue = '';
 			onSearchChange?.('');
 		}
 		onValueChange?.(next as ValueFor<T>);
+	}
+
+	function handleClear() {
+		if (disabled) return;
+		if (type === 'multiple') {
+			value = [] as unknown as ValueFor<T>;
+			onValueChange?.([] as unknown as ValueFor<T>);
+		} else {
+			value = '' as ValueFor<T>;
+			isFiltering = false;
+			onValueChange?.('' as ValueFor<T>);
+		}
+		if (searchValue !== '') {
+			searchValue = '';
+			onSearchChange?.('');
+		}
 	}
 
 	function removeMultipleValue(itemValue: string) {
@@ -310,7 +432,13 @@
 	>
 		{#snippet children({ selected })}
 			<div class="flex min-w-0 flex-1 items-start gap-2">
-				{#if item.icon}
+				{#if item.avatar}
+					<img
+						src={item.avatar}
+						alt=""
+						class={cn('h-5 w-5 shrink-0 rounded-full object-cover', item.description && 'mt-0.5')}
+					/>
+				{:else if item.icon}
 					{@const Icon = item.icon}
 					<Icon
 						class={cn(
@@ -339,6 +467,19 @@
 	</BitsCombobox.Item>
 {/snippet}
 
+{#snippet createOptionItem(query: string)}
+	<BitsCombobox.Item
+		value={CREATE_OPTION_VALUE}
+		label={query}
+		class="flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-foreground transition-colors outline-none select-none data-highlighted:bg-surface-subtle"
+	>
+		<Plus class="h-4 w-4 shrink-0 text-primary" />
+		<span class="truncate">
+			Create <span class="font-medium">"{query}"</span>
+		</span>
+	</BitsCombobox.Item>
+{/snippet}
+
 {#snippet comboboxBody()}
 	<div
 		bind:this={anchorEl}
@@ -358,11 +499,17 @@
 	>
 		{#if type === 'multiple'}
 			<div class="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
-				{#each selectedItems as item (item.value)}
+				{#each visibleSelectedItems as item (item.value)}
 					<span
 						class="inline-flex max-w-full items-center gap-1 rounded-md border border-border bg-surface-subtle px-2 py-0.5 text-xs leading-5 font-medium text-foreground"
 					>
-						{#if item.icon}
+						{#if item.avatar}
+							<img
+								src={item.avatar}
+								alt=""
+								class="h-3.5 w-3.5 shrink-0 rounded-full object-cover"
+							/>
+						{:else if item.icon}
 							{@const ChipIcon = item.icon}
 							<ChipIcon class="h-3 w-3 shrink-0 text-muted-foreground" />
 						{/if}
@@ -385,6 +532,13 @@
 						</button>
 					</span>
 				{/each}
+				{#if hiddenSelectedCount > 0}
+					<span
+						class="inline-flex items-center rounded-md border border-border bg-surface-subtle px-2 py-0.5 font-mono text-xs leading-5 font-medium text-muted-foreground tabular-nums"
+					>
+						+{hiddenSelectedCount} more
+					</span>
+				{/if}
 				<BitsCombobox.Input
 					id={comboboxId}
 					clearOnDeselect
@@ -408,7 +562,13 @@
 			</div>
 		{:else}
 			<div class="flex min-w-0 flex-1 items-center gap-2">
-				{#if !isFiltering && selectedItem?.icon}
+				{#if !isFiltering && selectedItem?.avatar}
+					<img
+						src={selectedItem.avatar}
+						alt=""
+						class="h-4 w-4 shrink-0 rounded-full object-cover"
+					/>
+				{:else if !isFiltering && selectedItem?.icon}
 					{@const SelectedIcon = selectedItem.icon}
 					<SelectedIcon class="h-4 w-4 shrink-0 text-muted-foreground" />
 				{/if}
@@ -433,6 +593,24 @@
 					{/snippet}
 				</BitsCombobox.Input>
 			</div>
+		{/if}
+
+		{#if clearable && hasSelection && !disabled}
+			<button
+				type="button"
+				aria-label={type === 'multiple' ? 'Clear all selections' : 'Clear selection'}
+				onpointerdown={(e) => {
+					e.preventDefault();
+					e.stopPropagation();
+				}}
+				onclick={(e) => {
+					e.stopPropagation();
+					handleClear();
+				}}
+				class="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-all duration-150 hover:bg-surface-subtle hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none active:scale-[0.95]"
+			>
+				<X class="h-3.5 w-3.5" />
+			</button>
 		{/if}
 
 		<BitsCombobox.Trigger
@@ -467,7 +645,7 @@
 									<div class="flex items-center justify-center px-2.5 py-4 text-muted-foreground">
 										<Spinner size="sm" label="Searching..." showLabel />
 									</div>
-								{:else if hasVisibleItems}
+								{:else if hasVisibleItems || showCreateOption}
 									{#if visibleItems.length > 0}
 										{#each visibleItems as item (item.value)}
 											{@render optionItem(item)}
@@ -489,6 +667,12 @@
 												{/each}
 											</BitsCombobox.Group>
 										{/each}
+									{/if}
+									{#if showCreateOption}
+										{#if hasVisibleItems}
+											<div class="my-1 h-px bg-border" role="separator"></div>
+										{/if}
+										{@render createOptionItem(trimmedSearchQuery)}
 									{/if}
 								{:else}
 									<p class="px-2.5 py-4 text-center text-xs text-muted-foreground">{emptyText}</p>

@@ -141,5 +141,50 @@ export const uiForms: RegistryItem[] = [
 			'Segmented OTP and PIN input built on Bits UI PinInput with grouping, masking, paste support, and error/hint states',
 		categories: ['ui', 'forms'],
 		files: [{ path: 'src/lib/components/ui/InputOTP.svelte' }]
+	},
+	{
+		name: 'date-range-picker',
+		type: 'ui',
+		title: 'DateRangePicker',
+		description:
+			'Dual-month date range picker with quick presets built on Bits UI DateRangePicker and @internationalized/date',
+		categories: ['ui', 'forms'],
+		files: [{ path: 'src/lib/components/ui/DateRangePicker.svelte' }]
+	},
+	{
+		name: 'file-upload',
+		type: 'ui',
+		title: 'FileUpload',
+		description:
+			'Drag-and-drop file upload dropzone with file list, size formatting, maxSize validation, and progress display',
+		categories: ['ui', 'forms'],
+		files: [{ path: 'src/lib/components/ui/FileUpload.svelte' }]
+	},
+	{
+		name: 'tag-input',
+		type: 'ui',
+		title: 'TagInput',
+		description:
+			'Lightweight multi-tag input with Enter/comma addition, Backspace removal, duplicate prevention, and maxTags',
+		categories: ['ui', 'forms'],
+		files: [{ path: 'src/lib/components/ui/TagInput.svelte' }]
+	},
+	{
+		name: 'copy-input',
+		type: 'ui',
+		title: 'CopyInput',
+		description:
+			'Read-only input or code field with one-click copy-to-clipboard button and visual feedback',
+		categories: ['ui', 'forms'],
+		files: [{ path: 'src/lib/components/ui/CopyInput.svelte' }]
+	},
+	{
+		name: 'password-input',
+		type: 'ui',
+		title: 'PasswordInput',
+		description:
+			'Password input with visibility toggle and optional 4-segment password strength meter',
+		categories: ['ui', 'forms'],
+		files: [{ path: 'src/lib/components/ui/PasswordInput.svelte' }]
 	}
 ];
