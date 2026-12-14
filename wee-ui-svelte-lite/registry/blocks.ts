@@ -44,5 +44,14 @@ export const blocks: RegistryItem[] = [
 		description: 'Keyboard-driven Cmd+K / Ctrl+K command launcher with instant search and grouping',
 		categories: ['blocks', 'navigation'],
 		files: [{ path: 'src/lib/components/blocks/CommandPalette.svelte' }]
+	},
+	{
+		name: 'login',
+		type: 'blocks',
+		title: 'LoginSimple',
+		description:
+			'Centered and split authentication form block with client-side validation, password visibility toggle, and loading/error states',
+		categories: ['blocks', 'auth'],
+		files: [{ path: 'src/lib/components/blocks/LoginSimple.svelte' }]
 	}
 ];

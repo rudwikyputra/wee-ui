@@ -1,0 +1,116 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Toggle.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import singleToggle from './examples/SingleToggle.svelte?example';
+	import groupSingle from './examples/GroupSingle.svelte?example';
+	import groupMultiple from './examples/GroupMultiple.svelte?example';
+	import iconOnly from './examples/IconOnly.svelte?example';
+	import disabled from './examples/Disabled.svelte?example';
+	import textFormattingToolbar from './examples/TextFormattingToolbar.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+Adding the `toggle` registry item installs both `Toggle.svelte` and `ToggleGroup.svelte`.
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import { Bold, Italic } from 'lucide-svelte';
+	import Toggle from '$lib/components/ui/Toggle.svelte';
+	import ToggleGroup, { type ToggleGroupItem } from '$lib/components/ui/ToggleGroup.svelte';
+
+	let pinned = $state(false);
+	let formats = $state<string[]>(['bold']);
+
+	const formatItems: ToggleGroupItem[] = [
+		{ value: 'bold', label: 'Bold', icon: Bold },
+		{ value: 'italic', label: 'Italic', icon: Italic }
+	];
+</script>
+
+<Toggle bind:pressed={pinned}>Pin</Toggle>
+<ToggleGroup type="multiple" items={formatItems} bind:value={formats} aria-label="Text styles" />
+```
+
+## Variants
+
+### Single toggle
+
+Use `Toggle` for standalone two-state actions. Pick `default` for clean toolbars and `outline` when the control sits directly on a surface.
+
+<ComponentPreview example={singleToggle} />
+
+### Group single
+
+With `type="single"` (the default), `ToggleGroup` binds a `string` value and lets users select one option at a time or click again to clear it.
+
+<ComponentPreview example={groupSingle} />
+
+### Group multiple
+
+Set `type="multiple"` to bind a `string[]` array so multiple items can stay active simultaneously.
+
+<ComponentPreview example={groupMultiple} />
+
+### Icon-only
+
+Set `size="icon"` for square icon buttons. Always provide `aria-label` on `Toggle` or `ariaLabel` on each `ToggleGroupItem`.
+
+<ComponentPreview example={iconOnly} />
+
+### Disabled
+
+Disable a single `Toggle`, an entire `ToggleGroup` with `disabled`, or individual options via `item.disabled`.
+
+<ComponentPreview example={disabled} />
+
+## Examples
+
+### Text formatting toolbar
+
+Combine `Card`, `ToggleGroup`, and `Toggle` to build an interactive editor toolbar with live formatting preview.
+
+<ComponentPreview example={textFormattingToolbar} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+### ToggleGroup
+
+Each item in `items` has shape `{ value: string; label?: string; icon?: Component; ariaLabel?: string; disabled?: boolean }`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `'single'` or `'multiple'` | `'single'` | Selection mode for the group. |
+| `value` | `string` or `string[]` | `''` or `[]` | Selected value(s). Bindable: use `bind:value`. |
+| `items` | `ToggleGroupItem[]` | `—` | Items rendered inside the group. |
+| `variant` | `'default'` or `'outline'` | `'outline'` | Visual style applied to rendered items. |
+| `size` | `'sm'`, `'md'`, or `'icon'` | `'md'` | Size applied to rendered items. |
+| `disabled` | `boolean` | `false` | Disables all items in the group. |
+| `onValueChange` | `(value: string \| string[]) => void` | `—` | Called when the active selection changes. |
+| `aria-label` | `string` | `—` | Accessible label for the toggle group. |
+| `children` | `Snippet` | `—` | Optional custom `ToggleGroup.Item` children when `items` is omitted. |
+| `class` | `string` | `—` | Extra classes for the group container, merged with `cn()`. |
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

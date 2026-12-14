@@ -1,0 +1,112 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Field.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import withHint from './examples/WithHint.svelte?example';
+	import withError from './examples/WithError.svelte?example';
+	import withLabelExtra from './examples/WithLabelExtra.svelte?example';
+	import horizontal from './examples/Horizontal.svelte?example';
+	import withControls from './examples/WithControls.svelte?example';
+	import profileSettingsForm from './examples/ProfileSettingsForm.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+Field connects a `Label`, hint text, and error alert around any form control via its `children` snippet props (`{ id, describedBy, invalid, disabled }`).
+
+```svelte
+<script lang="ts">
+	import Field from '$lib/components/ui/Field.svelte';
+	import Input from '$lib/components/ui/Input.svelte';
+
+	let email = $state('');
+</script>
+
+<Field label="Email" required hint="We'll never share your email.">
+	{#snippet children(field)}
+		<Input
+			id={field.id}
+			type="email"
+			placeholder="you@example.com"
+			aria-describedby={field.describedBy}
+			aria-invalid={field.invalid || undefined}
+			disabled={field.disabled}
+			bind:value={email}
+		/>
+	{/snippet}
+</Field>
+```
+
+## Variants
+
+### With hint
+
+Pass `hint` for helper copy below the control, and `required` or `optional` to annotate the label.
+
+<ComponentPreview example={withHint} />
+
+### With error
+
+Setting `error` swaps the hint for a `role="alert"` message in coral and sets `field.invalid` to `true`.
+
+<ComponentPreview example={withError} />
+
+### Label extra and disabled
+
+Use `labelExtra` for secondary actions next to the label (such as a reset link), and `disabled` to dim the label and forward `field.disabled`.
+
+<ComponentPreview example={withLabelExtra} />
+
+### Horizontal
+
+Set `orientation="horizontal"` to place the label in a 160px left column from the `sm` breakpoint upward while stacking cleanly on narrow screens.
+
+<ComponentPreview example={horizontal} />
+
+### With form controls
+
+When wrapping `Input` or `Textarea`, let `Field` own the `label`, `hint`, and `error` props so messages are not rendered twice. `Select` takes `id`, `aria-describedby`, and `disabled`; `Checkbox` also accepts `aria-invalid`.
+
+<ComponentPreview example={withControls} />
+
+## Examples
+
+### Profile settings form
+
+<ComponentPreview example={profileSettingsForm} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+### FieldControlProps
+
+Props passed to the `children` snippet parameter.
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Resolved control id matching the label's `for` attribute. |
+| `describedBy` | `string \| undefined` | Points to the error message id when `error` is set, or the hint id otherwise. |
+| `invalid` | `boolean \| undefined` | `true` when `error` is non-empty, `false` otherwise. |
+| `disabled` | `boolean \| undefined` | Mirrors the Field's `disabled` prop. |
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

@@ -1,0 +1,94 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/RadioGroup.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import vertical from './examples/Vertical.svelte?example';
+	import horizontal from './examples/Horizontal.svelte?example';
+	import cardStyle from './examples/CardStyle.svelte?example';
+	import disabled from './examples/Disabled.svelte?example';
+	import planSelector from './examples/PlanSelector.svelte?example';
+	import customItem from './examples/CustomItem.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import RadioGroup, { type RadioGroupItem } from '$lib/components/ui/RadioGroup.svelte';
+
+	const items: RadioGroupItem[] = [
+		{ value: 'light', label: 'Light' },
+		{ value: 'dark', label: 'Dark' },
+		{ value: 'system', label: 'System' }
+	];
+
+	let theme = $state('system');
+</script>
+
+<RadioGroup {items} bind:value={theme} aria-label="Color theme" />
+```
+
+## Variants
+
+### Vertical
+
+The default layout stacks options vertically with clickable labels and optional descriptions.
+
+<ComponentPreview example={vertical} />
+
+### Horizontal
+
+Set `orientation="horizontal"` for compact inline choices and left-right arrow navigation.
+
+<ComponentPreview example={horizontal} />
+
+### Card style
+
+Set `variant="card"` for bordered cards with an optional `badge` and hover highlight.
+
+<ComponentPreview example={cardStyle} />
+
+### Disabled
+
+Disable individual options with `item.disabled`, or disable the whole group with `disabled`.
+
+<ComponentPreview example={disabled} />
+
+## Examples
+
+### Plan selector
+
+Combine `Card`, `RadioGroup` in `card` style and `Button` to build a subscription picker.
+
+<ComponentPreview example={planSelector} />
+
+### Custom item rendering
+
+Pass an `item` snippet to customize each option's layout while keeping keyboard and selection behavior intact.
+
+<ComponentPreview example={customItem} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />
