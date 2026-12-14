@@ -23,6 +23,8 @@
 		type BadgeVariant,
 		type TabItem
 	} from '#lib/components/ui/index.ts';
+	import { componentMetas } from '#lib/docs/nav.ts';
+	import { withBase } from '#lib/docs/paths.ts';
 
 	let searchQuery = $state('Wee UI');
 	let emailValue = $state('rudwiky@weeui.dev');
@@ -148,19 +150,22 @@
 		<div>
 			<div class="flex flex-wrap items-center gap-2">
 				<h2 class="text-2xl font-bold tracking-tight text-foreground">Components</h2>
-				<Badge variant="violet" dot>8 Primitives</Badge>
+				<Badge variant="violet" dot class="font-mono tabular-nums">
+					{componentMetas.length} Components
+				</Badge>
 			</div>
 			<p class="mt-1 text-sm text-muted-foreground">
-				Interactive showcase of Wee UI core primitives, tactile states, and Playful Minimalism
-				design tokens.
+				Interactive showcase of Wee UI core primitives, tactile states, and Full Teal Flow design
+				tokens.
 			</p>
 		</div>
 
 		<div class="flex items-center gap-2">
-			<Button href={resolve('/(app)')} variant="outline" size="sm">
-				Back to Overview
+			<Button href={withBase('/docs/components')} variant="primary" size="sm">
+				Browse All Docs
 				<ArrowRight class="h-3.5 w-3.5" />
 			</Button>
+			<Button href={resolve('/(app)')} variant="outline" size="sm">Back to Overview</Button>
 		</div>
 	</div>
 

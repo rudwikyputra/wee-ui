@@ -6,6 +6,7 @@
 	import AppSidebar from '#lib/components/layout/AppSidebar.svelte';
 	import TopNavbar from '#lib/components/layout/TopNavbar.svelte';
 	import { commandItems, currentUser, notifications } from '#lib/data/mock.ts';
+	import { componentGroups } from '#lib/docs/nav.ts';
 	import { theme } from '#lib/stores/theme.svelte.ts';
 
 	let { children }: { children: Snippet } = $props();
@@ -41,6 +42,7 @@
 	<AppSidebar
 		collapsed={sidebarCollapsed}
 		{mobileOpen}
+		{componentGroups}
 		onToggleCollapse={() => (sidebarCollapsed = !sidebarCollapsed)}
 		onCloseMobile={() => (mobileOpen = false)}
 	/>

@@ -39,7 +39,7 @@ You don't install Wee UI as a package. You copy each component into your own pro
 The style takes the calm structure of tools like Linear and Raycast and adds warmth:
 
 - **Layered surfaces:** warm paper in light mode, deep charcoal in dark mode, separated by 1px borders instead of heavy shadows.
-- **Pop accents:** mint, amber, coral and sky for status, charts and badges, on top of an electric violet primary.
+- **Pop accents:** mint, amber, coral and sky for status, charts and badges, on top of a Full Teal Flow (`#069494`) primary.
 - **Numbers that line up:** Plus Jakarta Sans for the interface and JetBrains Mono with tabular numbers for figures, IDs and timestamps.
 
 <div class="not-prose my-6 flex flex-wrap items-center gap-2">

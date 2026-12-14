@@ -2,7 +2,7 @@
 	import ScrollArea from '#lib/components/ui/ScrollArea.svelte';
 
 	const palettes = [
-		{ name: 'Electric Violet', token: '--color-primary', swatch: 'bg-primary' },
+		{ name: 'Full Teal Flow', token: '--color-primary', swatch: 'bg-primary' },
 		{ name: 'Mint Signal', token: '--color-pop-mint', swatch: 'bg-pop-mint' },
 		{ name: 'Amber Glow', token: '--color-pop-amber', swatch: 'bg-pop-amber' },
 		{ name: 'Coral Alert', token: '--color-pop-coral', swatch: 'bg-pop-coral' },
