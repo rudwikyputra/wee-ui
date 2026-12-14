@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fade, fly } from 'svelte/transition';
 	import { AlertCircle, AlertTriangle, CheckCircle2, Info, LoaderCircle, X } from 'lucide-svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 	import {
 		getToasts,
 		isToastHostActive,
@@ -11,7 +11,7 @@
 		type ToastPosition,
 		type ToastRecord,
 		type ToastVariant
-	} from './toast.svelte.ts';
+	} from './toast.svelte.js';
 
 	type Props = {
 		position?: ToastPosition;

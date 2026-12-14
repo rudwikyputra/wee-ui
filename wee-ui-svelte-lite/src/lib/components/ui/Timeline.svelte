@@ -22,7 +22,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLOlAttributes } from 'svelte/elements';
 	import Badge, { type BadgeVariant } from './Badge.svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = Omit<HTMLOlAttributes, 'class' | 'children'> & {
 		items: TimelineItem[];

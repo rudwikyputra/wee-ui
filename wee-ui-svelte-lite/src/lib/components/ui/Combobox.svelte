@@ -27,7 +27,7 @@
 	import { Check, ChevronDown, X } from 'lucide-svelte';
 	import { fly } from 'svelte/transition';
 	import Spinner from '#lib/components/ui/Spinner.svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type ValueFor<M extends ComboboxType> = M extends 'multiple' ? string[] : string;
 

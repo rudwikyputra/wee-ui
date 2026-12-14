@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import { Checkbox as BitsCheckbox } from 'bits-ui';
 	import { Check, Minus } from 'lucide-svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		checked?: boolean;

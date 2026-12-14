@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'outline' | 'destructive';
 	export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';

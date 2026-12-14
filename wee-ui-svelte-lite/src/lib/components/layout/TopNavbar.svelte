@@ -14,10 +14,10 @@
 	import { page } from '$app/state';
 	import { DropdownMenu } from 'bits-ui';
 	import { Bell, CheckCheck, Menu, Search } from 'lucide-svelte';
-	import { pageTitles } from '#lib/config/navigation.ts';
+	import { pageTitles } from '#lib/config/navigation.js';
 	import Badge from '#lib/components/ui/Badge.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 	import ThemeSwitcher from './ThemeSwitcher.svelte';
 	import UserMenu, { type UserProfile } from './UserMenu.svelte';
 

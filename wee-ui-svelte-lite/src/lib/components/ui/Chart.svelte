@@ -27,7 +27,7 @@
 		type ChartState
 	} from 'layerchart';
 	import { curveMonotoneX } from 'd3-shape';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type ChartPadding = {
 		top?: number;

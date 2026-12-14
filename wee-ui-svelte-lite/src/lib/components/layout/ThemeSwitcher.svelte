@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Moon, Sun } from 'lucide-svelte';
-	import { theme } from '#lib/stores/theme.svelte.ts';
+	import { theme } from '#lib/stores/theme.svelte.js';
 	import Button from '#lib/components/ui/Button.svelte';
 
 	let { class: className = '' }: { class?: string } = $props();

@@ -4,7 +4,7 @@
 
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'children'> & {
 		variant?: SkeletonVariant;

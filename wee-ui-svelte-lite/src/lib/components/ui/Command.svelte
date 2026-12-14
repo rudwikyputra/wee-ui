@@ -26,7 +26,7 @@
 	import { fade, scale } from 'svelte/transition';
 	import Badge from '#lib/components/ui/Badge.svelte';
 	import Kbd from '#lib/components/ui/Kbd.svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		dialog?: boolean;

@@ -9,7 +9,7 @@
 	import type { Snippet } from 'svelte';
 	import { LinkPreview } from 'bits-ui';
 	import { fly } from 'svelte/transition';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		open?: boolean;

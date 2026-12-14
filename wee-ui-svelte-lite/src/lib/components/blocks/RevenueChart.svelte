@@ -14,7 +14,7 @@
 	import Card from '#lib/components/ui/Card.svelte';
 	import Badge from '#lib/components/ui/Badge.svelte';
 	import Chart, { type ChartSeries } from '#lib/components/ui/Chart.svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		seriesByRange: Record<RevenueRangeKey, RevenueDataPoint[]>;

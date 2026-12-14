@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Pagination } from 'bits-ui';
 	import { ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		/** Total number of items across all pages. */

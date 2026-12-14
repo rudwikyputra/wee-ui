@@ -6,7 +6,7 @@
 <script lang="ts">
 	import { Avatar, type AvatarImageLoadingStatus, type AvatarRootProps } from 'bits-ui';
 	import { User } from 'lucide-svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = Omit<
 		AvatarRootProps,

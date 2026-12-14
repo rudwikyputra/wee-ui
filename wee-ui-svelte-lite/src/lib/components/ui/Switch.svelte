@@ -4,7 +4,7 @@
 
 <script lang="ts">
 	import { Switch } from 'bits-ui';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		checked?: boolean;

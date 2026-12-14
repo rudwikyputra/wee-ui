@@ -20,9 +20,40 @@ cd my-app
 bunx sv add tailwindcss
 ```
 
-## 2. Connect the registry
+## 2. Choose your installation method
 
-Wee UI is a [jsrepo](https://jsrepo.dev) registry. Connect it once per project:
+You can use Wee UI in two ways: as an **npm package** (like `bits-ui` — import directly from `wee-ui` without copying component files) or via **jsrepo** (copy source files into `src/lib/` for full local ownership).
+
+### Option A: Install as a package (recommended for quick start)
+
+Install `wee-ui` and its peer/runtime dependencies:
+
+```bash
+bun add wee-ui
+```
+
+Import the Full Teal Flow theme tokens and Tailwind source directive in your `src/app.css`:
+
+```css title="src/app.css"
+@import 'tailwindcss';
+@import 'wee-ui/styles.css';
+```
+
+Then import any component directly from `wee-ui`:
+
+```svelte title="src/routes/+page.svelte"
+<script lang="ts">
+	import { Button, Card } from 'wee-ui';
+</script>
+
+<Card>
+	<Button>Save changes</Button>
+</Card>
+```
+
+### Option B: Copy source files with jsrepo
+
+Connect the [jsrepo](https://jsrepo.dev) registry once per project:
 
 ```bash
 bunx jsrepo init https://rudwikyputra.github.io/wee-ui/r
@@ -32,15 +63,20 @@ With npm, pnpm or yarn, swap `bunx` for `npx`, `pnpm dlx` or `yarn dlx`.
 
 During `init` you can also pull in the theme tokens (`src/app.css`) and the theme store (`src/lib/stores/theme.svelte.ts`). Say yes unless you already have your own tokens.
 
-## 3. Add components
-
-Add what you need. jsrepo copies the files into `src/lib/` and installs their npm dependencies:
+Then add multiple components at once, pick interactively, or install everything in one command:
 
 ```bash
+# Add several components at once
 bunx jsrepo add button card dialog
+
+# Or pick interactively from a checklist
+bunx jsrepo add
+
+# Or install all components, blocks, and layouts at once
+bunx jsrepo add --all --yes
 ```
 
-Then import them like any other file in your project:
+Then import them from `$lib/`:
 
 ```svelte title="src/routes/+page.svelte"
 <script lang="ts">

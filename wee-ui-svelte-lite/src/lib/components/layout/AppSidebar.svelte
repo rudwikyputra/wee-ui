@@ -21,10 +21,10 @@
 		X
 	} from 'lucide-svelte';
 	import { fade, fly, slide } from 'svelte/transition';
-	import { navigationSections, type NavIconName } from '#lib/config/navigation.ts';
+	import { navigationSections, type NavIconName } from '#lib/config/navigation.js';
 	import Badge from '#lib/components/ui/Badge.svelte';
 	import WeeBrand from '#lib/components/layout/WeeBrand.svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		collapsed?: boolean;

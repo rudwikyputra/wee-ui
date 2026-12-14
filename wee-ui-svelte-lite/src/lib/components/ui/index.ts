@@ -69,7 +69,7 @@ export type { CommandEntry, CommandIconComponent } from './Command.svelte';
 
 // Feedback
 export { default as Toast } from './Toast.svelte';
-export { toast } from './toast.svelte.ts';
+export { toast } from './toast.svelte.js';
 export type {
 	ToastApi,
 	ToastVariant,
@@ -78,7 +78,7 @@ export type {
 	ToastOptions,
 	ToastPromiseMessages,
 	ToastRecord
-} from './toast.svelte.ts';
+} from './toast.svelte.js';
 export { default as Alert } from './Alert.svelte';
 export type { AlertVariant } from './Alert.svelte';
 export { default as Progress } from './Progress.svelte';

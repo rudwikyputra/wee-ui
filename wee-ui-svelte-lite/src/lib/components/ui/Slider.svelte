@@ -5,7 +5,7 @@
 
 <script lang="ts">
 	import { Slider as BitsSlider, type ThumbItem, type TickItem } from 'bits-ui';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type BaseProps = {
 		min?: number;

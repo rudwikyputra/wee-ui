@@ -15,7 +15,7 @@
 <script lang="ts" generics="T extends ToggleGroupType = 'single'">
 	import type { Snippet } from 'svelte';
 	import { ToggleGroup } from 'bits-ui';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 	import {
 		toggleBaseClasses,
 		toggleSizeClasses,

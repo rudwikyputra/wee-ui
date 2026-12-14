@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { Label, type LabelRootProps } from 'bits-ui';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	export type LabelProps = Omit<LabelRootProps, 'class' | 'for' | 'children' | 'child'> & {
 		for?: string;

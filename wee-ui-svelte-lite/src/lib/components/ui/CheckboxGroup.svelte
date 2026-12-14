@@ -10,7 +10,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { Checkbox as BitsCheckbox } from 'bits-ui';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 	import Checkbox from './Checkbox.svelte';
 
 	type Props = {

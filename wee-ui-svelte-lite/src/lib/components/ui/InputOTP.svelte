@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { PinInput, REGEXP_ONLY_DIGITS, type PinInputCell, type PinInputRootProps } from 'bits-ui';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type CellGroup = {
 		id: number;

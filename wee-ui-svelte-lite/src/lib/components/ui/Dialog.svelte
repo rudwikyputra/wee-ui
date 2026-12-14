@@ -3,7 +3,7 @@
 	import { Dialog } from 'bits-ui';
 	import { fade, scale } from 'svelte/transition';
 	import { X } from 'lucide-svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type DialogSize = 'sm' | 'md' | 'lg';
 

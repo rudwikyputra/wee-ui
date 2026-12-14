@@ -24,7 +24,7 @@
 	import { DropdownMenu } from 'bits-ui';
 	import { fly } from 'svelte/transition';
 	import { ChevronDown, ChevronRight, MoreHorizontal } from 'lucide-svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		items: BreadcrumbItem[];

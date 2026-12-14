@@ -7,7 +7,7 @@
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { fade } from 'svelte/transition';
 	import { AlertTriangle, CheckCircle2, Info, OctagonAlert, X } from 'lucide-svelte';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'title'> & {
 		variant?: AlertVariant;

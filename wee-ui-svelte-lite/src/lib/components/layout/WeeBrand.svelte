@@ -13,7 +13,7 @@
 	import wordmarkProLight from '#lib/assets/brand/wee-ui-pro-light.svg';
 	import wordmarkSaasDark from '#lib/assets/brand/wee-ui-saas-dark.svg';
 	import wordmarkSaasLight from '#lib/assets/brand/wee-ui-saas-light.svg';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		edition?: WeeBrandEdition;

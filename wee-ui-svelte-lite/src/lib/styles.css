@@ -1,0 +1,102 @@
+@source "./";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	--font-sans: 'Plus Jakarta Sans', 'Outfit', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+	--radius-sm: 0.375rem;
+	--radius-md: 0.5rem;
+	--radius-lg: 0.75rem;
+	--radius-xl: 1rem;
+
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-surface: var(--surface);
+	--color-surface-subtle: var(--surface-subtle);
+	--color-border: var(--border);
+
+	--color-primary: var(--primary);
+	--color-primary-hover: var(--primary-hover);
+	--color-primary-tint: var(--primary-tint);
+	--color-primary-ink: var(--primary-ink);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-muted-foreground: var(--muted-foreground);
+
+	/* Brand Spark & Edition Accents */
+	--color-brand-spark: var(--brand-spark);
+	--color-edition-lite: var(--edition-lite);
+	--color-edition-pro: var(--edition-pro);
+	--color-edition-saas: var(--edition-saas);
+
+	/* Playful Accents (Badge, Chart, Status) */
+	--color-pop-mint: #10b981;
+	--color-pop-amber: #f59e0b;
+	--color-pop-coral: #f43f5e;
+	--color-pop-sky: #0ea5e9;
+}
+
+:root {
+	/* Light Mode - Warm Paper & Full Teal Flow (#069494) */
+	--background: #fafaf9;
+	--surface: #ffffff;
+	--surface-subtle: #f4f4f2;
+	--foreground: #073b3a;
+	--muted-foreground: #5b7473;
+	--border: #e4e4e7;
+
+	--primary: #069494;
+	--primary-hover: #057878;
+	--primary-tint: #12b8b8;
+	--primary-ink: #084c4c;
+	--primary-foreground: #ffffff;
+
+	/* Brand Spark & Edition Accents */
+	--brand-spark: #f59e0b;
+	--edition-lite: #069494;
+	--edition-pro: #f59e0b;
+	--edition-saas: #0ea5e9;
+}
+
+.dark {
+	/* Dark Mode - Deep Charcoal & Luminous Teal (#20CFCB) */
+	--background: #0e0e11;
+	--surface: #16161a;
+	--surface-subtle: #1f1f24;
+	--foreground: #e6faf8;
+	--muted-foreground: #8da6a5;
+	--border: #27272e;
+
+	--primary: #20cfcb;
+	--primary-hover: #14b8b4;
+	--primary-tint: #67e8f9;
+	--primary-ink: #ccfbf1;
+	--primary-foreground: #062828;
+
+	/* Brand Spark & Edition Accents */
+	--brand-spark: #fbbf24;
+	--edition-lite: #2dd4bf;
+	--edition-pro: #fbbf24;
+	--edition-saas: #38bdf8;
+}
+
+@layer base {
+	* {
+		border-color: var(--border);
+	}
+
+	body {
+		background-color: var(--background);
+		color: var(--foreground);
+		font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+	}
+}
+
+/* Align LayerChart default tokens with Wee UI light/dark surfaces */
+.lc-root-container,
+.lc-tooltip-root {
+	--color-primary: var(--primary);
+	--color-surface-100: var(--surface);
+	--color-surface-200: var(--surface-subtle);
+	--color-surface-content: var(--foreground);
+}

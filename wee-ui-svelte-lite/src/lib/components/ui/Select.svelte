@@ -19,7 +19,7 @@
 	import { Select } from 'bits-ui';
 	import { Check, ChevronDown } from 'lucide-svelte';
 	import { fly } from 'svelte/transition';
-	import { cn } from '#lib/utils/cn.ts';
+	import { cn } from '#lib/utils/cn.js';
 
 	type Props = {
 		value?: string;
