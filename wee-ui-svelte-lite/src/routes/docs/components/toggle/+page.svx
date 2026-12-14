@@ -30,8 +30,7 @@ Adding the `toggle` registry item installs both `Toggle.svelte` and `ToggleGroup
 ```svelte
 <script lang="ts">
 	import { Bold, Italic } from 'lucide-svelte';
-	import Toggle from '$lib/components/ui/Toggle.svelte';
-	import ToggleGroup, { type ToggleGroupItem } from '$lib/components/ui/ToggleGroup.svelte';
+	import { Toggle, ToggleGroup, type ToggleGroupItem } from 'wee-ui';
 
 	let pinned = $state(false);
 	let formats = $state<string[]>(['bold']);

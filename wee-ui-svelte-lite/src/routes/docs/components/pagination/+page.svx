@@ -22,7 +22,7 @@ Bind `page` to slice local data or pass `onPageChange` to load the next page fro
 
 ```svelte
 <script lang="ts">
-	import Pagination from '$lib/components/ui/Pagination.svelte';
+	import { Pagination } from 'wee-ui';
 
 	let page = $state(1);
 </script>

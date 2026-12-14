@@ -20,7 +20,7 @@
 
 ```svelte
 <script lang="ts">
-	import Separator from '$lib/components/ui/Separator.svelte';
+	import { Separator } from 'wee-ui';
 </script>
 
 <Separator />

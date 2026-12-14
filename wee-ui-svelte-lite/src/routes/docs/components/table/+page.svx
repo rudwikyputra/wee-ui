@@ -20,7 +20,7 @@ Table draws the frame, header and dividers. You write the rows and cells, so you
 
 ```svelte
 <script lang="ts">
-	import Table from '$lib/components/ui/Table.svelte';
+	import { Table } from 'wee-ui';
 </script>
 
 <Table caption="Invoices">

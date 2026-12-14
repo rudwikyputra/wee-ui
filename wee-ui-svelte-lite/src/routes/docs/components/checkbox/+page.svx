@@ -28,8 +28,7 @@ Adding the `checkbox` registry item installs both `Checkbox.svelte` and `Checkbo
 
 ```svelte
 <script lang="ts">
-	import Checkbox from '$lib/components/ui/Checkbox.svelte';
-	import CheckboxGroup, { type CheckboxOption } from '$lib/components/ui/CheckboxGroup.svelte';
+	import { Checkbox, CheckboxGroup, type CheckboxOption } from 'wee-ui';
 
 	let accepted = $state(false);
 	let selected = $state(['email']);

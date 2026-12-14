@@ -29,7 +29,7 @@ Pass an array of objects to `data` and describe each metric in `series`. Color n
 
 ```svelte
 <script lang="ts">
-	import Chart, { type ChartSeries } from '$lib/components/ui/Chart.svelte';
+	import { Chart, type ChartSeries } from 'wee-ui';
 
 	const data = [
 		{ label: 'Jan', revenue: 34600, target: 33000 },

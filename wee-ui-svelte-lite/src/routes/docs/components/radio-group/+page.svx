@@ -27,7 +27,7 @@
 
 ```svelte
 <script lang="ts">
-	import RadioGroup, { type RadioGroupItem } from '$lib/components/ui/RadioGroup.svelte';
+	import { RadioGroup, type RadioGroupItem } from 'wee-ui';
 
 	const items: RadioGroupItem[] = [
 		{ value: 'light', label: 'Light' },

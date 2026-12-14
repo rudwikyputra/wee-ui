@@ -43,8 +43,7 @@ Adding `avatar` with jsrepo installs both `Avatar.svelte` and `AvatarGroup.svelt
 
 ```svelte
 <script lang="ts">
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import AvatarGroup, { type AvatarItem } from '$lib/components/ui/AvatarGroup.svelte';
+	import { Avatar, AvatarGroup, type AvatarItem } from 'wee-ui';
 
 	const members: AvatarItem[] = [
 		{ id: 'rina', alt: 'Rina Halim' },

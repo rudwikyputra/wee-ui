@@ -28,7 +28,7 @@ Pass a structured `items` array and wrap the right-clickable area in `children`.
 ```svelte
 <script lang="ts">
 	import { Copy, Pencil, Trash2 } from 'lucide-svelte';
-	import ContextMenu, { type ContextMenuEntry } from '$lib/components/ui/ContextMenu.svelte';
+	import { ContextMenu, type ContextMenuEntry } from 'wee-ui';
 
 	const items: ContextMenuEntry[] = [
 		{ label: 'Rename', icon: Pencil, shortcut: 'F2', onSelect: () => {} },

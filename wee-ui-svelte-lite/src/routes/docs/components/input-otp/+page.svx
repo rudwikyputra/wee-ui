@@ -28,7 +28,7 @@
 
 ```svelte
 <script lang="ts">
-	import InputOTP from '$lib/components/ui/InputOTP.svelte';
+	import { InputOTP } from 'wee-ui';
 
 	let code = $state('');
 </script>

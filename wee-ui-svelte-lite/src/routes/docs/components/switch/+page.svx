@@ -20,7 +20,7 @@
 
 ```svelte
 <script lang="ts">
-	import Switch from '$lib/components/ui/Switch.svelte';
+	import { Switch } from 'wee-ui';
 
 	let enabled = $state(false);
 </script>
