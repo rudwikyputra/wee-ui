@@ -1,0 +1,63 @@
+<script lang="ts">
+	import { A11yReference, ApiReference, ComponentPreview, InstallTabs, ThemeTokens } from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Collapsible.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import defaultExample from './examples/Default.svelte?example';
+	import withIcon from './examples/WithIcon.svelte?example';
+	import defaultOpen from './examples/DefaultOpen.svelte?example';
+	import repositories from './examples/Repositories.svelte?example';
+</script>
+
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+```svelte
+<script lang="ts">
+	import Collapsible from '$lib/components/ui/Collapsible.svelte';
+</script>
+
+<Collapsible label="Read more">
+	<p>Hidden until the trigger is pressed.</p>
+</Collapsible>
+```
+
+## Variants
+
+### Default
+
+<ComponentPreview example={defaultExample} />
+
+### With a chevron
+
+Set `icon` to show a chevron that turns when the content opens. The `trigger` snippet gets `open`, so the label can change too.
+
+<ComponentPreview example={withIcon} />
+
+### Open by default
+
+<ComponentPreview example={defaultOpen} />
+
+## Examples
+
+### Show more in a card
+
+<ComponentPreview example={repositories} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

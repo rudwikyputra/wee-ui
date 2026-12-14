@@ -1,0 +1,75 @@
+<script lang="ts">
+	import { A11yReference, ApiReference, ComponentPreview, InstallTabs, ThemeTokens } from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Pagination.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import withEllipsis from './examples/WithEllipsis.svelte?example';
+	import compact from './examples/Compact.svelte?example';
+	import withSummary from './examples/WithSummary.svelte?example';
+	import paginatedInvoiceTable from './examples/PaginatedInvoiceTable.svelte?example';
+</script>
+
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+Bind `page` to slice local data or pass `onPageChange` to load the next page from an API.
+
+```svelte
+<script lang="ts">
+	import Pagination from '$lib/components/ui/Pagination.svelte';
+
+	let page = $state(1);
+</script>
+
+<Pagination count={100} perPage={10} bind:page />
+```
+
+## Variants
+
+### Default
+
+<ComponentPreview example={demo} />
+
+### With ellipsis
+
+When a dataset spans many pages, `siblingCount` keeps nearby pages visible around the active page and collapses the rest into an ellipsis.
+
+<ComponentPreview example={withEllipsis} />
+
+### Compact
+
+Set `compact` to hide individual page numbers and render previous and next buttons with a `Page X of Y` indicator.
+
+<ComponentPreview example={compact} />
+
+### With range summary
+
+Set `showSummary` to display the visible item range (`Showing x–y of z`) alongside the page controls.
+
+<ComponentPreview example={withSummary} />
+
+## Examples
+
+### Paginated invoice table
+
+Combine `Card`, `Table`, `Badge`, and `Pagination` to slice table rows interactively as the active page changes.
+
+<ComponentPreview example={paginatedInvoiceTable} align="start" />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

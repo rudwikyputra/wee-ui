@@ -1,0 +1,99 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Chart.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import line from './examples/Line.svelte?example';
+	import bar from './examples/Bar.svelte?example';
+	import area from './examples/Area.svelte?example';
+	import sparkline from './examples/Sparkline.svelte?example';
+	import themedTooltipLegend from './examples/ThemedTooltipLegend.svelte?example';
+	import trafficOverviewCard from './examples/TrafficOverviewCard.svelte?example';
+</script>
+
+<ComponentPreview example={demo} align="start" />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+Pass an array of objects to `data` and describe each metric in `series`. Color names like `'violet'`, `'mint'`, `'amber'`, `'coral'`, and `'sky'` resolve to Wee UI theme tokens automatically.
+
+```svelte
+<script lang="ts">
+	import Chart, { type ChartSeries } from '$lib/components/ui/Chart.svelte';
+
+	const data = [
+		{ label: 'Jan', revenue: 34600, target: 33000 },
+		{ label: 'Feb', revenue: 35900, target: 34500 },
+		{ label: 'Mar', revenue: 37200, target: 36000 }
+	];
+
+	const series: ChartSeries[] = [
+		{ key: 'revenue', label: 'Revenue', color: 'violet' },
+		{ key: 'target', label: 'Target', color: 'sky', dashed: true }
+	];
+</script>
+
+<Chart type="area" {data} {series} />
+```
+
+## Variants
+
+### Line
+
+Smooth monotone curves with overlapping multi-series layout, axis labels, and hover points.
+
+<ComponentPreview example={line} align="start" />
+
+### Bar
+
+Rounded vertical bars that automatically group side by side when multiple series are provided.
+
+<ComponentPreview example={bar} align="start" />
+
+### Area
+
+Gradient-filled area curves with an optional dashed comparison series.
+
+<ComponentPreview example={area} align="start" />
+
+### Sparkline
+
+Compact `56px` area curves with axes and grid lines turned off for KPI stat cards.
+
+<ComponentPreview example={sparkline} align="start" />
+
+### Themed tooltip and legend
+
+Multi-series charts render themed legend pills automatically and accept a `tooltip` snippet to extend the floating card with extra context.
+
+<ComponentPreview example={themedTooltipLegend} align="start" />
+
+## Examples
+
+### Traffic overview card
+
+Combine `Chart` with `Card`, `Tabs`, and `Badge` for an interactive analytics widget.
+
+<ComponentPreview example={trafficOverviewCard} align="start" />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

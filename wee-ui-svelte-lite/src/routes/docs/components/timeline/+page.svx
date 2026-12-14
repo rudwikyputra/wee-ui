@@ -1,0 +1,99 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/Timeline.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import defaultExample from './examples/Default.svelte?example';
+	import withIcons from './examples/WithIcons.svelte?example';
+	import statusColors from './examples/StatusColors.svelte?example';
+	import timestamps from './examples/Timestamps.svelte?example';
+	import deploymentFeed from './examples/DeploymentFeed.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+Pass an array of `items` with a unique `id` and `title`. Add optional `description`, `timestamp`, `status`, `badge`, `icon`, or `meta` fields as needed.
+
+```svelte
+<script lang="ts">
+	import Timeline, { type TimelineItem } from '$lib/components/ui/Timeline.svelte';
+
+	const items: TimelineItem[] = [
+		{
+			id: 'deploy',
+			title: 'Production deploy live',
+			description: 'Edge workers updated across all 18 regions.',
+			timestamp: '09:42 UTC',
+			status: 'mint',
+			badge: 'v2.4.1'
+		},
+		{
+			id: 'checks',
+			title: 'Integration suite passed',
+			description: 'All 142 tests cleared before promotion.',
+			timestamp: '09:38 UTC',
+			status: 'violet'
+		}
+	];
+</script>
+
+<Timeline {items} />
+```
+
+## Variants
+
+### Default
+
+Without `status` or `icon`, entries render with neutral hairline dots connected by a 1px vertical track.
+
+<ComponentPreview example={defaultExample} />
+
+### With icons
+
+Attach any `lucide-svelte` component to `icon` to replace the dot with a status-tinted icon circle.
+
+<ComponentPreview example={withIcons} />
+
+### Status colors
+
+Use `status` (`default`, `violet`, `mint`, `amber`, `coral`, `sky`) to tint both the node indicator and optional `badge`.
+
+<ComponentPreview example={statusColors} />
+
+### Monospace timestamps
+
+Timestamps render inside `<time>` using `font-mono` and `tabular-nums`, keeping stacked audit logs aligned vertically.
+
+<ComponentPreview example={timestamps} />
+
+## Examples
+
+### Deployment feed
+
+Combine `Card`, `Badge`, and `Timeline` with the `footer` snippet to attach structured metadata from `item.meta`.
+
+<ComponentPreview example={deploymentFeed} align="start" />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />
