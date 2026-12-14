@@ -18,8 +18,7 @@
 
 ```svelte
 <script lang="ts">
-	import Button from '$lib/components/ui/Button.svelte';
-	import SlideOverDrawer from '$lib/components/ui/SlideOverDrawer.svelte';
+	import { Button, SlideOverDrawer } from 'wee-ui';
 
 	let open = $state(false);
 </script>

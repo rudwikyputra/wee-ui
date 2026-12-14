@@ -29,8 +29,7 @@ Pass an `items` array to render actions, groups, toggles and submenus, and sprea
 
 ```svelte
 <script lang="ts">
-	import Button from '$lib/components/ui/Button.svelte';
-	import DropdownMenu, { type DropdownMenuEntry } from '$lib/components/ui/DropdownMenu.svelte';
+	import { Button, DropdownMenu, type DropdownMenuEntry } from 'wee-ui';
 
 	const items: DropdownMenuEntry[] = [
 		{ label: 'Edit', onSelect: () => console.log('edit') },

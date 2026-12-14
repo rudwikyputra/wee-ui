@@ -21,8 +21,7 @@
 
 ```svelte
 <script lang="ts">
-	import Input from '$lib/components/ui/Input.svelte';
-	import Label from '$lib/components/ui/Label.svelte';
+	import { Input, Label } from 'wee-ui';
 </script>
 
 <div class="space-y-1.5">

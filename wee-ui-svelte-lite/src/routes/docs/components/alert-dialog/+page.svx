@@ -27,8 +27,7 @@ Use the `trigger` snippet to spread `props` onto your button, or bind `open` whe
 
 ```svelte
 <script lang="ts">
-	import AlertDialog from '$lib/components/ui/AlertDialog.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
+	import { AlertDialog, Button } from 'wee-ui';
 
 	async function deleteProject() {
 		await fetch('/api/project', { method: 'DELETE' });

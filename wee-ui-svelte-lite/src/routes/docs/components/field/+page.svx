@@ -29,8 +29,7 @@ Field connects a `Label`, hint text, and error alert around any form control via
 
 ```svelte
 <script lang="ts">
-	import Field from '$lib/components/ui/Field.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
+	import { Field, Input } from 'wee-ui';
 
 	let email = $state('');
 </script>

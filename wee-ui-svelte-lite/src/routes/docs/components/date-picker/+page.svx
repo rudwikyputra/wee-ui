@@ -28,7 +28,7 @@
 ```svelte
 <script lang="ts">
 	import { CalendarDate, type DateValue } from '@internationalized/date';
-	import DatePicker from '$lib/components/ui/DatePicker.svelte';
+	import { DatePicker } from 'wee-ui';
 
 	let targetDate = $state<DateValue | undefined>(new CalendarDate(2026, 12, 20));
 </script>

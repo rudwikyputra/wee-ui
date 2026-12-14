@@ -28,8 +28,7 @@ Pass a `title` and optional `description`, then use the `icon`, `action`, and `c
 
 ```svelte
 <script lang="ts">
-	import Button from '$lib/components/ui/Button.svelte';
-	import EmptyState from '$lib/components/ui/EmptyState.svelte';
+	import { Button, EmptyState } from 'wee-ui';
 </script>
 
 <EmptyState

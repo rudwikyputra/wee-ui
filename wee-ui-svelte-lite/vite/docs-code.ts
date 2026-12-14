@@ -57,6 +57,117 @@ function splitQuery(id: string): { path: string; query: CodeQuery } | null {
 	return null;
 }
 
+const WEE_UI_IMPORT_RE =
+	/^([ \t]*)import\s+(?:(type)\s+)?(?:([A-Za-z_$][\w$]*)(?:\s*,\s*\{([^;{}'"]*?)\})?|\{([^;{}'"]*?)\})\s*from\s*['"]#lib(?:\/([^'"?]+))?['"]\s*;?[ \t]*(\r?\n)?/gm;
+
+const WEE_UI_EXPORT_PATH_RE =
+	/^(?:components\/(?:ui|blocks|layout)\/|utils\/|stores\/|index(?:\.[jt]s)?$)/;
+
+function formatImportStatement(
+	indent: string,
+	valueSpecifiers: string[],
+	typeSpecifiers: string[]
+): string {
+	if (valueSpecifiers.length === 0) {
+		const single = `${indent}import type { ${typeSpecifiers.join(', ')} } from 'wee-ui';`;
+		if (single.length <= 100) return single;
+		return `${indent}import type {\n${typeSpecifiers.map((s) => `${indent}\t${s}`).join(',\n')}\n${indent}} from 'wee-ui';`;
+	}
+
+	const specifiers = [...valueSpecifiers, ...typeSpecifiers.map((s) => `type ${s}`)];
+	const single = `${indent}import { ${specifiers.join(', ')} } from 'wee-ui';`;
+	if (single.length <= 100) return single;
+	return `${indent}import {\n${specifiers.map((s) => `${indent}\t${s}`).join(',\n')}\n${indent}} from 'wee-ui';`;
+}
+
+/**
+ * Rewrites internal `#lib/...` component, util, and store imports in `?example`
+ * sources into grouped `import { ... } from 'wee-ui';` statements so users can
+ * copy-paste examples directly into an app using `wee-ui`.
+ */
+export function transformExampleCode(source: string): string {
+	const valueSpecifiers: string[] = [];
+	const typeSpecifiers: string[] = [];
+	const seenValues = new Set<string>();
+	const seenTypes = new Set<string>();
+
+	const addValue = (spec: string) => {
+		if (!seenValues.has(spec)) {
+			seenValues.add(spec);
+			valueSpecifiers.push(spec);
+		}
+	};
+
+	const addType = (spec: string) => {
+		if (!seenTypes.has(spec)) {
+			seenTypes.add(spec);
+			typeSpecifiers.push(spec);
+		}
+	};
+
+	const placeholder = '\0WEE_UI_GROUPED_IMPORT\0';
+	let firstIndent = '';
+	let firstEol = '';
+	let replacedFirst = false;
+
+	const transformed = source.replace(
+		WEE_UI_IMPORT_RE,
+		(
+			fullMatch,
+			indent: string,
+			typeKw: string | undefined,
+			defaultName: string | undefined,
+			defaultNamedBlock: string | undefined,
+			namedBlock: string | undefined,
+			subpath: string | undefined,
+			eol: string | undefined
+		) => {
+			if (subpath !== undefined && !WEE_UI_EXPORT_PATH_RE.test(subpath)) {
+				return fullMatch;
+			}
+
+			const isTypeOnly = Boolean(typeKw);
+			if (defaultName) {
+				if (isTypeOnly) addType(defaultName);
+				else addValue(defaultName);
+			}
+
+			const rawNamed = defaultNamedBlock ?? namedBlock;
+			if (rawNamed) {
+				for (const rawItem of rawNamed.split(',')) {
+					const item = rawItem.trim();
+					if (!item) continue;
+					if (isTypeOnly) {
+						addType(item.replace(/^type\s+/, ''));
+					} else if (/^type\s+/.test(item)) {
+						addType(item.replace(/^type\s+/, ''));
+					} else {
+						addValue(item);
+					}
+				}
+			}
+
+			if (!replacedFirst) {
+				replacedFirst = true;
+				firstIndent = indent;
+				firstEol = eol ?? '';
+				return `${placeholder}${firstEol}`;
+			}
+			return '';
+		}
+	);
+
+	const withGroupedImport = replacedFirst
+		? transformed.replace(
+				placeholder,
+				formatImportStatement(firstIndent, valueSpecifiers, typeSpecifiers)
+			)
+		: transformed;
+
+	// Fallback for any remaining `#lib/` references (e.g. `?highlight` queries).
+	return withGroupedImport.replace(/(['"])#lib\//g, '$1$$lib/');
+}
+
 export function docsCode(): Plugin {
 	return {
 		name: 'wee-docs-code',
@@ -77,8 +188,7 @@ export function docsCode(): Plugin {
 			this.addWatchFile(file);
 
 			const source = (await readFile(file, 'utf8')).trimEnd();
-			// Examples are shown as code people copy into their own app, where $lib/ is the usual alias.
-			const code = query === 'example' ? source.replace(/(['"])#lib\//g, '$1$$lib/') : source;
+			const code = query === 'example' ? transformExampleCode(source) : source;
 			const html = await highlightCode(code, languageOf(file));
 			const data = `code: ${JSON.stringify(code)}, html: ${JSON.stringify(html)}`;
 

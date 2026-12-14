@@ -28,7 +28,7 @@ Pass an array of `items` with a unique `id` and `title`. Add optional `descripti
 
 ```svelte
 <script lang="ts">
-	import Timeline, { type TimelineItem } from '$lib/components/ui/Timeline.svelte';
+	import { Timeline, type TimelineItem } from 'wee-ui';
 
 	const items: TimelineItem[] = [
 		{

@@ -27,7 +27,7 @@
 
 ```svelte
 <script lang="ts">
-	import Combobox, { type ComboboxItem } from '$lib/components/ui/Combobox.svelte';
+	import { Combobox, type ComboboxItem } from 'wee-ui';
 
 	const items: ComboboxItem[] = [
 		{ value: 'sveltekit', label: 'SvelteKit' },

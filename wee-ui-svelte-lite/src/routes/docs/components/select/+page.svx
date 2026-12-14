@@ -20,7 +20,7 @@
 
 ```svelte
 <script lang="ts">
-	import Select, { type SelectItem } from '$lib/components/ui/Select.svelte';
+	import { Select, type SelectItem } from 'wee-ui';
 
 	const items: SelectItem[] = [
 		{ value: 'sveltekit', label: 'SvelteKit' },

@@ -27,7 +27,7 @@
 
 ```svelte
 <script lang="ts">
-	import Slider from '$lib/components/ui/Slider.svelte';
+	import { Slider } from 'wee-ui';
 
 	let volume = $state(65);
 </script>

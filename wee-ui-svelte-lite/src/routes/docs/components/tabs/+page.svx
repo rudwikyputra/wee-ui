@@ -22,7 +22,7 @@ Tabs renders the pill row. Put each panel in `Tabs.Content` from Bits UI with th
 ```svelte
 <script lang="ts">
 	import { Tabs as BitsTabs } from 'bits-ui';
-	import Tabs, { type TabItem } from '$lib/components/ui/Tabs.svelte';
+	import { Tabs, type TabItem } from 'wee-ui';
 
 	const items: TabItem[] = [
 		{ value: 'one', label: 'One' },

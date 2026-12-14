@@ -20,7 +20,7 @@
 
 ```svelte
 <script lang="ts">
-	import Collapsible from '$lib/components/ui/Collapsible.svelte';
+	import { Collapsible } from 'wee-ui';
 </script>
 
 <Collapsible label="Read more">

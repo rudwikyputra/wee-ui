@@ -29,7 +29,7 @@ Pass an array of `CommandEntry` items to render a searchable, keyboard-navigable
 ```svelte
 <script lang="ts">
 	import { Home, Plus, Settings } from 'lucide-svelte';
-	import Command, { type CommandEntry } from '$lib/components/ui/Command.svelte';
+	import { Command, type CommandEntry } from 'wee-ui';
 
 	let open = $state(false);
 

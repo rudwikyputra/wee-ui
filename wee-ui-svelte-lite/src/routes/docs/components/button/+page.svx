@@ -22,7 +22,7 @@
 
 ```svelte
 <script lang="ts">
-	import Button from '$lib/components/ui/Button.svelte';
+	import { Button } from 'wee-ui';
 </script>
 
 <Button onclick={() => console.log('clicked')}>Click me</Button>

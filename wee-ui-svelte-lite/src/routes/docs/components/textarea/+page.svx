@@ -27,7 +27,7 @@
 
 ```svelte
 <script lang="ts">
-	import Textarea from '$lib/components/ui/Textarea.svelte';
+	import { Textarea } from 'wee-ui';
 
 	let bio = $state('');
 </script>

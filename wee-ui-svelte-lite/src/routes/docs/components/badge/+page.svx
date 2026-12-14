@@ -19,7 +19,7 @@
 
 ```svelte
 <script lang="ts">
-	import Badge from '$lib/components/ui/Badge.svelte';
+	import { Badge } from 'wee-ui';
 </script>
 
 <Badge variant="mint" dot>Paid</Badge>

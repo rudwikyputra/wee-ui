@@ -26,7 +26,7 @@
 
 ```svelte
 <script lang="ts">
-	import Alert from '$lib/components/ui/Alert.svelte';
+	import { Alert } from 'wee-ui';
 </script>
 
 <Alert variant="info" title="Heads up">
