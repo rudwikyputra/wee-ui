@@ -421,6 +421,454 @@
 			]
 		},
 		{
+			"name": "alert-dialog",
+			"title": "AlertDialog",
+			"description": "Confirmation alert dialog built on Bits UI AlertDialog with destructive and async loading states",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "AlertDialog.svelte",
+					"relativePath": "src/lib/components/ui/AlertDialog.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"overlays"
+			]
+		},
+		{
+			"name": "dropdown-menu",
+			"title": "DropdownMenu",
+			"description": "Action menu built on Bits UI DropdownMenu with groups, shortcuts, checkbox/radio items, and submenus",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"badge",
+				"kbd",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "DropdownMenu.svelte",
+					"relativePath": "src/lib/components/ui/DropdownMenu.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Badge.svelte",
+							"item": "badge",
+							"file": {
+								"type": "ui",
+								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/Kbd.svelte",
+							"item": "kbd",
+							"file": {
+								"type": "ui",
+								"path": "Kbd.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"overlays"
+			]
+		},
+		{
+			"name": "context-menu",
+			"title": "ContextMenu",
+			"description": "Right-click menu built on Bits UI ContextMenu with shortcuts, groups, checkbox/radio items, and submenus",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"kbd",
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				},
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "ContextMenu.svelte",
+					"relativePath": "src/lib/components/ui/ContextMenu.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/components/ui/Kbd.svelte",
+							"item": "kbd",
+							"file": {
+								"type": "ui",
+								"path": "Kbd.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"overlays"
+			]
+		},
+		{
+			"name": "toast",
+			"title": "Toast",
+			"description": "Stacked toast notifications powered by a Svelte 5 runes store with variants, actions, promises, and positions",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Toast.svelte",
+					"relativePath": "src/lib/components/ui/Toast.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						},
+						{
+							"import": "./toast.svelte.ts",
+							"item": "toast",
+							"file": {
+								"type": "ui",
+								"path": "toast.svelte.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "toast.svelte.ts",
+					"relativePath": "src/lib/components/ui/toast.svelte.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"feedback"
+			]
+		},
+		{
+			"name": "alert",
+			"title": "Alert",
+			"description": "Inline feedback banner with semantic pop color variants, optional title, dismiss button, and action slot",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Alert.svelte",
+					"relativePath": "src/lib/components/ui/Alert.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"feedback"
+			]
+		},
+		{
+			"name": "progress",
+			"title": "Progress",
+			"description": "Linear progress bar built on Bits UI Progress with determinate, indeterminate, percentage readout, and pop colors",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "bits-ui",
+					"version": "^2.24.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Progress.svelte",
+					"relativePath": "src/lib/components/ui/Progress.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"feedback"
+			]
+		},
+		{
+			"name": "spinner",
+			"title": "Spinner",
+			"description": "Inline SVG loading spinner with reduced-motion pulse fallback and status label",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Spinner.svelte",
+					"relativePath": "src/lib/components/ui/Spinner.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"feedback"
+			]
+		},
+		{
+			"name": "skeleton",
+			"title": "Skeleton",
+			"description": "Pulsing layout placeholder with text, circle, and rect variants",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "Skeleton.svelte",
+					"relativePath": "src/lib/components/ui/Skeleton.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"feedback"
+			]
+		},
+		{
+			"name": "empty-state",
+			"title": "EmptyState",
+			"description": "Centered empty state placeholder with circular icon badge, dashed surface, compact mode, and action snippet",
+			"type": "ui",
+			"add": "when-added",
+			"registryDependencies": [
+				"cn"
+			],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "lucide-svelte",
+					"version": "^1.0.1"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "ui",
+					"role": "file",
+					"path": "EmptyState.svelte",
+					"relativePath": "src/lib/components/ui/EmptyState.svelte",
+					"_imports_": [
+						{
+							"import": "#lib/utils/cn.ts",
+							"item": "cn",
+							"file": {
+								"type": "utils",
+								"path": "cn.ts"
+							},
+							"meta": {}
+						}
+					],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			],
+			"categories": [
+				"ui",
+				"feedback"
+			]
+		},
+		{
 			"name": "tabs",
 			"title": "Tabs",
 			"description": "Segmented pill tabs built on Bits UI Tabs with optional badge counts",
@@ -1056,15 +1504,11 @@
 			"add": "when-added",
 			"registryDependencies": [
 				"badge",
+				"dropdown-menu",
 				"theme",
 				"cn"
 			],
 			"dependencies": [
-				{
-					"ecosystem": "js",
-					"name": "bits-ui",
-					"version": "^2.24.1"
-				},
 				{
 					"ecosystem": "js",
 					"name": "lucide-svelte",
@@ -1085,6 +1529,15 @@
 							"file": {
 								"type": "ui",
 								"path": "Badge.svelte"
+							},
+							"meta": {}
+						},
+						{
+							"import": "#lib/components/ui/DropdownMenu.svelte",
+							"item": "dropdown-menu",
+							"file": {
+								"type": "ui",
+								"path": "DropdownMenu.svelte"
 							},
 							"meta": {}
 						},

@@ -43,5 +43,32 @@ export const uiOverlay: RegistryItem[] = [
 		description: 'Hover preview card for links and people, powered by Bits UI Link Preview',
 		categories: ['ui', 'overlays'],
 		files: [{ path: 'src/lib/components/ui/HoverCard.svelte' }]
+	},
+	{
+		name: 'alert-dialog',
+		type: 'ui',
+		title: 'AlertDialog',
+		description:
+			'Confirmation alert dialog built on Bits UI AlertDialog with destructive and async loading states',
+		categories: ['ui', 'overlays'],
+		files: [{ path: 'src/lib/components/ui/AlertDialog.svelte' }]
+	},
+	{
+		name: 'dropdown-menu',
+		type: 'ui',
+		title: 'DropdownMenu',
+		description:
+			'Action menu built on Bits UI DropdownMenu with groups, shortcuts, checkbox/radio items, and submenus',
+		categories: ['ui', 'overlays'],
+		files: [{ path: 'src/lib/components/ui/DropdownMenu.svelte' }]
+	},
+	{
+		name: 'context-menu',
+		type: 'ui',
+		title: 'ContextMenu',
+		description:
+			'Right-click menu built on Bits UI ContextMenu with shortcuts, groups, checkbox/radio items, and submenus',
+		categories: ['ui', 'overlays'],
+		files: [{ path: 'src/lib/components/ui/ContextMenu.svelte' }]
 	}
 ];

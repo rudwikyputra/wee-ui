@@ -1,0 +1,91 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/AlertDialog.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import destructive from './examples/Destructive.svelte?example';
+	import withIcon from './examples/WithIcon.svelte?example';
+	import asyncAction from './examples/AsyncAction.svelte?example';
+	import deleteWorkspace from './examples/DeleteWorkspace.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+Use the `trigger` snippet to spread `props` onto your button, or bind `open` when you want to control it yourself. Return a Promise from `onConfirm` to keep the dialog open with a loading spinner until the action resolves.
+
+```svelte
+<script lang="ts">
+	import AlertDialog from '$lib/components/ui/AlertDialog.svelte';
+	import Button from '$lib/components/ui/Button.svelte';
+
+	async function deleteProject() {
+		await fetch('/api/project', { method: 'DELETE' });
+	}
+</script>
+
+<AlertDialog
+	variant="destructive"
+	title="Delete this project?"
+	description="Its deployments and files will be removed permanently."
+	confirmLabel="Delete"
+	onConfirm={deleteProject}
+>
+	{#snippet trigger({ props })}
+		<Button variant="destructive" {...props}>Delete project</Button>
+	{/snippet}
+</AlertDialog>
+```
+
+## Variants
+
+### Default
+
+<ComponentPreview example={demo} />
+
+### Destructive
+
+Use `variant="destructive"` when confirming irreversible actions like revoking keys or deleting data.
+
+<ComponentPreview example={destructive} />
+
+### With icon
+
+Pass an `icon` snippet to show a tinted badge next to the title. The badge matches the active `variant`.
+
+<ComponentPreview example={withIcon} />
+
+### Async action
+
+Return a Promise from `onConfirm` (or pass `loading={true}`) to disable both buttons, show a spinner on the confirm button and wait before closing.
+
+<ComponentPreview example={asyncAction} />
+
+## Examples
+
+### Delete workspace
+
+<ComponentPreview example={deleteWorkspace} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />

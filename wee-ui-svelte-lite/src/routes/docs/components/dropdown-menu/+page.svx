@@ -1,0 +1,104 @@
+<script lang="ts">
+	import {
+		A11yReference,
+		ApiReference,
+		ComponentPreview,
+		InstallTabs,
+		ThemeTokens
+	} from '#lib/docs/index.ts';
+	import { meta } from './meta.ts';
+	import source from '#lib/components/ui/DropdownMenu.svelte?highlight';
+	import demo from './examples/Demo.svelte?example';
+	import withIconsAndShortcuts from './examples/WithIconsAndShortcuts.svelte?example';
+	import checkboxItems from './examples/CheckboxItems.svelte?example';
+	import radioItems from './examples/RadioItems.svelte?example';
+	import submenu from './examples/Submenu.svelte?example';
+	import tableRowActions from './examples/TableRowActions.svelte?example';
+	import userProfileMenu from './examples/UserProfileMenu.svelte?example';
+</script>
+
+<ComponentPreview example={demo} />
+
+## Installation
+
+<InstallTabs {meta} {source} />
+
+## Usage
+
+Pass an `items` array to render actions, groups, toggles and submenus, and spread `props` from the `trigger` snippet onto any button.
+
+```svelte
+<script lang="ts">
+	import Button from '$lib/components/ui/Button.svelte';
+	import DropdownMenu, { type DropdownMenuEntry } from '$lib/components/ui/DropdownMenu.svelte';
+
+	const items: DropdownMenuEntry[] = [
+		{ label: 'Edit', onSelect: () => console.log('edit') },
+		{ label: 'Duplicate' },
+		{ type: 'separator' },
+		{ label: 'Delete', destructive: true }
+	];
+</script>
+
+<DropdownMenu {items}>
+	{#snippet trigger({ props })}
+		<Button variant="outline" {...props}>Actions</Button>
+	{/snippet}
+</DropdownMenu>
+```
+
+## Variants
+
+### Default
+
+<ComponentPreview example={demo} />
+
+### With icons and shortcuts
+
+Pass a Lucide icon component in `icon`, a `badge` string, or a single/multi-key `shortcut` rendered with `Kbd`.
+
+<ComponentPreview example={withIconsAndShortcuts} />
+
+### Checkbox items
+
+Use `type: 'checkbox'` with `checked` and `onCheckedChange` to toggle independent options.
+
+<ComponentPreview example={checkboxItems} />
+
+### Radio items
+
+Use `type: 'radio-group'` to pick one option from a mutually exclusive list.
+
+<ComponentPreview example={radioItems} />
+
+### Submenu
+
+Nest `type: 'sub'` entries to reveal secondary actions on hover or with `ArrowRight`.
+
+<ComponentPreview example={submenu} />
+
+## Examples
+
+### Table row actions
+
+Anchor a menu with `align="end"` to an icon button for row-level actions inside a `Table`.
+
+<ComponentPreview example={tableRowActions} align="start" />
+
+### User profile menu
+
+Use the `header` snippet to show account details above the menu actions.
+
+<ComponentPreview example={userProfileMenu} />
+
+## API Reference
+
+<ApiReference {meta} />
+
+## Accessibility
+
+<A11yReference {meta} />
+
+## Theming
+
+<ThemeTokens {meta} />
